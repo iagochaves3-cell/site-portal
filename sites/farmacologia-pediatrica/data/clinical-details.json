@@ -16644,8 +16644,8 @@
         {
           "title": "Complemento documental ANVISA — contexto e restrições de uso",
           "items": [
-            "Indicações descritas na fonte: Anti-histamínico de segunda geração não sedativo, altamente seletivo para receptores H1 periféricos. Indicado no tratamento sintomático da rinite alérgica (intermitente e persistente) e urticária crônica espontânea em crianças ≥ 2 anos.",
-            "Contraindicações e alertas descritos na fonte: Idade: Não aprovado para menores de 2 anos de idade.; Interação Alimentar: Sucos de frutas (especialmente toranja e maçã) reduzem expressivamente a biodisponibilidade por inibição do OATP1A2.",
+            "Indicações descritas na fonte: Anti-histamínico de segunda geração não sedativo, altamente seletivo para receptores H1 periféricos. Indicado no tratamento sintomático da rinite alérgica (intermitente e persistente) e urticária crônica espontânea em crianças de 6 a 11 anos com peso ≥ 20 kg (solução oral) e a partir de 12 anos (comprimido).",
+            "Contraindicações e alertas descritos na fonte: Idade: Não usar em menores de 6 anos ou com peso inferior a 20 kg (bula Alektos Ped: eficácia e segurança não estabelecidas abaixo de 2 anos e pouca experiência entre 2 e 5 anos).; Interação Alimentar: Sucos de frutas (especialmente toranja e maçã) reduzem expressivamente a biodisponibilidade por inibição do OATP1A2.",
             "Mapeamento de fonte por regime pendente. Não substitui as revisões clínicas específicas nem valida dose, preparo ou infusão."
           ],
           "sources": [
@@ -17629,7 +17629,7 @@
         {
           "title": "Complemento documental ANVISA — apresentações pendentes de verificação individual",
           "items": [
-            "Solução para inalação/nebulização 0,25 mg/mL (0,02 mg/gota); Aerossol inalatório pressurizado (spray) 20 mcg/puff; Spray nasal 0,03%",
+            "Solução para inalação/nebulização 0,25 mg/mL (0,0125 mg/gota; 1 mL = 20 gotas); Aerossol inalatório pressurizado (spray) 20 mcg/puff; Spray nasal 0,03%",
             "Consulta documental; não confirma disponibilidade brasileira nem habilita cálculo ou substituição de apresentação."
           ],
           "sources": [
