@@ -1,0 +1,27 @@
+{
+  "nome": "unificado-referencia",
+  "modulo_principal": "worker.js",
+  "modulos": [
+    {
+      "arquivo": "worker.js",
+      "bytes": 8125,
+      "sha256": "3c3076f0ff3d8b4958a0bc3bd3c536e30e0042b5aa7b0ac2ebc84d9a18cff7c0"
+    }
+  ],
+  "created_on": "2026-12-12T20:39:58.0256Z",
+  "modified_on": "2026-12-12T20:41:11.956406Z",
+  "compatibility_date": "2026-05-15",
+  "compatibility_flags": [],
+  "usage_model": "standard",
+  "placement": {},
+  "tail_consumers": [],
+  "logpush": false,
+  "handlers": [
+    "fetch"
+  ],
+  "workers_dev": {
+    "enabled": true,
+    "previews_enabled": true
+  },
+  "bindings": []
+}

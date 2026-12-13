@@ -1,0 +1,106 @@
+{
+  "nome": "abordagem-clinica",
+  "modulo_principal": "principal.js",
+  "modulos": [
+    {
+      "arquivo": "principal.js",
+      "bytes": 13876,
+      "sha256": "732305b6c9b26acd3d620c76fd0bf93c7a37983a734118e08bef5e1c61404a0b"
+    },
+    {
+      "arquivo": "worker.js",
+      "bytes": 86049,
+      "sha256": "4f5ca87960106868e91dcf69b1c29cefab7d53b519561f2bfd3d82963fc8de71"
+    }
+  ],
+  "created_on": "2026-11-15T20:08:05.834066Z",
+  "modified_on": "2026-11-16T14:51:11.768725Z",
+  "compatibility_date": "2026-05-15",
+  "compatibility_flags": [
+    "nodejs_compat"
+  ],
+  "usage_model": "standard",
+  "placement": {},
+  "observability": {
+    "enabled": true,
+    "head_sampling_rate": 1,
+    "redact_query_string": false,
+    "logs": {
+      "enabled": true,
+      "head_sampling_rate": 1,
+      "persist": true,
+      "invocation_logs": false
+    },
+    "traces": {
+      "enabled": false,
+      "persist": true,
+      "head_sampling_rate": 1
+    }
+  },
+  "tail_consumers": [],
+  "logpush": false,
+  "handlers": [
+    "fetch"
+  ],
+  "workers_dev": {
+    "enabled": true,
+    "previews_enabled": false
+  },
+  "bindings": [
+    {
+      "entrypoint": "Interno",
+      "environment": "production",
+      "name": "ACESSO",
+      "service": "acesso-sites",
+      "type": "service"
+    },
+    {
+      "name": "ACESSO_IA",
+      "text": "senha",
+      "type": "plain_text"
+    },
+    {
+      "name": "ACESSO_URL",
+      "text": "https://acesso-sites.sites-pediatria.workers.dev",
+      "type": "plain_text"
+    },
+    {
+      "name": "AI_RATE_LIMIT_SALT",
+      "type": "secret_text",
+      "valor": "(segredo — não exportado)"
+    },
+    {
+      "database_id": "9e5444d2-d958-4c79-8469-84908f61afdf",
+      "id": "9e5444d2-d958-4c79-8469-84908f61afdf",
+      "name": "DB",
+      "type": "d1"
+    },
+    {
+      "entrypoint": "Interno",
+      "environment": "production",
+      "name": "IA",
+      "service": "ia-sites",
+      "type": "service"
+    },
+    {
+      "name": "IA_CHAVE_INTERNA",
+      "type": "secret_text",
+      "valor": "(segredo — não exportado)"
+    },
+    {
+      "name": "REF",
+      "text": "main/sites/abordagem-clinica",
+      "type": "plain_text"
+    },
+    {
+      "name": "REPO",
+      "text": "iagochaves3-cell/site-portal",
+      "type": "plain_text"
+    },
+    {
+      "name": "SITE_NOME",
+      "text": "abordagem-clinica",
+      "type": "plain_text"
+    }
+  ]
+}

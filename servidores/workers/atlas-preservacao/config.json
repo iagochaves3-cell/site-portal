@@ -1,0 +1,101 @@
+{
+  "nome": "atlas-preservacao",
+  "modulo_principal": "principal.js",
+  "modulos": [
+    {
+      "arquivo": "principal.js",
+      "bytes": 13876,
+      "sha256": "732305b6c9b26acd3d620c76fd0bf93c7a37983a734118e08bef5e1c61404a0b"
+    },
+    {
+      "arquivo": "worker.js",
+      "bytes": 135279,
+      "sha256": "a4cdb20b7fe0277fa2456d4da3b9b47388e44aa016be396bdd45370e8c0036e9"
+    }
+  ],
+  "created_on": "2026-11-15T20:32:49.711142Z",
+  "modified_on": "2026-11-16T14:51:19.12726Z",
+  "compatibility_date": "2026-05-15",
+  "compatibility_flags": [
+    "nodejs_compat"
+  ],
+  "usage_model": "standard",
+  "placement": {},
+  "observability": {
+    "enabled": true,
+    "head_sampling_rate": 1,
+    "redact_query_string": false,
+    "logs": {
+      "enabled": true,
+      "head_sampling_rate": 1,
+      "persist": true,
+      "invocation_logs": false
+    },
+    "traces": {
+      "enabled": false,
+      "persist": true,
+      "head_sampling_rate": 1
+    }
+  },
+  "tail_consumers": [],
+  "logpush": false,
+  "handlers": [
+    "fetch"
+  ],
+  "workers_dev": {
+    "enabled": true,
+    "previews_enabled": false
+  },
+  "bindings": [
+    {
+      "entrypoint": "Interno",
+      "environment": "production",
+      "name": "ACESSO",
+      "service": "acesso-sites",
+      "type": "service"
+    },
+    {
+      "name": "ACESSO_IA",
+      "text": "senha",
+      "type": "plain_text"
+    },
+    {
+      "name": "ACESSO_URL",
+      "text": "https://acesso-sites.sites-pediatria.workers.dev",
+      "type": "plain_text"
+    },
+    {
+      "database_id": "d913dfd6-f92c-4d9c-b125-f9f08f6bd0bc",
+      "id": "d913dfd6-f92c-4d9c-b125-f9f08f6bd0bc",
+      "name": "DB",
+      "type": "d1"
+    },
+    {
+      "entrypoint": "Interno",
+      "environment": "production",
+      "name": "IA",
+      "service": "ia-sites",
+      "type": "service"
+    },
+    {
+      "name": "IA_CHAVE_INTERNA",
+      "type": "secret_text",
+      "valor": "(segredo — não exportado)"
+    },
+    {
+      "name": "REF",
+      "text": "main/sites/atlas-preservacao",
+      "type": "plain_text"
+    },
+    {
+      "name": "REPO",
+      "text": "iagochaves3-cell/site-portal",
+      "type": "plain_text"
+    },
+    {
+      "name": "SITE_NOME",
+      "text": "atlas-preservacao",
+      "type": "plain_text"
+    }
+  ]
+}

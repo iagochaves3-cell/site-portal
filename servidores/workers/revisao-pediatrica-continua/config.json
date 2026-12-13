@@ -1,0 +1,101 @@
+{
+  "nome": "revisao-pediatrica-continua",
+  "modulo_principal": "principal.js",
+  "modulos": [
+    {
+      "arquivo": "principal.js",
+      "bytes": 13876,
+      "sha256": "732305b6c9b26acd3d620c76fd0bf93c7a37983a734118e08bef5e1c61404a0b"
+    },
+    {
+      "arquivo": "worker.js",
+      "bytes": 170737,
+      "sha256": "e203ecf1740b7d53bc41660f9fdc280acff2e1a12a26f9d6eb09c9f6f0bec172"
+    }
+  ],
+  "created_on": "2026-11-15T20:32:48.753754Z",
+  "modified_on": "2026-11-16T14:51:16.724766Z",
+  "compatibility_date": "2026-05-15",
+  "compatibility_flags": [
+    "nodejs_compat"
+  ],
+  "usage_model": "standard",
+  "placement": {},
+  "observability": {
+    "enabled": true,
+    "head_sampling_rate": 1,
+    "redact_query_string": false,
+    "logs": {
+      "enabled": true,
+      "head_sampling_rate": 1,
+      "persist": true,
+      "invocation_logs": false
+    },
+    "traces": {
+      "enabled": false,
+      "persist": true,
+      "head_sampling_rate": 1
+    }
+  },
+  "tail_consumers": [],
+  "logpush": false,
+  "handlers": [
+    "fetch"
+  ],
+  "workers_dev": {
+    "enabled": true,
+    "previews_enabled": false
+  },
+  "bindings": [
+    {
+      "entrypoint": "Interno",
+      "environment": "production",
+      "name": "ACESSO",
+      "service": "acesso-sites",
+      "type": "service"
+    },
+    {
+      "name": "ACESSO_IA",
+      "text": "senha",
+      "type": "plain_text"
+    },
+    {
+      "name": "ACESSO_URL",
+      "text": "https://acesso-sites.sites-pediatria.workers.dev",
+      "type": "plain_text"
+    },
+    {
+      "database_id": "ad586262-e9dd-409e-a195-e54758d0e4ab",
+      "id": "ad586262-e9dd-409e-a195-e54758d0e4ab",
+      "name": "DB",
+      "type": "d1"
+    },
+    {
+      "entrypoint": "Interno",
+      "environment": "production",
+      "name": "IA",
+      "service": "ia-sites",
+      "type": "service"
+    },
+    {
+      "name": "IA_CHAVE_INTERNA",
+      "type": "secret_text",
+      "valor": "(segredo — não exportado)"
+    },
+    {
+      "name": "REF",
+      "text": "main/sites/revisao-pediatrica-continua",
+      "type": "plain_text"
+    },
+    {
+      "name": "REPO",
+      "text": "iagochaves3-cell/site-portal",
+      "type": "plain_text"
+    },
+    {
+      "name": "SITE_NOME",
+      "text": "revisao-pediatrica-continua",
+      "type": "plain_text"
+    }
+  ]
+}

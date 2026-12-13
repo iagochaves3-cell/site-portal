@@ -1,0 +1,38 @@
+{
+  "nome": "bulario",
+  "modulo_principal": "worker.js",
+  "modulos": [
+    {
+      "arquivo": "worker.js",
+      "bytes": 2819,
+      "sha256": "48920739a92a8b829adfb022ad356929422c200e3cf10cff82b11f92a29e5152"
+    }
+  ],
+  "created_on": "2026-11-15T20:08:08.022711Z",
+  "modified_on": "2026-11-15T20:08:08.677086Z",
+  "compatibility_date": "2025-01-01",
+  "compatibility_flags": [],
+  "usage_model": "standard",
+  "placement": {},
+  "tail_consumers": [],
+  "logpush": false,
+  "handlers": [
+    "fetch"
+  ],
+  "workers_dev": {
+    "enabled": true,
+    "previews_enabled": false
+  },
+  "bindings": [
+    {
+      "name": "REF",
+      "text": "main/sites/bulario",
+      "type": "plain_text"
+    },
+    {
+      "name": "REPO",
+      "text": "iagochaves3-cell/site-portal",
+      "type": "plain_text"
+    }
+  ]
+}
