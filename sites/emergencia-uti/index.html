@@ -104,7 +104,7 @@ input.invalido { border-color: var(--crit); background: var(--crit-bg); }
 .fita button:hover { background: var(--sheet2); }
 .fita button[aria-pressed="true"] { background: var(--ink); color: var(--sheet); }
 .alert-seal { background: var(--crit-bg); color: var(--ink); border-left: 4px solid var(--crit); margin: 14px 24px 0; padding: 8px 12px; border-radius: 0 6px 6px 0; font-size: .92rem; max-width: 1132px; }
-body.sem-paciente .content { opacity: .28; pointer-events: none; }
+body.sem-paciente .content { visibility: hidden; pointer-events: none; }
 
 /* ---------- blocos de conteúdo ---------- */
 .hero-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start; gap: 12px; margin: 4px 0 16px; }
@@ -345,12 +345,12 @@ a.btn-m { display: inline-flex; align-items: center; text-decoration: none; colo
 </div>
 <div class="pac-edit" id="pacEdit">
 <div class="topbar-grid">
-<div><label for="peso">Peso (kg)</label><input id="peso" type="number" inputmode="decimal" step="0.1" min="0.4" max="250" value="18" aria-describedby="pesoHlp"></div>
+<div><label for="peso">Peso (kg)</label><input id="peso" type="text" inputmode="decimal" autocomplete="off" value="18" aria-describedby="pesoHlp"></div>
 <div><label for="idade">Idade</label><input id="idade" type="text" value="4 anos" placeholder="4 anos, 18 meses, 20 dias" autocomplete="off" aria-describedby="pacIdade"></div>
 <div><label for="sexo">Sexo</label><select id="sexo"><option value="M">Masculino</option><option value="F">Feminino</option></select></div>
 <div class="fita-campo"><span class="rotulo" id="fitaLbl">Peso rápido, com a cor da faixa na fita de emergência</span><div class="fita" id="wBtns" role="group" aria-labelledby="fitaLbl"></div></div>
 </div>
-<div class="pac-info"><span class="exemplo" id="pacExemplo">Paciente de exemplo</span><span class="selo"><i></i><span id="pacZona">—</span></span><span id="pacIdade">—</span></div>
+<div class="pac-info"><span class="exemplo" id="pacExemplo">Paciente de exemplo</span><span class="selo"><i></i><span id="pacZona">—</span></span><span id="pacIdade">—</span><span id="pesoUsado" role="status">—</span></div>
 <div class="aviso" id="pacAviso" role="alert" hidden></div>
 <p class="cap-big" id="pesoHlp" style="margin:8px 0 0">Tudo é recalculado ao mudar peso, idade ou sexo. Nenhum dado do paciente fica salvo.</p>
 </div>
@@ -881,7 +881,7 @@ a.btn-m { display: inline-flex; align-items: center; text-decoration: none; colo
 <div class="panel"><h3>Plano gradual: manutenção, déficit e perdas</h3><p class="helper">Taxa = manutenção + déficit ÷ prazo + perdas ÷ janela − outros aportes (RCH e NICE). Choque, recém-nascido, cetoacidose, desnutrição grave, queimadura e disnatremia seguem protocolo próprio.</p>
 <div class="grid3">
 <div class="field"><label for="pgDef">Déficit estimado</label><select id="pgDef"><option value="0">Sem déficit</option><option value="3">3% do peso</option><option value="5" selected>5% do peso</option><option value="7">7% do peso</option><option value="10">10% do peso</option></select></div>
-<div class="field"><label for="pgAnt">Peso antes da doença (kg), se conhecido</label><input id="pgAnt" type="number" inputmode="decimal" step="0.1" min="0.5" max="260" placeholder="Opcional"></div>
+<div class="field"><label for="pgAnt">Peso antes da doença (kg), se conhecido</label><input id="pgAnt" type="text" inputmode="decimal" autocomplete="off" placeholder="Opcional"></div>
 <div class="field"><label for="pgFrac">Manutenção</label><select id="pgFrac"><option value="100" selected>100% (Holliday-Segar)</option><option value="67">2/3, se risco de ADH</option></select></div>
 <div class="field"><label for="pgT">Prazo do déficit</label><select id="pgT"><option value="24" selected>24 h</option><option value="48">48 h (hipernatremia)</option></select></div>
 <div class="field"><label for="pgPerdas">Perdas medidas a repor (mL)</label><input id="pgPerdas" type="number" inputmode="decimal" step="1" min="0" value="0"></div>
@@ -2730,7 +2730,7 @@ function cModos() {
   }
   var f = faixaVm();
   setH("modoOut", "<h4>Como funciona</h4><p>" + esc(m.como) + "</p><h4>Quando usar</h4>" + listaHTML(m.quando) +
-    "<h4>Ajuste inicial para " + esc(num(P.peso)) + " kg, " + esc(idadeNorm(P.idade)) + "</h4><p class=\"helper\">Faixa usada: " + esc(f[1]) + ". Titular pela gasometria, pela curva e pelo conforto.</p>" + aj +
+    "<h4>Ajuste inicial para " + esc(pesoTxt(P.peso)) + " kg, " + esc(idadeNorm(P.idade)) + "</h4><p class=\"helper\">Faixa usada: " + esc(f[1]) + ". Titular pela gasometria, pela curva e pelo conforto.</p>" + aj +
     "<h4>Monitorização</h4>" + listaHTML(m.mon) + "<h4>Cuidados e armadilhas</h4>" + listaHTML(m.cuid));
 }
 
@@ -3072,7 +3072,8 @@ function cTrilhas() {
   corpo("soTrilhas", h);
 }
 function cPlano() {
-  var kg = P.peso, av = [], ant = valorDe("pgAnt"), temAnt = isFinite(ant) && ant > kg && ant <= kg * 1.3;
+  var kg = P.peso, av = [], ant = lerPesoDecimal("pgAnt"), temAnt = isFinite(ant) && ant >= 0.5 && ant <= 260 && ant > kg && ant <= kg * 1.3;
+  if ($("pgAnt").value.trim() && !isFinite(ant)) av.push("Peso anterior ignorado: informe um valor decimal válido ou deixe o campo vazio.");
   if (isFinite(ant) && !temAnt) av.push("Peso anterior ignorado: precisa ser maior que o atual e no máximo 30% acima.");
   var ref = temAnt ? ant : kg, pct = parseFloat($("pgDef").value);
   var defMl = temAnt ? (ant - kg) * 1000 : pct * 10 * kg, defPct = temAnt ? (ant - kg) / ant * 100 : pct;
@@ -3240,7 +3241,7 @@ function corpo(id, html) { var tb = $(id); tb.innerHTML = html; rotular(tb); }
 function achar(lista, id) { for (var i = 0; i < lista.length; i++) if (lista[i].id === id || lista[i].n === id) return lista[i]; return null; }
 function ehNeo(p) { return p.idade * 365.25 < 28; }
 function sexoTxt(p) { return p.sexo === "F" ? "feminino" : "masculino"; }
-function pacienteTxt() { return num(P.peso) + " kg, " + idadeNorm(P.idade) + ", " + sexoTxt(P); }
+function pacienteTxt() { return pesoTxt(P.peso) + " kg, " + idadeNorm(P.idade) + ", " + sexoTxt(P); }
 function dataTxt(comHora) {
   var d = new Date();
   function z(n) { return (n < 10 ? "0" : "") + n; }
@@ -3593,7 +3594,7 @@ function cRep() {
     h += tr([N(m.n, m.c), m.ap, m.ind, r.kg, { t: r.dose, c: r.bloq ? "critico" : "calc" }, K(vg), m.via + "; " + m.int + "; " + m.dur, r.teto, m.obs]);
   }
   corpo("repTab", h || tr([{ t: "Nenhum medicamento encontrado para esse termo.", span: 9 }]));
-  set("repCont", n + " de " + REPERTORIO.length + " medicamentos. Volumes recalculados para " + num(P.peso) + " kg.");
+  set("repCont", n + " de " + REPERTORIO.length + " medicamentos. Volumes recalculados para " + pesoTxt(P.peso) + " kg.");
 }
 function cPos() {
   var h = "", g = "";
@@ -3934,7 +3935,7 @@ function receita() {
   return L.join("\n");
 }
 function cAlta() {
-  set("altPeso", num(P.peso) + " kg");
+  set("altPeso", pesoTxt(P.peso) + " kg");
   set("altIdade", idadeNorm(P.idade));
   set("altCopy", receita());
   var cen = $("altCen").value, a = P.idade, nota = "";
@@ -3950,7 +3951,7 @@ var docEstado = {};
 // Com o paciente de exemplo, peso, idade e sexo ficam como marcadores: só entram dados reais.
 function modeloTxt(k) {
   var x = DOCS[k].x;
-  if (!P.exemplo) x = x.split("[PESO]").join(num(P.peso)).split("[IDADE]").join(idadeNorm(P.idade)).split("[SEXO]").join(sexoTxt(P));
+  if (!P.exemplo) x = x.split("[PESO]").join(pesoTxt(P.peso)).split("[IDADE]").join(idadeNorm(P.idade)).split("[SEXO]").join(sexoTxt(P));
   return x.split("[DATA HORA]").join(dataTxt(true)).split("[DATA]").join(dataTxt()).split("[HORA]").join(horaTxt());
 }
 function cDocs() {
@@ -3998,37 +3999,50 @@ function recalc() {
 }
 
 /* ---------- paciente ---------- */
+// Peso digitado: vírgula ou ponto, até 3 casas decimais. Com 4 casas ou mais,
+// separador de milhar, expoente, sinal, unidade ou texto, o peso é recusado (NaN).
+function lerPesoDecimal(id) {
+  var raw = $(id).value.trim();
+  return /^(?:0|[1-9][0-9]{0,2})(?:[.,][0-9]{1,3})?$/.test(raw) ? Number(raw.replace(",", ".")) : NaN;
+}
+// Peso exato usado no cálculo, sem arredondar (até 3 casas, vírgula decimal).
+function pesoTxt(v) { return trim0(nf(v, 3)); }
 function lerPaciente() {
-  var pv = valorDe("peso"), okP = isFinite(pv) && pv >= 0.4 && pv <= 250;
+  var pv = lerPesoDecimal("peso");
+  var okP = isFinite(pv) && pv >= 0.4 && pv <= 250;
   var id = parseIdade($("idade").value), av = $("pacAviso");
   $("peso").className = okP ? "" : "invalido";
   $("idade").className = id.ok ? "" : "invalido";
   P.sexo = $("sexo").value === "F" ? "F" : "M";
   if (!okP || !id.ok) {
     document.body.className = "sem-paciente";
+    $("content").setAttribute("inert", "");
     av.className = "aviso erro"; mostra(av, true);
-    av.textContent = !okP ? "Informe um peso entre 0,4 e 250 kg. Os cálculos ficam suspensos até lá." : "Idade não reconhecida. Exemplos: 4 anos, 18 meses, 20 dias, RN. Os cálculos ficam suspensos até lá.";
-    set("pacPeso", okP ? num(pv) + " kg" : "Peso?");
+    av.textContent = !okP ? "Informe um peso entre 0,4 e 250 kg, com vírgula ou ponto e até 3 casas decimais (ex.: 12,5 ou 0,875). Os cálculos ficam suspensos até lá." : "Idade não reconhecida. Exemplos: 4 anos, 18 meses, 20 dias, RN. Os cálculos ficam suspensos até lá.";
+    set("pacPeso", okP ? pesoTxt(pv) + " kg" : "Peso?");
+    set("pesoUsado", "Peso usado no cálculo: nenhum, cálculos suspensos");
     set("pacTxt", "Dados incompletos. Toque para corrigir");
     $("topbar").className = "topbar no-print aberta";
     $("pacResumo").setAttribute("aria-expanded", "true");
     return false;
   }
   document.body.className = "";
+  $("content").removeAttribute("inert");
   P.peso = pv; P.idade = id.anos; P.idadeTxt = $("idade").value; P.idadeOk = true;
   var z = zona(P.peso), f = faixaEtaria(P.idade);
   $("topbar").style.setProperty ? $("topbar").style.setProperty("--zona", z.cor) : 0;
   $("zonaBar").style.background = z.cor;
   set("pacZona", "Faixa " + z.nome.toLowerCase());
   set("pacIdade", "Idade lida: " + idadeNorm(P.idade) + ". " + f.nome + ".");
-  set("pacPeso", num(P.peso) + " kg");
+  set("pacPeso", pesoTxt(P.peso) + " kg");
+  set("pesoUsado", "Peso usado no cálculo: " + pesoTxt(P.peso) + " kg");
   set("pacTxt", idadeNorm(P.idade) + ", " + sexoTxt(P) + (P.exemplo ? " (exemplo)" : "") + ". Toque para editar");
   mostra($("pacExemplo"), P.exemplo);
   var inc = incoerencia(P);
   if (inc) {
     av.className = "aviso"; mostra(av, true);
     av.innerHTML = "Peso e idade não combinam: para " + esc(idadeNorm(P.idade)) + ", o esperado é perto de " + esc(num(inc.esperado)) + " kg. Confira os dois campos. " +
-      '<button class="btn-m" type="button" id="btnIdadeTip">Usar idade típica de ' + esc(num(P.peso)) + " kg: " + esc(inc.tipica) + "</button>";
+      '<button class="btn-m" type="button" id="btnIdadeTip">Usar idade típica de ' + esc(pesoTxt(P.peso)) + " kg: " + esc(inc.tipica) + "</button>";
     $("btnIdadeTip").onclick = function () { $("idade").value = inc.tipica; atualizar(); };
   } else { mostra(av, false); av.textContent = ""; }
   cada($("wBtns").getElementsByTagName("button"), function (b) { b.setAttribute("aria-pressed", parseFloat(b.getAttribute("data-kg")) === P.peso ? "true" : "false"); });
@@ -4136,6 +4150,7 @@ function textoDaAba(id) {
   return "Emergência & UTI\nPaciente: " + pacienteTxt() + (P.exemplo ? " (exemplo)" : "") + ". " + dataTxt(true) + "\n\n" + out.join("\n").replace(/\n{3,}/g, "\n\n") + "\n\nConferir cada dose antes de administrar.";
 }
 function copiar(txt, ok) {
+  if (document.body.classList.contains("sem-paciente")) return;
   function reserva() {
     var ta = document.createElement("textarea"), feito = false;
     ta.value = txt; ta.setAttribute("readonly", ""); ta.style.position = "fixed"; ta.style.top = "0"; ta.style.opacity = "0";
@@ -4258,7 +4273,7 @@ function ligar() {
     while (b && b !== document && !(b.getAttribute && (b.getAttribute("data-print") || b.getAttribute("data-copy")))) b = b.parentNode;
     if (!b || b === document) return;
     if (b.getAttribute("data-copy")) copyTab(b.getAttribute("data-copy"));
-    else { cPrint(); window.print(); }
+    else if (!document.body.classList.contains("sem-paciente")) { cPrint(); window.print(); }
   });
   window.onhashchange = function () { mostrarAba(location.hash.slice(1), true); };
   // No celular, o editor do paciente recolhe ao rolar a página, para não cobrir o conteúdo.
