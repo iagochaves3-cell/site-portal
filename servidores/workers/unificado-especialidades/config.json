@@ -1,0 +1,27 @@
+{
+  "nome": "unificado-especialidades",
+  "modulo_principal": "worker.js",
+  "modulos": [
+    {
+      "arquivo": "worker.js",
+      "bytes": 7893,
+      "sha256": "bb221d83ac318e062f2ddb016e0a9889b14370ab64d65d336495e4ca76fddca4"
+    }
+  ],
+  "created_on": "2026-12-12T20:42:18.147599Z",
+  "modified_on": "2026-12-12T20:42:30.723427Z",
+  "compatibility_date": "2026-05-15",
+  "compatibility_flags": [],
+  "usage_model": "standard",
+  "placement": {},
+  "tail_consumers": [],
+  "logpush": false,
+  "handlers": [
+    "fetch"
+  ],
+  "workers_dev": {
+    "enabled": true,
+    "previews_enabled": true
+  },
+  "bindings": []
+}

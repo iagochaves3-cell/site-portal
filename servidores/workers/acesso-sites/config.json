@@ -1,0 +1,80 @@
+{
+  "nome": "acesso-sites",
+  "modulo_principal": "worker.js",
+  "modulos": [
+    {
+      "arquivo": "worker.js",
+      "bytes": 13970,
+      "sha256": "7383edbeab7b0ff73d14499d74633068d90bba00cb0b59aa1439d45bce508bbf"
+    }
+  ],
+  "created_on": "2026-11-16T09:07:04.652982Z",
+  "modified_on": "2026-11-16T14:39:36.765304Z",
+  "compatibility_date": "2026-05-15",
+  "compatibility_flags": [
+    "nodejs_compat"
+  ],
+  "usage_model": "standard",
+  "placement": {},
+  "observability": {
+    "enabled": true,
+    "head_sampling_rate": 1,
+    "redact_query_string": false,
+    "logs": {
+      "enabled": true,
+      "head_sampling_rate": 1,
+      "persist": true,
+      "invocation_logs": true
+    },
+    "traces": {
+      "enabled": false,
+      "persist": true,
+      "head_sampling_rate": 1
+    },
+    "issues": {
+      "enabled": false
+    }
+  },
+  "tail_consumers": [],
+  "logpush": false,
+  "handlers": [
+    "fetch"
+  ],
+  "workers_dev": {
+    "enabled": true,
+    "previews_enabled": false
+  },
+  "bindings": [
+    {
+      "database_id": "8dff599c-5ffc-458c-bc4f-3c9b8198ea69",
+      "id": "8dff599c-5ffc-458c-bc4f-3c9b8198ea69",
+      "name": "DB",
+      "type": "d1"
+    },
+    {
+      "name": "DOMINIO",
+      "text": "sites-pediatria.workers.dev",
+      "type": "plain_text"
+    },
+    {
+      "name": "OPENAI_API_KEY",
+      "type": "secret_text",
+      "valor": "(segredo — não exportado)"
+    },
+    {
+      "name": "SEGREDO_SESSAO",
+      "type": "secret_text",
+      "valor": "(segredo — não exportado)"
+    },
+    {
+      "name": "SENHA_DE_ACESSO",
+      "type": "secret_text",
+      "valor": "(segredo — não exportado)"
+    },
+    {
+      "name": "USUARIO_NOME",
+      "text": "Proprietário",
+      "type": "plain_text"
+    }
+  ]
+}

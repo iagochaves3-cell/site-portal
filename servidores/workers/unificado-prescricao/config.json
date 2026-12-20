@@ -1,0 +1,27 @@
+{
+  "nome": "unificado-prescricao",
+  "modulo_principal": "worker.js",
+  "modulos": [
+    {
+      "arquivo": "worker.js",
+      "bytes": 8099,
+      "sha256": "3b3cc1914f03ebb619d6db6e8324098e9ca6cac29caa6d947c61d718019398ae"
+    }
+  ],
+  "created_on": "2026-12-12T20:42:31.948426Z",
+  "modified_on": "2026-12-12T20:42:32.334331Z",
+  "compatibility_date": "2026-05-15",
+  "compatibility_flags": [],
+  "usage_model": "standard",
+  "placement": {},
+  "tail_consumers": [],
+  "logpush": false,
+  "handlers": [
+    "fetch"
+  ],
+  "workers_dev": {
+    "enabled": true,
+    "previews_enabled": true
+  },
+  "bindings": []
+}

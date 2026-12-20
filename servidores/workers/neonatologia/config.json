@@ -1,0 +1,38 @@
+{
+  "nome": "neonatologia",
+  "modulo_principal": "worker.js",
+  "modulos": [
+    {
+      "arquivo": "worker.js",
+      "bytes": 2597,
+      "sha256": "432063b0b92d03cff1cb5ad91d4709427d2a476c421cffed494b65ed87c773e2"
+    }
+  ],
+  "created_on": "2026-11-15T09:46:02.391532Z",
+  "modified_on": "2026-11-15T09:46:03.491684Z",
+  "compatibility_date": "2025-01-01",
+  "compatibility_flags": [],
+  "usage_model": "standard",
+  "placement": {},
+  "tail_consumers": [],
+  "logpush": false,
+  "handlers": [
+    "fetch"
+  ],
+  "workers_dev": {
+    "enabled": true,
+    "previews_enabled": false
+  },
+  "bindings": [
+    {
+      "name": "REF",
+      "text": "main/sites/neonatologia",
+      "type": "plain_text"
+    },
+    {
+      "name": "REPO",
+      "text": "iagochaves3-cell/site-portal",
+      "type": "plain_text"
+    }
+  ]
+}

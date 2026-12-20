@@ -1,0 +1,27 @@
+{
+  "nome": "unificado-emergencia",
+  "modulo_principal": "worker.js",
+  "modulos": [
+    {
+      "arquivo": "worker.js",
+      "bytes": 7579,
+      "sha256": "b102080623280aaa2e9bd034b8dff13a3412036e3604aa1edde07bb23eb9e0ac"
+    }
+  ],
+  "created_on": "2026-12-12T20:17:58.710715Z",
+  "modified_on": "2026-12-12T20:39:02.681117Z",
+  "compatibility_date": "2026-05-15",
+  "compatibility_flags": [],
+  "usage_model": "standard",
+  "placement": {},
+  "tail_consumers": [],
+  "logpush": false,
+  "handlers": [
+    "fetch"
+  ],
+  "workers_dev": {
+    "enabled": true,
+    "previews_enabled": true
+  },
+  "bindings": []
+}

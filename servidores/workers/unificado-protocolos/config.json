@@ -1,0 +1,27 @@
+{
+  "nome": "unificado-protocolos",
+  "modulo_principal": "worker.js",
+  "modulos": [
+    {
+      "arquivo": "worker.js",
+      "bytes": 6696,
+      "sha256": "f29fdb1208f33fd289c7a0264a0080843c5eedf5773c1aa8aaf6afa19093b9b1"
+    }
+  ],
+  "created_on": "2026-12-12T20:42:17.254962Z",
+  "modified_on": "2026-12-12T20:42:29.775368Z",
+  "compatibility_date": "2026-05-15",
+  "compatibility_flags": [],
+  "usage_model": "standard",
+  "placement": {},
+  "tail_consumers": [],
+  "logpush": false,
+  "handlers": [
+    "fetch"
+  ],
+  "workers_dev": {
+    "enabled": true,
+    "previews_enabled": true
+  },
+  "bindings": []
+}
