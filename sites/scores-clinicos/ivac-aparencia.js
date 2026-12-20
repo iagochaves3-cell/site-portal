@@ -712,3 +712,99 @@ a{color:#000!important;text-decoration:none!important}a[href]::after{content:non
   aplica();
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", monta, { once:true }); else monta();
 })();
+
+
+/* IVAC Legibilidade v1 (20/12/2026) — rede de segurança de contraste para a Aparência v4.5.
+   Só age com um design escolhido (:root[data-ivac-design]). Procura textos visíveis cujo contraste com o fundo
+   real ficou abaixo de 4,5:1 e troca SÓ a cor do texto (cor do próprio design ou preto/branco, o que der mais contraste).
+   Não mexe em alertas clínicos, campos, caixas, posições nem tamanhos. No botão "Original" tudo volta como era. */
+(() => {
+  "use strict";
+  if (window.__ivacLegibilidade) return;
+  const raiz = document.documentElement;
+  const MARCA = "data-ivac-leg";
+  const ALERTA = '[role="alert"],[role="alertdialog"],[aria-live="assertive"],.alert,.alerta,.warning,.warn,.aviso,.danger,.perigo,.risk,.risco,.critico,.critical,.notice,[data-severity],[data-ivac-alerta],.ivac-alerta,[data-ivac-aviso],[data-ivac-risco],[data-ivac-manter]';
+  const PULA = new Set(["SCRIPT", "STYLE", "NOSCRIPT", "TEMPLATE", "SVG", "PATH", "CANVAS", "IFRAME", "IMG", "VIDEO", "AUDIO", "BR", "HR", "META", "LINK"]);
+  const corRe = /rgba?\(\s*([\d.]+)[,\s]+([\d.]+)[,\s]+([\d.]+)(?:\s*[,/]\s*([\d.]+%?))?\s*\)/g;
+  const le = s => { corRe.lastIndex = 0; const m = corRe.exec(s || ""); if (!m) return null; let a = m[4] == null ? 1 : (m[4].endsWith("%") ? parseFloat(m[4]) / 100 : parseFloat(m[4])); return [+m[1], +m[2], +m[3], a]; };
+  const todas = s => { const r = []; let m; corRe.lastIndex = 0; while ((m = corRe.exec(s || ""))) { let a = m[4] == null ? 1 : (m[4].endsWith("%") ? parseFloat(m[4]) / 100 : parseFloat(m[4])); r.push([+m[1], +m[2], +m[3], a]); } return r; };
+  const lin = v => { v /= 255; return v <= .04045 ? v / 12.92 : Math.pow((v + .055) / 1.055, 2.4); };
+  const lum = c => .2126 * lin(c[0]) + .7152 * lin(c[1]) + .0722 * lin(c[2]);
+  const contraste = (a, b) => { const x = lum(a), y = lum(b); return (Math.max(x, y) + .05) / (Math.min(x, y) + .05); };
+  const mistura = (cima, baixo) => { const a = cima[3]; return [cima[0] * a + baixo[0] * (1 - a), cima[1] * a + baixo[1] * (1 - a), cima[2] * a + baixo[2] * (1 - a), 1]; };
+  let cache = new WeakMap();
+  function fundoDe(el) {
+    const camadas = []; let n = el;
+    while (n && n.nodeType === 1) {
+      if (cache.has(n)) { let base = cache.get(n); for (let i = camadas.length - 1; i >= 0; i--) base = mistura(camadas[i], base); return base; }
+      const cs = getComputedStyle(n);
+      const img = cs.backgroundImage;
+      if (img && img !== "none" && /gradient/.test(img)) {
+        const cs2 = todas(img).filter(c => c[3] > 0);
+        if (cs2.length) { const m = cs2.reduce((s, c) => [s[0] + c[0], s[1] + c[1], s[2] + c[2], s[3] + c[3]], [0, 0, 0, 0]).map(v => v / cs2.length); if (m[3] >= .5) { camadas.push([m[0], m[1], m[2], Math.min(1, m[3])]); if (m[3] >= .95) break; } }
+      }
+      const c = le(cs.backgroundColor);
+      if (c && c[3] > 0) { camadas.push(c); if (c[3] >= .95) break; }
+      n = n.parentElement;
+    }
+    let base = matchMedia("(prefers-color-scheme: dark)").matches && getComputedStyle(raiz).colorScheme.includes("dark") ? [18, 18, 18, 1] : [255, 255, 255, 1];
+    for (let i = camadas.length - 1; i >= 0; i--) base = mistura(camadas[i], base);
+    cache.set(el, base);
+    return base;
+  }
+  function temTexto(el) {
+    if (/^(INPUT|SELECT|TEXTAREA|BUTTON)$/.test(el.tagName)) return true;
+    for (const f of el.childNodes) if (f.nodeType === 3 && f.nodeValue.trim()) return true;
+    return false;
+  }
+  function corDoDesign(nome) { const v = getComputedStyle(raiz).getPropertyValue(nome).trim(); if (!v) return null; const t = document.createElement("i"); t.style.color = v; t.style.display = "none"; document.body.appendChild(t); const c = le(getComputedStyle(t).color); t.remove(); return c; }
+  function restaura() {
+    document.querySelectorAll("[" + MARCA + "]").forEach(el => {
+      const ant = el.getAttribute(MARCA);
+      if (ant === "-") el.style.removeProperty("color"); else el.style.setProperty("color", ant.split("|")[0], ant.split("|")[1] || "");
+      el.removeAttribute(MARCA);
+    });
+  }
+  let fila = null, rodando = false, corrigidos = 0;
+  function varre() {
+    if (!raiz.hasAttribute("data-ivac-design") || !document.body) return;
+    rodando = true; cache = new WeakMap(); corrigidos = 0;
+    const opcoes = [corDoDesign("--ivac-texto"), corDoDesign("--ivac-sobre-destaque"), [17, 17, 17, 1], [255, 255, 255, 1]].filter(Boolean);
+    const els = Array.from(document.body.querySelectorAll("*"));
+    let i = 0;
+    const passo = () => {
+      const fim = Math.min(els.length, i + 400);
+      for (; i < fim; i++) {
+        const el = els[i];
+        if (PULA.has(el.tagName.toUpperCase()) || el.closest(ALERTA) || !temTexto(el)) continue;
+        if (!el.getClientRects().length) continue;
+        const cs = getComputedStyle(el);
+        if (cs.visibility === "hidden" || parseFloat(cs.opacity) === 0) continue;
+        const cor = le(cs.color); if (!cor) continue;
+        const fundo = fundoDe(el);
+        const texto = cor[3] < 1 ? mistura(cor, fundo) : cor;
+        const grande = parseFloat(cs.fontSize) >= 24 || (parseFloat(cs.fontSize) >= 18.66 && parseInt(cs.fontWeight) >= 700);
+        if (contraste(texto, fundo) >= (grande ? 3 : 4.5)) continue;
+        let melhor = opcoes[0], mc = 0;
+        for (const o of opcoes) { const k = contraste(o, fundo); if (k > mc + .01) { mc = k; melhor = o; } }
+        if (!el.hasAttribute(MARCA)) { const v = el.style.getPropertyValue("color"); el.setAttribute(MARCA, v ? v + "|" + el.style.getPropertyPriority("color") : "-"); }
+        el.style.setProperty("color", `rgb(${melhor[0] | 0},${melhor[1] | 0},${melhor[2] | 0})`, "important");
+        corrigidos++;
+      }
+      if (i < els.length) setTimeout(passo, 0); else { rodando = false; raiz.setAttribute("data-ivac-leg-corrigidos", String(corrigidos)); }
+    };
+    passo();
+  }
+  function agenda(espera) {
+    clearTimeout(fila);
+    fila = setTimeout(() => { restaura(); raiz.removeAttribute("data-ivac-leg-corrigidos"); if (raiz.hasAttribute("data-ivac-design")) requestAnimationFrame(() => requestAnimationFrame(varre)); }, espera);
+  }
+  window.addEventListener("ivac-aparencia", () => agenda(60));
+  new MutationObserver(m => { if (m.some(x => x.attributeName === "data-ivac-design" || x.attributeName === "style" || x.attributeName === "class")) agenda(60); }).observe(raiz, { attributes: true, attributeFilter: ["data-ivac-design", "class", "style"] });
+  const iniciaCorpo = () => {
+    new MutationObserver(m => { if (!rodando && raiz.hasAttribute("data-ivac-design") && m.some(x => x.type === "childList" && x.addedNodes.length)) agenda(400); }).observe(document.body, { childList: true, subtree: true });
+    agenda(300);
+  };
+  if (document.body) iniciaCorpo(); else document.addEventListener("DOMContentLoaded", iniciaCorpo);
+  window.__ivacLegibilidade = { versao: 1, varrer: () => agenda(0), corrigidos: () => corrigidos };
+})();
