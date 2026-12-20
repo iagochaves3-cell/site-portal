@@ -13,10 +13,10 @@ html, body, body *, body *::before, body *::after {
   @layer site-print-contrast {
     html, body, body *, body *::before, body *::after {
       color-scheme: light !important;
-      color: #000 !important;
-      -webkit-text-fill-color: #000 !important;
-      background: #fff !important;
-      border-color: #666 !important;
+      color: var(--ivac-sobre-destaque,#000000) !important;
+      -webkit-text-fill-color: var(--ivac-sobre-destaque,#000000) !important;
+      background: var(--ivac-destaque,#ffffff) !important;
+      border-color: var(--ivac-linha,#666666) !important;
       box-shadow: none !important;
       text-shadow: none !important;
     }
@@ -25,10 +25,10 @@ html, body, body *, body *::before, body *::after {
 
 /* User-provided background shared across application and standalone pages. */
 @media screen {
-  html { min-height: 100%; background-color: #03142b; }
+  html { min-height: 100%; background-color: var(--ivac-bg,#03142b); }
   html body {
     min-height: 100vh;
-    background: #03142b url("/images/emergencia-pediatrica-background.png") center top / cover no-repeat fixed !important;
+    background: var(--ivac-bg,#03142b) url("/images/emergencia-pediatrica-background.png") center top / cover no-repeat fixed !important;
   }
   html body::before { content: none !important; }
 }

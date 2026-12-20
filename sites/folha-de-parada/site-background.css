@@ -1,6 +1,6 @@
 html[data-site-background="dark-texture"] {
   min-height: 100%;
-  background-color: #070809;
+  background-color: var(--ivac-bg,#070809);
   background-image: url("/images/dark-texture-background-4k.webp");
   background-position: center top;
   background-repeat: no-repeat;
@@ -22,6 +22,6 @@ html[data-site-background="dark-texture"] body {
 @media print {
   html[data-site-background="dark-texture"],
   html[data-site-background="dark-texture"] body {
-    background: #fff !important;
+    background: var(--ivac-destaque,#ffffff) !important;
   }
 }
