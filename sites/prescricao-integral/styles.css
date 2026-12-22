@@ -55,3 +55,7 @@ input,select,textarea{background:var(--ivac-bg,#09090a);border-color:var(--ivac-
 @media(max-width:680px){.site-credit{padding:18px 17px;align-items:flex-end;text-align:right}}
 
 .patient-extra [hidden]{display:none!important}
+
+/* Regra Mestre de 21/12/2026: alertas só na camada do prescritor, em vermelho, expansíveis; nunca na receita impressa. */
+.alertas-prescritor{border:1px solid var(--danger,#e5484d);border-radius:10px;padding:10px 14px;margin:0 0 14px;color:var(--danger,#e5484d);font-size:.85rem;line-height:1.5}.alertas-prescritor summary{cursor:pointer;font-weight:700}.alertas-prescritor .alertas-lista{margin:8px 0 8px 18px;padding:0}.alertas-prescritor .alertas-lista li{margin:4px 0}.alertas-prescritor .nivel-critico strong{text-decoration:underline}.alertas-prescritor .check-label{color:inherit;margin-top:8px}.alertas-prescritor .small-text{color:var(--muted);margin-top:6px}
+@media print{.alertas-prescritor,.alerta-dose,[data-ivac-alerta]{display:none!important}}

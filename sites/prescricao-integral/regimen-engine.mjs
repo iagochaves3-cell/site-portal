@@ -41,7 +41,8 @@ export function calculateFluidVolume(i){
 export function prepareAdditionalRegimen(r,p,presentationIndex=0,durationChoice=''){
  const emissionBlockReason=regimenPrescriptionBlockReason(r);if(emissionBlockReason)throw Error(emissionBlockReason);
  const requiredChecks=r.requiredClinicalChecks||[];
- if(requiredChecks.length&&(!Array.isArray(p.regimenChecks)||requiredChecks.some(c=>!p.regimenChecks.includes(c.id))))throw Error('Confirme as condições clínicas específicas deste esquema antes de calcular ou emitir.');
+ // Regra Mestre: condição clínica não confirmada vira alerta ao prescritor, sem travar o cálculo.
+ const tickedChecks=Array.isArray(p.regimenChecks)?p.regimenChecks:[],uncheckedClinical=requiredChecks.filter(c=>!tickedChecks.includes(c.id)).map(c=>c.label);
  const age=p.age||p,months=Number(age.years||0)*12+Number(age.months||0)+Number(age.days||0)/30.4375,weight=number(p.weight);
  const v=r.presentations[presentationIndex];if(!v)throw Error('Apresentação não encontrada.');
  if(v.minMonths!==undefined&&(months<v.minMonths||(v.minExclusive&&months===v.minMonths))||v.maxMonths!==undefined&&months>=v.maxMonths)throw Error('Apresentação fora da faixa etária.');
@@ -91,8 +92,8 @@ export function prepareAdditionalRegimen(r,p,presentationIndex=0,durationChoice=
  });
  const course=effective.acuteCourse?{window:effective.acuteCourse,maximumAdministrations:phases.length,maximumTotal:phases.reduce((sum,x)=>sum+x.result.administered,0),unit:phases[0].result.unit}:null;
  if(course&&(!phases.every(x=>x.result.single&&x.result.unit===course.unit)||!Number.isFinite(course.maximumTotal)))throw Error('Etapas de curso agudo incompatíveis.');
- const snapshot={regimenId:r.id,version:r.reviewedAt,presentationIndex,durationChoice:selectedDuration,ageMonths:months,weight,phases,...(requiredChecks.length?{clinicalChecks:requiredChecks.map(c=>c.id)}:{}),...(course?{course}:{}),...(effective.acuteRescue?{acuteRescue:true}:{})};
- return {...effective,presentation:v.label,duration,phases,result:phases[0].result,course,calculation:snapshot,reference:r.sources.join(' · ')+' · revisão documental '+r.reviewedAt};
+ const snapshot={regimenId:r.id,version:r.reviewedAt,presentationIndex,durationChoice:selectedDuration,ageMonths:months,weight,phases,...(requiredChecks.length?{clinicalChecks:requiredChecks.filter(c=>tickedChecks.includes(c.id)).map(c=>c.id)}:{}),...(course?{course}:{}),...(effective.acuteRescue?{acuteRescue:true}:{})};
+ return {...effective,presentation:v.label,duration,phases,result:phases[0].result,course,uncheckedClinical,calculation:snapshot,reference:r.sources.join(' · ')+' · revisão documental '+r.reviewedAt};
 }
 
 export function administrationText(result){
