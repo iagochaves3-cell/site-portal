@@ -19,7 +19,9 @@ export function withClinicalDefaults(input={}){
  return {...data,assumedFields:[...assumed]};
 }
 function historyUnconfirmed(data,key){const value=data?.[key];return typeof value!=='string'||!value.trim()||data.assumedFields?.includes(key)||!/\p{L}/u.test(value)||/desconhec|nao inform|nao esclarec|nao sei|nao (?:avaliad|investigad|pesquisad|verificad)|nao (?:ha|tem|possui) inform|sem inform|ignorada?|unknown|^pendentes?$|^a (?:avaliar|investigar|esclarecer)$|^n\s*[/.-]\s*i$|^n\/?a$|^a confirmar$/.test(norm(value).trim());}
-export function assertConfirmedHistory(input){const data=withClinicalDefaults(input);for(const key of ['allergies','comorbidities'])if(historyUnconfirmed(data,key))throw Error('Informe explicitamente alergias e comorbidades; dados ausentes ou desconhecidos não liberam prescrição.');return data;}
+// Regra Mestre de 21/12/2026 (seções 3 e 13) e R16 do Receita PED: alergias e comorbidades entram quando o prescritor informa; a ausência não trava cálculo nem emissão.
+export function assertConfirmedHistory(input){return withClinicalDefaults(input);}
+export function historyNotInformed(input){const data=withClinicalDefaults(input);return ['allergies','comorbidities'].filter(key=>historyUnconfirmed(data,key));}
 export function historyLabel(data,key){if(['allergies','comorbidities','renal','hepatic'].includes(key)&&(data.assumedFields?.includes(key)||data[key]===undefined||data[key]===null||String(data[key]).trim()===''))return 'não informado — confirmar';const value=String(data[key]??'não informado');return data.assumedFields?.includes(key)?(key==='notes'?'não informadas':value)+' (padrão por omissão)':value;}
 function organFunctionFromText(t,key){
  const word=key==='renal'?'renal':'hepatica';

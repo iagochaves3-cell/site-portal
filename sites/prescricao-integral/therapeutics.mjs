@@ -1,4 +1,4 @@
-import {calculateDose,number,norm} from './core.mjs';
+import {calculateDose,number,norm,fmt} from './core.mjs';
 import {findGuidanceProfile} from './guidance.mjs';
 import {additionalRegimens} from './medication-regimens.mjs';
 import {prepareAdditionalRegimen,regimenPrescriptionBlockReason} from './regimen-engine.mjs';
@@ -52,8 +52,10 @@ export function isNonSevereDelayedBetaAllergy(value){
  return /nao imediat|tardi[ao]|exantema benigno/.test(a)&&!/cefal|anafil|angioedema|broncoespasmo|imediat|grave|stevens|johnson|dress|necro|bolha|mucosa/.test(residual);
 }
 export function regimenEligibility(r,p){
- const emissionBlockReason=regimenPrescriptionBlockReason(r);if(emissionBlockReason)return {eligible:false,reasons:[emissionBlockReason]};
- const months=patientMonths(p),weight=Number(String(p.weight||'').replace(',','.')),reasons=[];
+ // Regra Mestre de 21/12/2026: só o que impede a conta (idade ou peso ausentes, dose não mensurável, esquema sem fonte suficiente) fica em reasons e trava.
+ // Todo o resto vai para alerts: aparece só para o prescritor e não trava seleção, cálculo nem emissão.
+ const emissionBlockReason=regimenPrescriptionBlockReason(r);if(emissionBlockReason)return {eligible:false,reasons:[emissionBlockReason],alerts:[]};
+ const months=patientMonths(p),weight=Number(String(p.weight||'').replace(',','.')),reasons=[],hard=[];
  if(closureRegimenIds.has(r.id)){
   const medicationHistory=norm(String(p.medications??'')).trim();
   if(!/\p{L}/u.test(medicationHistory)||p.assumedFields?.includes('medications')||/^n\s*(?:[/._-]\s*)?[ia]\s*\.?$/.test(medicationHistory)||/\b(?:unknown|desconhecid[oa]s?|nao informad[oa]s?|nao sabe|nao sei|nao avaliad[oa]s?|nao verificad[oa]s?|ignorad[oa]s?|sem dados|a confirmar|pendente)\b/.test(medicationHistory))reasons.push('Registre os medicamentos em uso, ou sua ausência conhecida; história ausente ou desconhecida não libera este esquema.');
@@ -73,16 +75,15 @@ export function regimenEligibility(r,p){
  if(r.avoidTerms?.some(t=>(['febre','febril'].includes(t)?feverText:clinicalText).includes(norm(t))))reasons.push('Condição/interação descrita nos dados é incompatível com este ramo: '+r.contraindications);
  if((r.observedOnly||r.observedBelowMonths!==undefined&&months<r.observedBelowMonths||r.severeRequiresObserved&&p.severe)&&!['observed','hospital'].includes(p.careSetting))reasons.push('Esquema para unidade assistencial com observação, não para administração domiciliar.');
  if(r.severeOnly&&!p.severe)reasons.push('Este ramo corresponde a exacerbação grave; a gravidade precisa estar identificada no atendimento.');
- if(!Number.isFinite(months)||months<r.minMonths||(r.minExclusive&&months===r.minMonths)||months>=216||months>r.maxMonths||(r.maxMonthsExclusive&&months===r.maxMonths))reasons.push('Idade fora da faixa deste esquema ou não informada.');
- if(!Number.isFinite(weight)||weight<=0||weight>300)reasons.push('Informe peso válido em kg.');
+ if(!Number.isFinite(months))hard.push('Informe a idade do paciente.');
+ else if(months<r.minMonths||(r.minExclusive&&months===r.minMonths)||months>=216||months>r.maxMonths||(r.maxMonthsExclusive&&months===r.maxMonths))reasons.push('Idade fora da faixa documentada para este esquema.');
+ if(!Number.isFinite(weight)||weight<=0||weight>300)hard.push('Informe peso válido em kg.');
  if(r.weightAbove!==undefined&&weight<=r.weightAbove)reasons.push('Peso fora da faixa específica deste esquema.');
  if(r.minWeight&&weight<r.minWeight||r.maxWeight&&(weight>r.maxWeight||r.maxWeightExclusive&&weight===r.maxWeight))reasons.push('Peso fora da faixa específica da apresentação.');
  if(p.severe&&(r.nonSevereOnly||['amox-cap','amox-sinus','cefalexin-skin'].includes(r.id)))reasons.push('Este esquema atende quadros não graves; individualize a condição grave.');
- if(r.family==='antitussive'&&!coughAssessment(p).eligible)reasons.push(coughAssessment(p).message);
+ if(r.family==='antitussive'){const cough=coughAssessment(p),informed=p.coughType&&p.coughType!=='none';if(!cough.eligible&&informed&&!/Informe há quantos dias|Confirme se há sinais/.test(cough.message))reasons.push(cough.message);else if(!informed&&Number.isFinite(months)&&months<24)reasons.push('Antitussígeno em menor de 2 anos: individualizar após avaliação pediátrica.');}
  if(r.requiresProductiveCough&&(p.coughType!=='wet'||!(Number(p.coughDays)>0)||Number(p.coughDays)>=28||!['no',false].includes(p.respiratoryAlarm)))reasons.push('Confirme tosse produtiva com secreção espessa, duração menor que 4 semanas e ausência de sinais respiratórios de alarme; este adjuvante não atende tosse seca ou broncoespasmo.');
- if(r.symptom==='vomiting'&&!p.vomiting)reasons.push('Confirme a presença de vômitos.');
  if(r.id==='ondansetron-gea'){if(!['observed','hospital'].includes(p.careSetting))reasons.push('Este esquema é para administração na unidade assistencial; selecione o contexto avaliado.');if(/qt longo|arritmia|cardiopatia|apomorfina|hipocalemia|hipomagnesemia|obstrucao/.test(norm([p.comorbidities,p.notes,p.medications].join(' '))))reasons.push('Risco específico para ondansetrona: definir outro plano individual.');}
- if(r.symptom==='pain'&&!p.pain)reasons.push('Confirme dor ou febre com desconforto.');
  if(r.diagnoses?.length&&!regimenDiagnosisMatches(r,p.diagnosis))reasons.push('O diagnóstico deve corresponder à indicação específica do esquema.');
  if(r.ingredient==='ibuprofeno'&&/dengue|desidrat|sangramento|insuficiencia renal|doenca renal|disfuncao renal/.test(norm([p.diagnosis,p.comorbidities,p.notes,p.medications].join(' '))))reasons.push('Possível contraindicação a ibuprofeno nos dados informados.');
  if(r.ingredient==='dropropizina'&&/asma|hipotensao|insuficiencia respiratoria/.test(norm([p.diagnosis,p.comorbidities,p.notes,p.medications].join(' '))))reasons.push('Contraindicação a dropropizina nos dados informados.');
@@ -95,19 +96,29 @@ export function regimenEligibility(r,p){
  if(r.id==='desloratadine'&&/qt longo|arritmia|cardiopatia|convuls|epilepsia|hipocalemia|hipomagnesemia/.test(norm([p.comorbidities,p.notes,p.medications].join(' '))))reasons.push('Condição de risco para desloratadina: exige outro plano individual.');
  if(r.id==='cefalexin-strep'&&/cefal|anafil|imediat|grave|angioedema|broncoespasmo/.test(norm(p.allergies||'')))reasons.push('Reação descrita não é adequada à alternativa cefalexina deste ramo.');
  if(r.family==='beta-lactam'&&/penicil|betalact|beta lact|amoxicil|cefal/.test(norm(p.allergies||''))&&r.id!=='cefalexin-strep'&&!(r.allowNonImmediateBeta&&isNonSevereDelayedBetaAllergy(p.allergies)))reasons.push('Alergia relevante informada: selecionar alternativa após avaliação individual.');
- if(r.requiresMeasurableQuantity&&reasons.length===0){
+ if(r.requiresMeasurableQuantity&&hard.length===0){
   // This check only asks whether the numeric dose can be measured. It does not
   // persist clinical declarations or permit export; prepareRegimen still checks
   // the declarations supplied with the individual prescription item.
   const measurable=r.presentations.some((v,i)=>{try{prepareAdditionalRegimen(r,{...p,regimenChecks:(r.requiredClinicalChecks||[]).map(c=>c.id)},i,r.durationOptions?.[0]||'');return true;}catch{return false;}});
-  if(!measurable)reasons.push('A apresentação disponível não permite medir esta dose com o fracionamento permitido e desvio de até 5%. Selecionar outra apresentação ou tratamento respaldado para este peso.');
+  if(!measurable)hard.push('A apresentação disponível não permite medir esta dose com o fracionamento permitido e desvio de até 5%. Selecionar outra apresentação ou tratamento respaldado para este peso.');
  }
- return {eligible:reasons.length===0,reasons};
+ return {eligible:hard.length===0,reasons:hard,alerts:[...new Set(reasons)]};
 }
 export function prepareRegimen(id,p,presentationIndex=0,durationChoice=''){
  const r=regimens.find(r=>r.id===id);if(!r)throw Error('Esquema não encontrado.');
  const eligibility=regimenEligibility(r,p);if(!eligibility.eligible)throw Error(eligibility.reasons.join(' '));
- if(r.catalogNew)return prepareAdditionalRegimen(r,p,presentationIndex,durationChoice);
+ const prepared=r.catalogNew?prepareAdditionalRegimen(r,p,presentationIndex,durationChoice):prepareLegacyRegimen(r,p,presentationIndex,durationChoice);
+ return {...prepared,alerts:[...new Set([...eligibility.alerts,...preparedDoseAlerts(prepared)])]};
+}
+function preparedDoseAlerts(prepared){
+ const out=[];
+ for(const phase of prepared.phases||[{result:prepared.result}]){const x=phase.result;if(x?.cappedByLimit&&Number.isFinite(x.raw)&&Number.isFinite(x.capped)){const unit=x.unit==='U'?'UI':x.unit;out.push('Acima do teto: pelo peso a dose seria '+fmt(x.raw,4)+' '+unit+' por tomada; a receita usa o teto de '+fmt(x.capped,4)+' '+unit+'.');}}
+ for(const label of prepared.uncheckedClinical||[])out.push('Condição clínica não confirmada: '+label);
+ if(/off-?label/i.test(prepared.offLabel||''))out.push('Off-label: '+prepared.offLabel);
+ return out;
+}
+function prepareLegacyRegimen(r,p,presentationIndex=0,durationChoice=''){
  const v=r.presentations[presentationIndex];if(!v)throw Error('Selecione uma apresentação válida.');
  const months=patientMonths(p),weight=number(p.weight);let dose=r.dose,maxDose=r.maxDose,maxDay=r.maxDay;
  if(r.id==='loratadine')dose=months>144||weight>30?10:5;
@@ -119,18 +130,22 @@ export function prepareRegimen(id,p,presentationIndex=0,durationChoice=''){
  const duration=r.durationOptions?durationChoice:r.durationRule==='oma'?'por '+(months<24||p.severe===true?10:months<72?7:5)+' dias':r.duration;
  return {...r,presentation:v.label,duration,form,result:calculateDose(form),reference:r.sources.join(' · ')+' · consulta 26/09/2026 · '+THERAPY_VERSION};
 }
-export function validateTherapyCombination(items){
+const familyLabels={antitussive:'antitussígenos',antihistamine:'anti-histamínicos',analgesic:'analgésicos e antitérmicos','beta-lactam':'antibióticos betalactâmicos',corticosteroid:'corticoides',macrolide:'macrolídeos',anthelmintic:'anti-helmínticos',antiparasitic:'antiparasitários','oral-iron':'ferro oral','vitamin-d':'vitamina D','inhaled-corticosteroid':'corticoides inalatórios','nasal-corticosteroid':'corticoides nasais','inhaled-saba':'broncodilatadores de curta ação','ocular-antihistamine':'anti-histamínicos oculares','topical-calcineurin':'inibidores de calcineurina tópicos','stimulant-laxative':'laxativos estimulantes',antiflatulent:'antiflatulentos','ocular-antibiotic':'antibióticos oculares','topical-antibiotic':'antibióticos tópicos','skin-barrier':'protetores de barreira','rectal-laxative':'laxativos retais',folate:'folato',ppi:'inibidores da bomba de prótons','systemic-antifungal':'antifúngicos sistêmicos','topical-antifungal':'antifúngicos tópicos','oral-antifungal':'antifúngicos orais'};
+// Regra Mestre de 21/12/2026: associações e duplicidades viram alertas ao prescritor; nenhuma seleção é recusada nem desfeita (R15, R19).
+export function therapyCombinationAlerts(items){
+ const out=[],add=m=>{if(!out.includes(m))out.push(m);};
  const selected=items.map(x=>regimens.find(r=>r.id===x.regimenId)).filter(Boolean);
- if(selected.filter(r=>r.family==='mucoactive').length>1)throw Error('Mucolíticos e expectorantes são alternativas neste plano. Escolha um único esquema.');
- if(selected.some(r=>r.family==='mucoactive')&&selected.some(r=>r.family==='antitussive'))throw Error('Não associar antitussígeno e mucolítico/expectorante: risco de retenção de secreções.');
- if(selected.some(r=>r.family==='nsaid')&&selected.filter(r=>r.family==='nsaid'||r.ingredient==='ibuprofeno').length>1)throw Error('Não associar dois anti-inflamatórios não esteroides.');
- for(const r of selected)if(r.requiresAcuteSaba&&!selected.some(s=>s.family==='inhaled-saba'&&s.acuteCourse))throw Error('Adicionar primeiro um esquema de salbutamol para crise na unidade: ipratrópio é adjuvante e não deve ser usado isoladamente.');
- for(const r of selected)for(const term of r.avoidTerms||[])if(items.some(x=>x.regimenId!==r.id&&norm(x.name).includes(norm(term))))throw Error('Combinação incompatível com '+r.name+': '+r.contraindications);
- const groups=new Map();for(const x of items){const r=regimens.find(r=>r.id===x.regimenId),ingredient=r?.ingredient||norm(x.name).replace(/\s*\(.*/,''),key=r?.combinationKey||ingredient,family=r?.family; if(groups.has('ingredient:'+key))throw Error('Princípio ativo duplicado: '+ingredient+'. Selecione um único esquema.');groups.set('ingredient:'+key,true);if(['antitussive','antihistamine','analgesic','beta-lactam','corticosteroid','macrolide','anthelmintic','antiparasitic','oral-iron','vitamin-d','inhaled-corticosteroid','nasal-corticosteroid','inhaled-saba','ocular-antihistamine','topical-calcineurin','stimulant-laxative','antiflatulent','ocular-antibiotic','topical-antibiotic','skin-barrier','rectal-laxative','folate','ppi','systemic-antifungal','topical-antifungal','oral-antifungal'].includes(family)){if(groups.has(family))throw Error('Os itens de '+family+' são alternativas. Escolha um único esquema ou registre plano especializado individualizado.');groups.set(family,true);}}
- if(selected.some(r=>r.id==='budesonide-croup')&&selected.some(r=>r.id==='dexamethasone-croup'))throw Error('Budesonida e dexametasona são alternativas para crupe neste plano; não associar rotineiramente.');
- if(groups.has('antitussive')&&items.some(x=>/acetilcisteina|ambroxol|bromexina|guaifenesina|carbocisteina/.test(norm(x.name))))throw Error('Rever associação de supressor da tosse com mucolítico/expectorante.');
- if(groups.has('ingredient:mebendazol')&&items.some(x=>/metronidazol/.test(norm(x.name))))throw Error('Evitar associação de mebendazol e metronidazol pelo risco de reação cutânea grave.');
- if(groups.has('ingredient:cetirizina')&&groups.has('ingredient:levocetirizina'))throw Error('Cetirizina e levocetirizina são alternativas, não associar.');
- if(groups.has('antitussive')&&groups.has('antihistamine'))throw Error('Rever associação de antitussígeno com anti-histamínico: sedação e interações.');
- return true;
+ if(selected.filter(r=>r.family==='mucoactive').length>1)add('Mais de um mucolítico ou expectorante selecionado: são alternativas neste plano.');
+ if(selected.some(r=>r.family==='mucoactive')&&selected.some(r=>r.family==='antitussive'))add('Antitussígeno com mucolítico ou expectorante: risco de retenção de secreções.');
+ if(selected.some(r=>r.family==='nsaid')&&selected.filter(r=>r.family==='nsaid'||r.ingredient==='ibuprofeno').length>1)add('Dois anti-inflamatórios não esteroides selecionados: risco de associação.');
+ for(const r of selected)if(r.requiresAcuteSaba&&!selected.some(s=>s.family==='inhaled-saba'&&s.acuteCourse))add('Ipratrópio é adjuvante: não há esquema de salbutamol para crise selecionado junto.');
+ for(const r of selected)for(const term of r.avoidTerms||[])if(items.some(x=>x.regimenId!==r.id&&norm(x.name).includes(norm(term))))add('Combinação com risco em '+r.name+': '+r.contraindications);
+ const groups=new Map();for(const x of items){const r=regimens.find(r=>r.id===x.regimenId),ingredient=r?.ingredient||norm(x.name).replace(/\s*\(.*/,''),key=r?.combinationKey||ingredient,family=r?.family;if(groups.has('ingredient:'+key))add('Princípio ativo duplicado: '+ingredient+'. Conferir se a duplicidade é intencional.');groups.set('ingredient:'+key,true);if(familyLabels[family]){if(groups.has(family))add('Mais de um item de '+familyLabels[family]+' selecionado: conferir se a associação é intencional.');groups.set(family,true);}}
+ if(selected.some(r=>r.id==='budesonide-croup')&&selected.some(r=>r.id==='dexamethasone-croup'))add('Budesonida e dexametasona são alternativas para crupe neste plano; a associação não é rotineira.');
+ if(groups.has('antitussive')&&items.some(x=>/acetilcisteina|ambroxol|bromexina|guaifenesina|carbocisteina/.test(norm(x.name))))add('Supressor da tosse com mucolítico ou expectorante: rever a associação.');
+ if(groups.has('ingredient:mebendazol')&&items.some(x=>/metronidazol/.test(norm(x.name))))add('Mebendazol com metronidazol: risco de reação cutânea grave.');
+ if(groups.has('ingredient:cetirizina')&&groups.has('ingredient:levocetirizina'))add('Cetirizina e levocetirizina são alternativas: duplicidade de anti-histamínico.');
+ if(groups.has('antitussive')&&groups.has('antihistamine'))add('Antitussígeno com anti-histamínico: risco de sedação e interações.');
+ return out;
 }
+export function validateTherapyCombination(){return true;}
