@@ -62,16 +62,22 @@ const resultChoices=(box,ind,m,role,origin)=>{
  const alertKey='poso-item-'+m.id+'-'+id;
  const review=add(view,'label','',{class:'check'});const check=add(review,'input','',{type:'checkbox'});review.append(document.createTextNode('Assumo a responsabilidade pela validação: conferi indicação, frasco, medida e precauções da ficha.'));
  const apply=add(view,'button','Adicionar ao resumo',{type:'button',class:'button primary'});
- let result, lastPres;
+ let result, lastPres, touched=false, autoValue;
  function repaint(){
    const p=m.present.find(x=>x.id===pres.value);
    const inputs=patient($('weight').value,$('ageYears').value,$('ageMonths').value);
    if(lastPres!==p?.id){check.checked=false;lastPres=p?.id;}
    tracker.textContent=p?printRef(p.source):'';
-   if(clinical)result=calculate(id,p?.id,inputs,{measure:measure?.value});
+   const calc=()=>{const auto=!!measure&&autoValue!==undefined&&measure.value===autoValue;return clinical?calculate(id,p?.id,inputs,{measure:measure?.value,auto}):calculate(id,p.id,inputs,{severe:option?.value,measure:measure?.value,auto})};
+   if(clinical)result=calc();
    else if(!id)result={why:'Escolha uma indicação da planilha.'};
    else if(!p)result={why:'Selecione a apresentação para conferir a posologia.'};
-   else result=calculate(id,p.id,inputs,{severe:option?.value,measure:measure?.value});
+   else result=calc();
+   // Regra Mestre: o volume calculado já entra preenchido (arredondado para baixo, sem passar do teto); o prescritor pode trocar.
+   if(measure&&!touched&&!measure.value.trim()&&!result.why&&Number.isFinite(result.vol)&&result.vol>0){
+     const v=result.vol>=1?Math.floor(result.vol*10+1e-6)/10:Math.floor(result.vol*100+1e-6)/100;
+     if(v>0){autoValue=String(v).replace('.',',');measure.value=autoValue;result=calc();}
+   }
    const ok=!result.why;
    const unsupportedScheme='A planilha não traz uma regra reconciliada para este esquema. A indicação permanece disponível para consulta.';
    detail.textContent=result.why===unsupportedScheme?'Cálculo indisponível para esta apresentação.':result.why||'Conferência com os limites da planilha.';
@@ -83,9 +89,10 @@ const resultChoices=(box,ind,m,role,origin)=>{
    if(measure?.parentNode)measure.parentNode.hidden=!ok;
  }
  review.hidden=true;apply.hidden=true;
- function invalidate(){check.checked=false; if(selections.delete(m.id))renderSummary();repaint()}
- pres.addEventListener('change',()=>{if(measure)measure.value='';invalidate()});
- option?.addEventListener('change',invalidate);measure?.addEventListener('input',invalidate);
+ // Trocar apresentação, gravidade ou volume atualiza o item no resumo; nada sai do resumo sozinho.
+ function invalidate(){check.checked=false;repaint();if(selections.has(m.id)){const p=m.present.find(x=>x.id===pres.value);const value=result?.copy&&p?family(m.name,p.text,result):'';if(value)selections.set(m.id,{mid:m.id,name:m.name,text:value,asNeeded:result.asNeeded});renderSummary();}}
+ pres.addEventListener('change',()=>{if(measure){measure.value='';touched=false;}invalidate()});
+ option?.addEventListener('change',invalidate);measure?.addEventListener('input',()=>{touched=true;invalidate()});
  check.addEventListener('change',repaint);
  apply.addEventListener('click',()=>{
    if(!result?.copy)return;
@@ -118,7 +125,7 @@ function makeMed(){
  for(const i of [...m.ind].sort(sort))control.append(createOption(i.id,i.name+(registered[i.id]?' · cálculo conferido':'')));
  control.disabled=!m.ind.length;
  const output=add(box,'div');
- const re=()=>{currents=[];output.replaceChildren();ivacAvisos.limpar('poso-item-');if(selections.delete(m.id))renderSummary();resultChoices(output,m.ind.find(x=>x.id===control.value),m,null,m.origin)};
+ const re=()=>{currents=[];output.replaceChildren();ivacAvisos.limpar('poso-item-');resultChoices(output,m.ind.find(x=>x.id===control.value),m,null,m.origin)};
  control.addEventListener('change',re);re();
 }
 function makeDx(){
@@ -157,7 +164,7 @@ function clearSummary(){selections.clear();$('ownCare').value='';status.textCont
 function switchTab(which,focus=false){
  const previous=mode; mode=which;for(const t of tabs){let active=t===which;$(t).setAttribute('aria-selected',String(active));$(t).tabIndex=active?0:-1;$($(t).getAttribute('aria-controls')).hidden=!active;}
  $('patient').hidden=which==='tw';$('summary').hidden=which==='tw';
- if(which!=='tw'&&selectionMode!==which){selectionMode=which;clearSummary();if(which==='tm')makeMed();else makeDx();}
+ if(which!=='tw'&&selectionMode!==which){selectionMode=which;if(which==='tm')makeMed();else makeDx();renderSummary();}
  if(which==='tw'&&previous!=='tw'&&meta)renderGrid();
  if(focus)$(which).focus();
 }

@@ -84,7 +84,7 @@ export function calculate(ind,pres,p,opts={}){
  const measurable=opts.measure!==undefined&&/^\d+(?:[.,]\d{1,2})?$/.test(String(opts.measure).trim())&&measure>0;
  if(measurable){
   if(actual>high+1e-8)warn(alertaTeto(actual,high,w,'mg/dose','Dose conferida pelo volume'));
-  else if(actual<low-1e-8)warn(`Dose conferida pelo volume abaixo da faixa: ${fmtA(actual,2)} mg (faixa ${fmtA(low,2)} a ${fmtA(high,2)} mg/dose).`);
+  else if(actual<low-1e-8&&!(opts.auto&&low-actual<=0.1*c+1e-8))warn(`Dose conferida pelo volume abaixo da faixa: ${fmtA(actual,2)} mg (faixa ${fmtA(low,2)} a ${fmtA(high,2)} mg/dose).`);
   if(actual*times>day+1e-8)warn(alertaTeto(actual*times,day,w,'mg/24 h','Dose diária conferida'));
  }
  // P7: OMA sem gravidade informada copia com 'duração: definir'.
