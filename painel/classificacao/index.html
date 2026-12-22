@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Classificação das medicações</title>
+<style>
+  :root {
+    --bg: var(--ivac-bg, #f4efe7);
+    --surface: var(--ivac-surface, #fffdf9);
+    --text: var(--ivac-text, #2b2622);
+    --muted: var(--ivac-muted, #6b625a);
+    --border: var(--ivac-border, #ddd3c6);
+    --accent: var(--ivac-accent, #5b6f86);
+    --tag-bg: var(--ivac-tag-bg, #ece5da);
+    --tag-a: var(--ivac-tag-a, #2f6b4f);
+    --tag-b: var(--ivac-tag-b, #4f6b8a);
+    --tag-c: var(--ivac-tag-c, #8a6d3b);
+    --tag-none: var(--ivac-tag-none, #7a736b);
+    --offlabel: var(--ivac-offlabel, #b3261e);
+    --radius: var(--ivac-radius, 10px);
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.5;
+    font-size: 16px;
+  }
+  main { max-width: 1100px; margin: 0 auto; padding: 1.25rem 1rem 3rem; }
+  h1 { font-size: 1.5rem; margin: 0 0 .25rem; }
+  .nota-topo { margin: 0 0 1rem; color: var(--muted); font-size: .95rem; }
+  .meta { color: var(--muted); font-size: .85rem; margin: 0 0 1rem; }
+  details.legenda {
+    background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+    padding: .6rem .9rem; margin-bottom: 1rem;
+  }
+  details.legenda summary { cursor: pointer; font-weight: 600; }
+  details.legenda dl { margin: .6rem 0 0; display: grid; grid-template-columns: max-content 1fr; gap: .35rem .9rem; }
+  details.legenda dt { font-weight: 600; }
+  details.legenda dd { margin: 0; color: var(--muted); }
+  .busca { display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; margin-bottom: 1rem; }
+  .busca label { font-weight: 600; }
+  .busca input {
+    flex: 1 1 260px; padding: .55rem .7rem; font-size: 1rem;
+    border: 1px solid var(--border); border-radius: var(--radius); background: var(--surface); color: var(--text);
+  }
+  .busca input:focus-visible { outline: 3px solid var(--accent); outline-offset: 1px; }
+  #contagem { color: var(--muted); font-size: .9rem; }
+  .lista { list-style: none; margin: 0; padding: 0; display: grid; gap: .8rem; }
+  .card {
+    background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+    padding: .9rem 1rem; display: grid; grid-template-columns: 1fr; gap: .5rem;
+  }
+  @media (min-width: 860px) {
+    .card { grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); column-gap: 1.25rem; }
+    .card .fontes { grid-column: 2; grid-row: 1 / span 4; border-left: 1px solid var(--border); padding-left: 1rem; }
+  }
+  .card h2 { font-size: 1.1rem; margin: 0; }
+  .card h2 .num { color: var(--muted); font-weight: 500; margin-right: .3rem; }
+  .indicacao { margin: 0; color: var(--muted); }
+  .tags { display: flex; flex-wrap: wrap; gap: .35rem; }
+  .tag {
+    display: inline-block; font-size: .78rem; line-height: 1.2; padding: .22rem .5rem;
+    border-radius: 999px; background: var(--tag-bg); color: var(--text); border: 1px solid var(--border);
+  }
+  .tag.rec-A { background: var(--tag-a); color: #fff; border-color: var(--tag-a); }
+  .tag.rec-B { background: var(--tag-b); color: #fff; border-color: var(--tag-b); }
+  .tag.rec-C { background: var(--tag-c); color: #fff; border-color: var(--tag-c); }
+  .tag.rec-none { background: transparent; color: var(--tag-none); border-color: var(--tag-none); }
+  .tag.offlabel { background: var(--offlabel); color: #fff; border-color: var(--offlabel); font-weight: 600; }
+  .detalhe { margin: 0; font-size: .9rem; }
+  .detalhe b { font-weight: 600; }
+  .fontes h3 { font-size: .85rem; margin: 0 0 .3rem; color: var(--muted); text-transform: uppercase; letter-spacing: .03em; }
+  .fontes ol { margin: 0; padding-left: 1.1rem; font-size: .85rem; }
+  .fontes li { margin-bottom: .3rem; }
+  .fontes a { color: var(--accent); word-break: break-word; }
+  .fontes a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .vazio, .erro { padding: 1rem; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); }
+  .erro { border-color: var(--offlabel); }
+  .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); border: 0; }
+  @media print {
+    .tag { display: none; }
+    .busca, details.legenda { display: none; }
+    body { background: #fff; }
+    .card { break-inside: avoid; border-color: #999; }
+  }
+</style>
+</head>
+<body>
+<main>
+  <h1>Classificação das medicações</h1>
+  <p class="nota-topo">Classificação por fonte, para conferência do médico; não substitui o protocolo da instituição.</p>
+  <p class="meta" id="meta" aria-live="polite"></p>
+
+  <details class="legenda">
+    <summary>Legenda da classificação A/B/C</summary>
+    <dl id="legenda"></dl>
+  </details>
+
+  <div class="busca" role="search">
+    <label for="filtro">Buscar</label>
+    <input id="filtro" type="search" placeholder="Medicação, indicação, fonte…" autocomplete="off">
+    <span id="contagem" aria-live="polite"></span>
+  </div>
+
+  <ul class="lista" id="lista" aria-label="Medicações e indicações"></ul>
+</main>
+<script>
+(function () {
+  "use strict";
+  var lista = document.getElementById("lista");
+  var filtro = document.getElementById("filtro");
+  var contagem = document.getElementById("contagem");
+  var meta = document.getElementById("meta");
+  var legendaEl = document.getElementById("legenda");
+  var itens = [];
+
+  function el(tag, attrs, texto) {
+    var e = document.createElement(tag);
+    if (attrs) {
+      Object.keys(attrs).forEach(function (k) { e.setAttribute(k, attrs[k]); });
+    }
+    if (texto !== undefined && texto !== null) { e.textContent = texto; }
+    return e;
+  }
+
+  function normalizar(s) {
+    return String(s || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+  }
+
+  function linkSeguro(url) {
+    try {
+      var u = new URL(url, window.location.href);
+      return (u.protocol === "https:" || u.protocol === "http:") ? u.href : null;
+    } catch (e) { return null; }
+  }
+
+  function tagRecomendacao(rec) {
+    var r = String(rec || "");
+    if (r === "A" || r === "B" || r === "C") {
+      return el("span", { "class": "tag rec-" + r }, "Recomendação " + r);
+    }
+    return el("span", { "class": "tag rec-none" }, "sem grau");
+  }
+
+  function montarCard(it) {
+    var li = el("li", { "class": "card" });
+    var principal = el("div");
+    var h2 = el("h2");
+    h2.appendChild(el("span", { "class": "num" }, it.n + "."));
+    h2.appendChild(document.createTextNode(it.medicamento));
+    principal.appendChild(h2);
+    principal.appendChild(el("p", { "class": "indicacao" }, it.indicacao));
+
+    var tags = el("div", { "class": "tags", "aria-label": "Classificação" });
+    tags.appendChild(tagRecomendacao(it.recomendacao));
+    if (it.off_label === "sim") { tags.appendChild(el("span", { "class": "tag offlabel" }, "off label")); }
+    if (it.literatura_internacional === "sim") { tags.appendChild(el("span", { "class": "tag" }, "Literatura internacional")); }
+    if (it.protocolo_local === "sim") { tags.appendChild(el("span", { "class": "tag" }, "Protocolo local")); }
+    principal.appendChild(tags);
+    li.appendChild(principal);
+
+    function detalhe(rotulo, valor) {
+      if (!valor) { return; }
+      var p = el("p", { "class": "detalhe" });
+      p.appendChild(el("b", null, rotulo + ": "));
+      p.appendChild(document.createTextNode(valor));
+      li.appendChild(p);
+    }
+    detalhe("Grau na fonte", it.grau_original);
+    var ol = it.off_label === "sim" ? "sim" + (it.off_label_motivo ? " — " + it.off_label_motivo : "") : it.off_label;
+    detalhe("Off label (bula brasileira)", ol);
+    detalhe("Protocolo local", it.protocolo_local + (it.protocolo_local_onde ? " — " + it.protocolo_local_onde : ""));
+    detalhe("Nota", it.nota);
+
+    var fontes = el("div", { "class": "fontes" });
+    fontes.appendChild(el("h3", null, "Fontes"));
+    var olF = el("ol");
+    (it.fontes || []).forEach(function (f) {
+      var liF = el("li");
+      var href = linkSeguro(f.url);
+      var rotulo = f.titulo + (f.ano ? " (" + f.ano + ")" : "");
+      if (href) {
+        var a = el("a", { href: href, target: "_blank", rel: "noopener noreferrer" }, rotulo);
+        liF.appendChild(a);
+      } else {
+        liF.textContent = rotulo;
+      }
+      olF.appendChild(liF);
+    });
+    fontes.appendChild(olF);
+    li.appendChild(fontes);
+    return li;
+  }
+
+  function textoBusca(it) {
+    var partes = [it.medicamento, it.indicacao, it.recomendacao, it.grau_original, it.off_label_motivo,
+      it.protocolo_local_onde, it.nota, it.off_label === "sim" ? "off label" : "",
+      it.literatura_internacional === "sim" ? "literatura internacional" : "",
+      it.protocolo_local === "sim" ? "protocolo local" : ""];
+    (it.fontes || []).forEach(function (f) { partes.push(f.titulo); });
+    return normalizar(partes.join(" "));
+  }
+
+  function render() {
+    var q = normalizar(filtro.value.trim());
+    var termos = q ? q.split(/\s+/) : [];
+    lista.textContent = "";
+    var n = 0;
+    itens.forEach(function (it) {
+      var alvo = it._busca;
+      var ok = termos.every(function (t) { return alvo.indexOf(t) !== -1; });
+      if (ok) { lista.appendChild(montarCard(it)); n++; }
+    });
+    if (n === 0) {
+      lista.appendChild(el("li", { "class": "vazio" }, "Nenhum item encontrado para esta busca."));
+    }
+    contagem.textContent = n + " de " + itens.length + " itens";
+  }
+
+  function montarLegenda(leg) {
+    legendaEl.textContent = "";
+    Object.keys(leg || {}).forEach(function (k) {
+      legendaEl.appendChild(el("dt", null, k));
+      legendaEl.appendChild(el("dd", null, leg[k]));
+    });
+  }
+
+  fetch("./dados.json", { cache: "no-store" })
+    .then(function (r) {
+      if (!r.ok) { throw new Error("HTTP " + r.status); }
+      return r.json();
+    })
+    .then(function (dados) {
+      itens = (dados.itens || []).map(function (it) { it._busca = textoBusca(it); return it; });
+      meta.textContent = "Atualizado em " + (dados.atualizado || "—") + " · " + itens.length + " pares medicação–indicação";
+      montarLegenda(dados.legenda);
+      render();
+    })
+    .catch(function (e) {
+      lista.textContent = "";
+      lista.appendChild(el("li", { "class": "erro", role: "alert" },
+        "Não foi possível carregar dados.json (" + e.message + "). Abra a página por um servidor (não por arquivo local)."));
+    });
+
+  filtro.addEventListener("input", render);
+})();
+</script>
+</body>
+</html>
