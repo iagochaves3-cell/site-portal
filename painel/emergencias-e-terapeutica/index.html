@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Emergências e Terapêutica</title>
+  <meta name="description" content="Compêndio clínico e terapêutico para consulta rápida, doses, preparo, infusões e segurança medicamentosa." />
+  <meta name="theme-color" content="#090a0c" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='15' fill='%23090a0c'/%3E%3Cpath d='M31 11 16 34h13l-3 19 22-29H35l4-13z' fill='%23ffb454'/%3E%3C/svg%3E" />
+  <style>
+    :root{--bg:#090a0c;--panel:#111318;--panel2:#181b21;--line:#2a2e36;--text:#f6f7f9;--muted:#a2a7b0;--accent:#ffb454;--accent2:#ff765d;--ok:#6ed6b3;--danger:#ff667c;--shadow:0 26px 80px rgba(0,0,0,.42)}
+    *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;min-height:100vh;background:radial-gradient(circle at 15% -10%,#382415 0,transparent 32%),radial-gradient(circle at 95% 5%,#2c1718 0,transparent 28%),var(--bg);color:var(--text);font:16px/1.55 Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}button,input,select,textarea{font:inherit}button{cursor:pointer}.shell{max-width:1460px;margin:auto}.topbar{position:sticky;top:0;z-index:30;display:flex;justify-content:space-between;align-items:center;gap:18px;padding:17px 28px;border-bottom:1px solid rgba(255,180,84,.16);background:rgba(9,10,12,.9);backdrop-filter:blur(18px)}
+    .brand{display:flex;gap:13px;align-items:center}.mark{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;background:linear-gradient(145deg,#342414,#141416);border:1px solid #6d4723}.mark svg{width:24px}.brand h1{margin:0;font-size:.98rem;letter-spacing:.12em;text-transform:uppercase}.brand small{display:block;color:var(--muted);font-size:.7rem;letter-spacing:.04em}.state{display:flex;align-items:center;gap:8px;color:#ded4c7;font-size:.8rem}.state i{width:8px;height:8px;border-radius:50%;background:var(--ok);box-shadow:0 0 12px rgba(110,214,179,.6)}
+    .layout{display:grid;grid-template-columns:250px minmax(0,1fr)}.sidebar{position:sticky;top:75px;height:calc(100vh - 75px);padding:25px 18px;border-right:1px solid var(--line);background:rgba(11,12,15,.64)}.nav-label{margin:0 10px 10px;color:#676b73;font-size:.7rem;font-weight:900;letter-spacing:.14em;text-transform:uppercase}.nav-btn{width:100%;display:flex;align-items:center;gap:11px;padding:11px 12px;margin:5px 0;border:1px solid transparent;border-radius:10px;background:transparent;color:var(--muted);text-align:left}.nav-btn:hover,.nav-btn.active{color:var(--text);border-color:#3a3531;background:#1b1918}.nav-btn.active{box-shadow:inset 3px 0 var(--accent)}.nav-icon{width:26px;height:26px;border-radius:7px;background:#27201a;color:var(--accent);display:grid;place-items:center;font-size:.68rem;font-weight:900}.guardrail{position:absolute;bottom:22px;left:18px;right:18px;padding:14px;border:1px solid #3b3026;border-radius:12px;background:#17130f;color:#afa294;font-size:.74rem}.guardrail b{color:#f4dfc4;display:block;margin-bottom:4px}
+    main{padding:34px clamp(20px,4vw,58px) 70px;min-width:0}.view{display:none}.view.active{display:block}.eyebrow{display:inline-flex;align-items:center;gap:7px;color:var(--accent);font-size:.74rem;font-weight:900;letter-spacing:.14em;text-transform:uppercase}.hero{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(260px,.65fr);gap:30px;align-items:end;margin-bottom:25px}.hero h2{font-size:clamp(2.15rem,4.5vw,4.55rem);line-height:.98;letter-spacing:-.05em;margin:13px 0 15px;max-width:880px}.hero p{margin:0;color:var(--muted);max-width:760px}.metrics{display:grid;grid-template-columns:1fr 1fr;gap:10px}.metric{padding:17px;border:1px solid #352e28;border-radius:14px;background:linear-gradient(145deg,#1b1918,#0e0e10)}.metric strong{display:block;color:#fff;font-size:1.35rem}.metric span{font-size:.73rem;color:var(--muted)}
+    .workspace,.calculator{border:1px solid #37332f;border-radius:18px;background:linear-gradient(150deg,rgba(27,27,29,.98),rgba(13,14,16,.99));box-shadow:var(--shadow);overflow:hidden}.workspace-head{display:flex;justify-content:space-between;gap:18px;align-items:center;padding:17px 20px;border-bottom:1px solid var(--line)}.workspace-head h3{font-size:.92rem;margin:0}.badge{padding:5px 9px;border:1px solid #62462b;border-radius:999px;background:#271c12;color:#ffcf92;font-size:.67rem;font-weight:900;letter-spacing:.08em;text-transform:uppercase}.workspace-body{padding:22px}.grid{display:grid;grid-template-columns:repeat(12,1fr);gap:14px}.field{grid-column:span 4}.field.wide{grid-column:span 8}.field.full{grid-column:1/-1}.field label{display:block;margin-bottom:7px;color:#d7d4d0;font-size:.78rem;font-weight:750}.field small{display:block;color:#777c86;font-size:.7rem;margin-top:5px}.input,.select,.textarea{width:100%;border:1px solid #363b44;border-radius:10px;background:#0b0d10;color:var(--text);padding:11px 12px;outline:none}.textarea{min-height:84px;resize:vertical}.input:focus,.select:focus,.textarea:focus{border-color:var(--accent);box-shadow:0 0 0 3px rgba(255,180,84,.11)}.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}.btn{display:inline-flex;align-items:center;justify-content:center;text-decoration:none;border:1px solid #3d4149;border-radius:10px;background:#20242b;color:var(--text);padding:10px 14px;font-weight:780}.btn:hover{border-color:#6a6258}.btn.primary{border-color:#d68e38;background:linear-gradient(135deg,#f1a440,#c96a2b);color:#190e05}.btn.ghost{background:transparent}.btn:disabled{opacity:.45;cursor:not-allowed}
+    .result{display:none;margin-top:18px;border:1px solid var(--line);border-radius:16px;background:#0d0f12;overflow:hidden}.result.visible{display:block}.result-head{padding:20px;display:flex;justify-content:space-between;gap:16px;border-bottom:1px solid var(--line)}.result-head h3{margin:0;font-size:1.35rem}.chips{display:flex;flex-wrap:wrap;gap:7px;margin-top:9px}.chip{padding:4px 8px;border:1px solid #55402c;border-radius:999px;background:#231a12;color:#f0c38d;font-size:.7rem}.alert{margin:17px 20px;padding:13px 15px;border-left:3px solid var(--danger);background:#261216;color:#ffd0d7;font-size:.81rem}.result-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;background:var(--line)}.result-card{padding:17px 20px;background:#101216}.result-card h4{font-size:.84rem;margin:0 0 7px}.result-card p{margin:0;color:var(--muted);font-size:.78rem}.result-actions{display:flex;gap:10px;flex-wrap:wrap;padding:16px 20px;border-top:1px solid var(--line)}
+    .section-head{display:flex;justify-content:space-between;gap:20px;align-items:end;margin-bottom:22px}.section-head h2{font-size:2rem;margin:5px 0 0}.section-head p{max-width:670px;color:var(--muted);margin:0}.calc-tabs{display:flex;gap:7px;padding:14px;border-bottom:1px solid var(--line);overflow:auto}.calc-tab{white-space:nowrap;border:1px solid #3b3e45;border-radius:9px;background:#15171b;color:var(--muted);padding:8px 11px}.calc-tab.active{color:#140d06;background:var(--accent);border-color:var(--accent)}.calc-panel{display:none;padding:22px}.calc-panel.active{display:block}.formula{margin-top:15px;padding:13px 15px;border:1px solid #37332d;border-radius:11px;background:#14110e;color:#c9b7a4;font:13px/1.6 ui-monospace,SFMono-Regular,Consolas,monospace}.calc-output{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:16px}.out{padding:15px;border:1px solid #3a3f47;border-radius:11px;background:#0b0d10}.out span{display:block;color:var(--muted);font-size:.7rem}.out strong{display:block;margin-top:4px;font-size:1.08rem;color:#fff}.safety{margin-top:18px;padding:13px 15px;border:1px solid #5a332e;border-radius:11px;background:#211313;color:#f4c9c4;font-size:.78rem}
+    .guideline-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:11px}.guide{padding:15px;border:1px solid var(--line);border-radius:13px;background:linear-gradient(145deg,#17191d,#0f1013)}.guide span{font-size:.67rem;font-weight:900;letter-spacing:.12em;color:var(--accent)}.guide h3{font-size:.86rem;line-height:1.3;margin:8px 0 5px}.guide p{font-size:.72rem;color:var(--muted);margin:0}.searchbox{max-width:420px}.doc-tools{display:flex;gap:10px;flex-wrap:wrap;margin:16px 0}.document{max-height:68vh;overflow:auto;padding:22px;border:1px solid var(--line);border-radius:15px;background:#0a0b0d;color:#d0d2d7;white-space:pre-wrap;font:14px/1.7 ui-monospace,SFMono-Regular,Consolas,monospace}.document mark{background:#6d4815;color:#fff0d8;padding:0 2px}.empty{text-align:center;color:var(--muted);padding:42px}
+    footer{display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap;padding:28px clamp(20px,4vw,58px);border-top:1px solid var(--line);color:#717680;font-size:.72rem}
+    @media(max-width:1000px){.layout{grid-template-columns:1fr}.sidebar{position:sticky;top:74px;height:auto;z-index:20;display:flex;gap:7px;overflow:auto;padding:10px 14px;border-right:0;border-bottom:1px solid var(--line);background:#0b0c0e}.nav-label,.guardrail{display:none}.nav-btn{width:auto;white-space:nowrap;padding:8px 10px}.nav-icon{display:none}.hero{grid-template-columns:1fr}.metrics{max-width:540px}.guideline-grid{grid-template-columns:repeat(2,1fr)}}
+    @media(max-width:700px){.topbar{padding:14px 16px}.state{display:none}main{padding:25px 15px 55px}.hero h2{font-size:2.4rem}.grid{display:block}.field{margin-bottom:12px}.result-grid,.guideline-grid,.calc-output{grid-template-columns:1fr}.workspace-body,.calc-panel{padding:16px}.section-head{display:block}.searchbox{margin-top:14px}.brand h1{font-size:.82rem}}
+    @media print{.topbar,.sidebar,.actions,.result-actions,.doc-tools,.calc-tabs,footer{display:none!important}.layout{display:block}main{padding:0}.view{display:none!important}.view.active{display:block!important}.workspace,.calculator,.result,.document{border:0;box-shadow:none;max-height:none;overflow:visible;background:#fff;color:#000}.result-card,.out{background:#fff}.result-card p,.hero p,.section-head p{color:#333}body{background:#fff;color:#000}}
+  </style>
+<style id="precisao-et">
+.calc-output .out{min-width:0;overflow-wrap:anywhere}
+.formula .aviso-et:not([hidden]){display:block;margin-top:.7em;color:var(--accent);font:600 .9rem/1.5 system-ui,sans-serif}
+@media print{.formula .aviso-et:not([hidden]){color:#111}}
+</style></head>
+<body>
+  <div class="shell">
+    <header class="topbar"><div class="brand"><span class="mark" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m12 2-7 11h6l-1.5 9L20 8h-6l2-6z" fill="#ffb454"/></svg></span><div><h1>Emergências e Terapêutica</h1><small>Doses · preparo · infusões · resposta</small></div></div><div class="state"><i></i><span id="baseState">Carregando base editorial…</span></div></header>
+    <div class="layout">
+      <aside class="sidebar" aria-label="Navegação principal"><p class="nav-label">Plantão</p><button class="nav-btn active" data-view="consulta"><span class="nav-icon">01</span>Nova consulta</button><button class="nav-btn" data-view="calculadoras"><span class="nav-icon">mL</span>Calculadoras</button><button class="nav-btn" data-view="diretrizes"><span class="nav-icon">30</span>Diretrizes</button><button class="nav-btn" data-view="documento"><span class="nav-icon">PDF</span>Prompt-mestre</button><div class="guardrail"><b>Alta vigilância</b>Confirmar paciente, peso, unidade, concentração, via e programação da bomba.</div></aside>
+      <main>
+        <section class="view active" id="consulta">
+          <div class="hero"><div><span class="eyebrow">Linha terapêutica operacional</span><h2>Da estabilização à resposta.</h2><p>Prepare uma consulta por diagnóstico ou síndrome com prioridades, opções terapêuticas, doses, preparo, infusão, monitorização e destino.</p></div><div class="metrics"><div class="metric"><strong>30</strong><span>diretrizes operacionais flexíveis</span></div><div class="metric"><strong>3×</strong><span>checagem clínica, matemática e reversa</span></div></div></div>
+          <div class="workspace"><div class="workspace-head"><h3>Dados clínicos essenciais</h3><span class="badge">Uso profissional</span></div><div class="workspace-body"><form id="consultForm"><div class="grid">
+            <div class="field wide"><label for="diagnosis">Diagnóstico ou síndrome</label><input class="input" id="diagnosis" required placeholder="Ex.: anafilaxia, estado de mal, choque…" /></div>
+            <div class="field"><label for="mode">Saída desejada</label><select class="select" id="mode"><option>Linha terapêutica completa</option><option>Conduta imediata</option><option>Medicamentos e preparo</option><option>Infusões e bomba</option><option>Orientações à família</option></select></div>
+            <div class="field"><label for="population">População</label><select class="select" id="population"><option>Não informada</option><option>Neonato</option><option>Lactente</option><option>Criança</option><option>Adolescente</option><option>Adulto</option><option>Gestante</option><option>Idoso</option></select></div>
+            <div class="field"><label for="age">Idade</label><input class="input" id="age" placeholder="Ex.: 2 meses, 34 anos" /></div>
+            <div class="field"><label for="weight">Peso (kg)</label><input class="input" id="weight" inputmode="decimal" placeholder="Necessário para cálculo individual" /></div>
+            <div class="field"><label for="setting">Ambiente</label><select class="select" id="setting"><option>Não informado</option><option>Pronto atendimento</option><option>Sala vermelha</option><option>Internação</option><option>UTI</option><option>Transporte</option></select></div>
+            <div class="field wide"><label for="context">Contexto clínico adicional</label><textarea class="textarea" id="context" placeholder="Gravidade, fase, alergias, comorbidades, função renal/hepática, apresentações disponíveis, tratamentos já realizados…"></textarea></div>
+            <div class="field"><label for="focus">Foco ou dúvida</label><input class="input" id="focus" placeholder="Opcional" /></div>
+          </div><div class="actions"><button class="btn primary" type="submit">Montar consulta</button><button class="btn ghost" type="button" id="newCase">Novo paciente</button></div></form></div></div>
+          <div class="result" id="result"><div class="result-head"><div><span class="eyebrow">Consulta preparada</span><h3 id="resultDiagnosis"></h3><div class="chips" id="resultChips"></div></div><span class="badge">Base v2.0</span></div><div class="alert">O PDF define o método e a segurança do compêndio, mas não contém doses específicas certificadas. A resposta clínica deve pesquisar fontes atuais antes de oferecer posologia executável.</div><div class="result-grid" id="resultGrid"></div><div class="result-actions"><button class="btn primary" id="copyPrompt">Copiar solicitação completa</button><button class="btn" id="openChat">Copiar e abrir ChatGPT</button><button class="btn ghost" onclick="window.print()">Imprimir</button></div></div>
+        </section>
+        <section class="view" id="calculadoras"><div class="section-head"><div><span class="eyebrow">Motor determinístico</span><h2>Cálculos independentes</h2></div><p>Use apenas parâmetros e unidades confirmados. Digite números decimais sem separador de milhar. Confira a apresentação e a precisão do dispositivo.</p></div>
+          <div class="calculator"><div class="calc-tabs"><button class="calc-tab active" data-calc="dose">Dose e volume</button><button class="calc-tab" data-calc="infusion">Infusão contínua</button><button class="calc-tab" data-calc="consumption">Consumo da solução</button></div>
+            <div class="calc-panel active" id="calc-dose"><div class="grid"><div class="field"><label for="dWeight">Peso (kg)</label><input class="input dose-input" id="dWeight" inputmode="decimal" /></div><div class="field"><label for="dDose">Dose confirmada (mg/kg)</label><input class="input dose-input" id="dDose" inputmode="decimal" /></div><div class="field"><label for="dConc">Concentração (mg/mL)</label><input class="input dose-input" id="dConc" inputmode="decimal" /></div></div><div class="formula">Dose total (mg) = peso × dose ponderal<br>Volume (mL) = dose total ÷ concentração<br>Reversão (mg/kg) = volume exibido × concentração ÷ peso<strong class="aviso-et" id="aviso-dose" role="status" aria-live="polite" hidden></strong></div><div class="calc-output"><div class="out"><span>Dose total</span><strong id="oTotal">—</strong></div><div class="out"><span>Volume</span><strong id="oVolume">—</strong></div><div class="out"><span>Checagem reversa</span><strong id="oReverse">—</strong></div></div></div>
+            <div class="calc-panel" id="calc-infusion"><div class="grid"><div class="field"><label for="iWeight">Peso (kg)</label><input class="input inf-input" id="iWeight" inputmode="decimal" /></div><div class="field"><label for="iDose">Dose (mcg/kg/min)</label><input class="input inf-input" id="iDose" inputmode="decimal" /></div><div class="field"><label for="iConc">Concentração final (mg/mL)</label><input class="input inf-input" id="iConc" inputmode="decimal" /></div></div><div class="formula">mL/h = dose (mcg/kg/min) × peso × 60 ÷ concentração (mcg/mL)<br>concentração (mcg/mL) = concentração (mg/mL) × 1.000<br>Reversão = vazão exibida (mL/h) × concentração (mcg/mL) ÷ peso ÷ 60<strong class="aviso-et" id="aviso-infusion" role="status" aria-live="polite" hidden></strong></div><div class="calc-output"><div class="out"><span>Velocidade</span><strong id="oRate">—</strong></div><div class="out"><span>Equivalência</span><strong id="oHourDose">—</strong></div><div class="out"><span>Checagem reversa</span><strong id="oInfReverse">—</strong></div></div></div>
+            <div class="calc-panel" id="calc-consumption"><div class="grid"><div class="field"><label for="cRate">Velocidade (mL/h)</label><input class="input con-input" id="cRate" inputmode="decimal" /></div><div class="field"><label for="cVolume">Volume da solução (mL)</label><input class="input con-input" id="cVolume" inputmode="decimal" /></div><div class="field"><label>Consumo calculado</label><div class="input" style="color:#8d929b">6 h · 12 h · 24 h · duração</div></div></div><div class="formula">Consumo = velocidade × tempo<br>Duração da solução (h) = volume total ÷ velocidade<br>Volumes equivalentes = consumo em 24 h ÷ volume da solução<br>Pressupõe velocidade constante. A duração estimada pelo volume não indica estabilidade nem define o horário das trocas.<strong class="aviso-et" id="aviso-consumption" role="status" aria-live="polite" hidden></strong></div><div class="calc-output"><div class="out"><span>6 / 12 / 24 horas</span><strong id="oConsume">—</strong></div><div class="out"><span>Duração estimada</span><strong id="oDuration">—</strong></div><div class="out"><span>Volumes equivalentes em 24 h</span><strong id="oBags">—</strong></div></div></div>
+          </div><div class="safety">Dupla checagem humana obrigatória para medicamentos de alta vigilância: paciente, peso, unidade, apresentação, concentração final, via, acesso e programação da bomba.</div>
+        </section>
+        <section class="view" id="diretrizes"><div class="section-head"><div><span class="eyebrow">Arquitetura terapêutica</span><h2>30 diretrizes operacionais</h2></div><p>A estrutura é um roteiro de segurança, não uma obrigação de exibir 30 capítulos em toda consulta.</p><input class="input searchbox" id="guideSearch" placeholder="Filtrar diretrizes…" /></div><div class="guideline-grid" id="guidelineGrid"></div></section>
+        <section class="view" id="documento"><div class="section-head"><div><span class="eyebrow">Fonte integral</span><h2>Prompt-mestre completo</h2></div><p>Transcrição do PDF Emergências e Terapêutica, versão editorial 2.0, preservada para consulta e rastreabilidade, seguida do adendo de saída pronta de 03/10/2026.</p></div><div class="doc-tools"><input class="input searchbox" id="docSearch" placeholder="Buscar no documento…" /><button class="btn" id="copyDoc">Copiar documento</button><a class="btn ghost" href="prompt-mestre.pdf" download>Baixar PDF-base</a></div><div class="document" id="documentText">Carregando documento…</div></section>
+      </main>
+    </div>
+    <footer><span>EMERGÊNCIAS E TERAPÊUTICA · Prompt-mestre editorial v2.0 · 29/09/2026</span><span>Apoio técnico à decisão médica · não substitui avaliação clínica · <a href="https://anvisa-oficial.iagovalmeida.chatgpt.site/#arquivos" target="_blank" rel="noopener noreferrer">Fontes oficiais do projeto ANVISA ↗</a> · <a href="/fontes-projeto-anvisa.json" target="_blank" rel="noopener noreferrer">Catálogo de fontes ↗</a></span></footer>
+  </div>
+  <script>
+    const guidelines=[['Missão e resposta','Linha terapêutica por diagnóstico.'],['Tripla checagem','Fonte, cálculo independente e reversão.'],['Fontes e divergências','Pertinência, população e versão.'],['Estrutura do medicamento','Indicação, apresentação, dose e preparo.'],['Infusões contínuas','Unidade clínica, concentração e mL/h.'],['Soluções padronizadas','Origem publicada ou padrão institucional.'],['Tabelas por peso','Mesma fórmula e limites do cálculo individual.'],['Arredondamento','Precisão clínica e operacional explícita.'],['Doses máximas','Ponderal e absoluta somente com fonte.'],['Neonatos e subgrupos','Idades gestacional, pós-natal e pós-menstrual.'],['Obesidade pediátrica','Peso de cálculo sustentado por fonte.'],['Função renal e hepática','Ajustes e monitorização verificáveis.'],['Monitorização','Metas, frequência e resposta.'],['Contraindicações e incompatibilidades','Riscos, interações e acesso.'],['Off-label','Base, população, riscos e alternativas.'],['Emergências pediátricas','Gravidade, ABCDE e destino.'],['Situações tempo-dependentes','Ações prioritárias antes dos exames.'],['Sequência rápida de intubação','Avaliação, preparo, resgate e pós-IOT.'],['Eletrólitos e alta vigilância','Unidade, concentração e limites.'],['Controle matemático','Dimensional, independente e reverso.'],['Versionamento','Fonte, data, alteração e teste.'],['Atualização em blocos','Publicar somente o verificado.'],['Status do conteúdo','Sem filas administrativas na consulta.'],['Critérios de publicação','Clínico, farmacêutico, matemático e técnico.'],['Consulta rápida','Síntese, prioridades e navegação.'],['Calculadora de infusão','Entradas explícitas e resultados invalidados.'],['Segurança da interface','Sem erro técnico na tela clínica.'],['Auditoria','Rastreabilidade e reversão.'],['Tratamento de lacunas','Não inventar; manter o restante disponível.'],['Cálculo individual','Dose, volume, preparo, bomba e reversão.']];
+    const therapyCards=[['ABCDE e gravidade','Reconhecer ameaças imediatas e ações tempo-dependentes.'],['Suporte inicial','Organizar medidas respiratórias, circulatórias e sintomáticas pertinentes.'],['Terapêutica principal','Separar tratamento etiológico, empírico e definitivo.'],['Medicamentos e preparo','Apresentação, dose, volume, diluição, concentração final e via.'],['Infusão e bomba','Unidade clínica original, mL/h e checagem reversa independente.'],['Monitorização e destino','Metas, falha, complicações, escalonamento e unidade adequada.']];
+    let masterPrompt='';const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+    async function loadDocument(){try{const r=await fetch('prompt-mestre.txt');masterPrompt=await r.text();document.getElementById('documentText').textContent=masterPrompt;document.getElementById('baseState').textContent='Base editorial integral carregada';}catch(e){document.getElementById('baseState').textContent='Base editorial indisponível';document.getElementById('documentText').textContent='Não foi possível carregar o documento integral.';}}
+    function renderGuides(filter=''){const q=filter.toLowerCase().trim();document.getElementById('guidelineGrid').innerHTML=guidelines.map((d,i)=>({d,i})).filter(x=>(x.d.join(' ')+' '+(x.i+1)).toLowerCase().includes(q)).map(({d,i})=>`<article class="guide"><span>${String(i+1).padStart(2,'0')}</span><h3>${esc(d[0])}</h3><p>${esc(d[1])}</p></article>`).join('')||'<div class="empty">Nenhuma diretriz encontrada.</div>';}
+    function casePrompt(){const g=id=>document.getElementById(id).value.trim();return `CONSULTA SOLICITADA\nDiagnóstico ou síndrome: ${g('diagnosis')}\nSaída: ${g('mode')}\nPopulação: ${g('population')}\nIdade: ${g('age')||'não informada'}\nPeso: ${g('weight')?g('weight')+' kg':'não informado'}\nAmbiente: ${g('setting')}\nFoco: ${g('focus')||'não informado'}\nContexto clínico: ${g('context')||'não informado'}\n\nINSTRUÇÃO\nAplique integralmente o prompt-mestre abaixo. Não invente dados ou posologias. Pesquise fontes atuais, oficiais e primárias; preserve indicação, população, via e apresentação; execute tripla checagem clínica, farmacêutica e matemática, com reconstrução reversa independente.\n\n${masterPrompt}`;}
+    async function copy(text,button){try{await navigator.clipboard.writeText(text);const old=button.textContent;button.textContent='Copiado';setTimeout(()=>button.textContent=old,1600);}catch(e){alert('Não foi possível copiar automaticamente. Selecione o texto no documento-mestre.');}}
+    // Conferência aritmética. Entradas decimais, sem dose ou concentração implícita.
+    const MatematicaET = (() => {
+      const ler = s => {
+        const texto = String(s ?? '').trim().replace(',', '.');
+        if (texto.length > 32 || !/^(?:\d+(?:\.\d+)?|\.\d+)$/.test(texto)) return null;
+        const [inteiro, fracao=''] = texto.split('.');
+        const n = BigInt(inteiro + fracao);
+        return n > 0n ? [n, 10n ** BigInt(fracao.length)] : null;
+      };
+      const vezes = (x,y) => [x[0]*y[0], x[1]*y[1]];
+      const por = (x,y) => [x[0]*y[1], x[1]*y[0]];
+      const fator = (x,n) => [x[0]*BigInt(n), x[1]];
+      const arredondar = (x,casas=3) => {
+        const base = 10n ** BigInt(casas);
+        const escalado = x[0] * base;
+        // Uma unidade menor que a resolução de exibição não deve parecer zero.
+        if (escalado < x[1]) return null;
+        const n = (2n*escalado + x[1]) / (2n*x[1]);
+        const parte = (n % base).toString().padStart(casas,'0').replace(/0+$/,'');
+        const texto = (n / base).toString() + (parte ? ',' + parte : '');
+        return {texto, valor:[n,base], aproximado:escalado !== n*x[1]};
+      };
+      const vazio = (motivo='') => ({saida:['—','—','—'],motivo,aproximado:false});
+      const insuficiente = () => vazio('Precisão insuficiente para exibir o resultado. Confira os valores, as unidades e o dispositivo.');
+      function calcular(tipo, dados) {
+        const tamanho = {dose:3,infusion:3,consumption:2}[tipo];
+        if (!tamanho || !Array.isArray(dados) || dados.length !== tamanho) return vazio();
+        const entradas = dados.map(ler);
+        if (entradas.some(v=>v===null)) {
+          return vazio(dados.some((s,i)=> String(s ?? '').trim() && !entradas[i])
+            ? 'Use valores positivos em formato decimal, sem separador de milhar, expoente ou unidade no campo.' : '');
+        }
+        const [a,b,c] = entradas;
+        if (tipo === 'consumption') {
+          const quantidades = [6,12,24].map(h=>arredondar(fator(a,h)));
+          const duracao = arredondar(por(b,a),2);
+          const volumes = arredondar(por(fator(a,24),b),2);
+          if (![...quantidades,duracao,volumes].every(Boolean)) return insuficiente();
+          const aproximado = [...quantidades,duracao,volumes].some(v=>v.aproximado);
+          return {saida:[quantidades.map(v=>v.texto).join(' / ')+' mL',duracao.texto+' h',volumes.texto],
+            aproximado, motivo:aproximado?'Valores arredondados para conferência. O número de volumes equivalentes não determina o horário das trocas.':''};
+        }
+        const infusao = tipo === 'infusion';
+        const total = arredondar(infusao ? fator(b,60) : vezes(a,b));
+        const concentracao = infusao ? fator(c,1000) : c;
+        const quantidade = arredondar(por(fator(vezes(a,b),infusao ? 60 : 1),concentracao));
+        if (!total || !quantidade) return insuficiente();
+        // Refazer a conta com o número que será mostrado na tela.
+        const inversa = por(vezes(quantidade.valor,concentracao),fator(a,infusao ? 60 : 1));
+        const reverso = arredondar(inversa,6);
+        if (!reverso) return insuficiente();
+        const desvio = inversa[0]*b[1] - b[0]*inversa[1];
+        const mudou = desvio !== 0n;
+        const percentual = mudou ? arredondar([(desvio < 0n ? -desvio : desvio)*100n,b[0]*inversa[1]],4) : null;
+        const diferenca = (percentual ? (percentual.aproximado ? 'cerca de ' : '')+percentual.texto+'%' : 'menos de 0,0001%') +
+          (desvio < 0n ? ' abaixo' : ' acima');
+        const aproximado = total.aproximado || quantidade.aproximado || reverso.aproximado;
+        const motivo = mudou ? 'O arredondamento '+(infusao?'da vazão':'do volume')+' altera a dose. A checagem reversa indica '+diferenca+' da dose informada. Confira a precisão do dispositivo.'
+          : aproximado ? 'Valores arredondados para conferência. Verifique as unidades e a precisão do dispositivo.' : '';
+        return {saida:infusao ? [quantidade.texto+' mL/h',total.texto+' mcg/kg/h',reverso.texto+' mcg/kg/min']
+          : [total.texto+' mg',quantidade.texto+' mL',reverso.texto+' mg/kg'],motivo,aproximado};
+      }
+      return Object.freeze({calcular,ler});
+    })();
+    // Fim do núcleo aritmético.
+    const paineisET = {
+      dose:[['dWeight','dDose','dConc'],['oTotal','oVolume','oReverse']],
+      infusion:[['iWeight','iDose','iConc'],['oRate','oHourDose','oInfReverse']],
+      consumption:[['cRate','cVolume'],['oConsume','oDuration','oBags']]
+    };
+    function atualizarET(tipo) {
+      const [campos,destinos] = paineisET[tipo];
+      const dados = campos.map(id=>document.getElementById(id).value);
+      const resultado = MatematicaET.calcular(tipo,dados);
+      for (const id of campos) {
+        const el = document.getElementById(id);
+        el.setAttribute('aria-invalid',String(!!el.value.trim() && !MatematicaET.ler(el.value)));
+      }
+      destinos.forEach((id,i)=>document.getElementById(id).textContent=resultado.saida[i]);
+      const nota = document.getElementById('aviso-'+tipo);
+      nota.textContent = resultado.motivo;
+      nota.hidden = !resultado.motivo;
+    }
+    function calcDose(){atualizarET('dose');}
+    function calcInf(){atualizarET('infusion');}
+    function calcCon(){atualizarET('consumption');}
+    function limparConsultaET() {
+      document.getElementById('result').classList.remove('visible');
+      for (const id of ['resultDiagnosis','resultChips','resultGrid']) document.getElementById(id).textContent='';
+      const campo = document.getElementById('weight');
+      campo.setCustomValidity(campo.value.trim() && !MatematicaET.ler(campo.value) ? 'Confira o peso em kg. Use um número decimal positivo.' : '');
+    }
+    function novoPacienteET() {
+      document.getElementById('consultForm').reset();
+      limparConsultaET();
+      for (const [tipo,[campos]] of Object.entries(paineisET)) {
+        for (const id of campos) document.getElementById(id).value='';
+        atualizarET(tipo);
+      }
+      document.getElementById('diagnosis').focus();
+    }
+    for (const evento of ['input','change']) document.getElementById('consultForm').addEventListener(evento,limparConsultaET);
+    for (const [tipo,[campos]] of Object.entries(paineisET)) {
+      for (const id of campos) document.getElementById(id).addEventListener('change',()=>atualizarET(tipo));
+      atualizarET(tipo);
+    }
+    document.querySelectorAll('.nav-btn').forEach(btn=>btn.addEventListener('click',()=>{document.querySelectorAll('.nav-btn,.view').forEach(x=>x.classList.remove('active'));btn.classList.add('active');document.getElementById(btn.dataset.view).classList.add('active');window.scrollTo({top:0,behavior:'smooth'});}));
+    document.querySelectorAll('.calc-tab').forEach(btn=>btn.addEventListener('click',()=>{document.querySelectorAll('.calc-tab,.calc-panel').forEach(x=>x.classList.remove('active'));btn.classList.add('active');document.getElementById('calc-'+btn.dataset.calc).classList.add('active');}));
+    document.querySelectorAll('.dose-input').forEach(x=>x.addEventListener('input',calcDose));document.querySelectorAll('.inf-input').forEach(x=>x.addEventListener('input',calcInf));document.querySelectorAll('.con-input').forEach(x=>x.addEventListener('input',calcCon));
+    document.getElementById('consultForm').addEventListener('submit',e=>{e.preventDefault();const g=id=>document.getElementById(id).value.trim();document.getElementById('resultDiagnosis').textContent=g('diagnosis');const vals=[g('mode'),g('population'),g('age'),g('weight')?g('weight')+' kg':'',g('setting')].filter(Boolean);document.getElementById('resultChips').innerHTML=vals.map(v=>`<span class="chip">${esc(v)}</span>`).join('');document.getElementById('resultGrid').innerHTML=therapyCards.map(c=>`<article class="result-card"><h4>${esc(c[0])}</h4><p>${esc(c[1])}</p></article>`).join('');document.getElementById('result').classList.add('visible');document.getElementById('result').scrollIntoView({behavior:'smooth',block:'start'});});
+    document.getElementById('newCase').addEventListener('click',novoPacienteET);document.getElementById('copyPrompt').addEventListener('click',e=>copy(casePrompt(),e.currentTarget));document.getElementById('openChat').addEventListener('click',async e=>{await copy(casePrompt(),e.currentTarget);window.open('https://chatgpt.com/','_blank','noopener');});document.getElementById('copyDoc').addEventListener('click',e=>copy(masterPrompt,e.currentTarget));document.getElementById('guideSearch').addEventListener('input',e=>renderGuides(e.target.value));document.getElementById('docSearch').addEventListener('input',e=>{const q=e.target.value.trim();const el=document.getElementById('documentText');if(!q){el.textContent=masterPrompt;return;}const re=new RegExp(q.replace(/[.*+?^${}()|[\]\\]/g,'\\$&'),'gi');el.innerHTML=esc(masterPrompt).replace(re,m=>`<mark>${m}</mark>`);});
+    renderGuides();loadDocument();
+  </script>
+<script defer src="/ivac-aparencia.js" data-ivac-aparencia="4.5"></script>
+</body>
+</html>

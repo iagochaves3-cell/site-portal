@@ -1,0 +1,5 @@
+Soroterapia simples · planilha 1
+
+Resumo editorial do documento de origem; não é reprodução do anexo nem protocolo clínico independente.
+
+Planilha de origem com rotinas de manutenção e expansão. A parte de manutenção usa peso em quilogramas para calcular volume basal, compara oito combinações de apresentações e reconstrói concentração final, vazão e taxa de infusão de glicose. Os valores já preenchidos são exemplos: não são metas clínicas. A parte de expansão calcula o volume isolado e pede reavaliação após cada etapa.

@@ -1,0 +1,181 @@
+{
+  "version": "1.1.0",
+  "reviewed": "2026-11-24",
+  "documents": [
+    {
+      "title": "Soroterapia simples · planilha 1",
+      "type": "TXT",
+      "note": "Resumo sanitizado do XLSX",
+      "description": "Planilha de origem com rotinas de manutenção e expansão. A parte de manutenção usa peso em quilogramas para calcular volume basal, compara oito combinações de apresentações e reconstrói concentração final, vazão e taxa de infusão de glicose. Os valores já preenchidos são exemplos: não são metas clínicas. A parte de expansão calcula o volume isolado e pede reavaliação após cada etapa.",
+      "url": "documentos/planilha-1.txt",
+      "text": "Soroterapia simples · planilha 1\n\nResumo editorial do documento de origem; não é reprodução do anexo nem protocolo clínico independente.\n\nPlanilha de origem com rotinas de manutenção e expansão. A parte de manutenção usa peso em quilogramas para calcular volume basal, compara oito combinações de apresentações e reconstrói concentração final, vazão e taxa de infusão de glicose. Os valores já preenchidos são exemplos: não são metas clínicas. A parte de expansão calcula o volume isolado e pede reavaliação após cada etapa.\n"
+    },
+    {
+      "title": "Soroterapia simples · planilha 2",
+      "type": "TXT",
+      "note": "Resumo sanitizado do XLSX",
+      "description": "Segunda cópia das duas abas de manutenção e expansão. Os dois arquivos de origem têm o mesmo SHA-256; a segunda cópia não constitui validação independente. O motor web usa equações próprias e foi testado separadamente.",
+      "url": "documentos/planilha-2.txt",
+      "text": "Soroterapia simples · planilha 2\n\nResumo editorial do documento de origem; não é reprodução do anexo nem protocolo clínico independente.\n\nSegunda cópia das duas abas de manutenção e expansão. Os dois arquivos de origem têm o mesmo SHA-256; a segunda cópia não constitui validação independente. O motor web usa equações próprias e foi testado separadamente.\n"
+    },
+    {
+      "title": "Protocolo de Referência Clínica",
+      "type": "TXT",
+      "note": "Resumo sanitizado do PDF",
+      "description": "Documento de origem usado para reconciliar exemplos. Distingue manutenção, expansão, reposição de perdas e reavaliação. Um exemplo de composição tem concentração de sódio hipotônica: não foi promovido a padrão de manutenção. Para protocolos aplicáveis, use o índice de referências clínicas.",
+      "url": "documentos/protocolo-referencia.txt",
+      "text": "Protocolo de Referência Clínica\n\nResumo editorial do documento de origem; não é reprodução do anexo nem protocolo clínico independente.\n\nDocumento de origem usado para reconciliar exemplos. Distingue manutenção, expansão, reposição de perdas e reavaliação. Um exemplo de composição tem concentração de sódio hipotônica: não foi promovido a padrão de manutenção. Para protocolos aplicáveis, use o índice de referências clínicas.\n"
+    },
+    {
+      "title": "Instruções Principais",
+      "type": "TXT",
+      "note": "Resumo sanitizado do PDF",
+      "description": "Material de origem para especificação e revisão dos cálculos. A seleção do esquema deve considerar peso, faixa etária, função renal, glicemia, diurese e outros aportes. Não usar um dado de exemplo, diluição ou concentração arredondada como indicação clínica. Casos especiais seguem protocolo próprio.",
+      "url": "documentos/instrucoes-principais.txt",
+      "text": "Instruções Principais\n\nResumo editorial do documento de origem; não é reprodução do anexo nem protocolo clínico independente.\n\nMaterial de origem para especificação e revisão dos cálculos. A seleção do esquema deve considerar peso, faixa etária, função renal, glicemia, diurese e outros aportes. Não usar um dado de exemplo, diluição ou concentração arredondada como indicação clínica. Casos especiais seguem protocolo próprio.\n"
+    },
+    {
+      "title": "Instruções nucleares",
+      "type": "TXT",
+      "note": "Resumo sanitizado do MD",
+      "description": "Requisitos de segurança do motor: separar cálculo de prescrição; conferir volume final, concentração real, via e velocidade; sinalizar o que depende de avaliação clínica e farmacêutica. O cálculo isolado não libera uma ordem de preparo.",
+      "url": "documentos/instrucoes-nucleares.txt",
+      "text": "Instruções nucleares\n\nResumo editorial do documento de origem; não é reprodução do anexo nem protocolo clínico independente.\n\nRequisitos de segurança do motor: separar cálculo de prescrição; conferir volume final, concentração real, via e velocidade; sinalizar o que depende de avaliação clínica e farmacêutica. O cálculo isolado não libera uma ordem de preparo.\n"
+    },
+    {
+      "title": "Manual completo da calculadora",
+      "type": "TXT",
+      "note": "Resumo sanitizado do MD",
+      "description": "Material de origem para as fórmulas de volume basal, divisão por etapas, vazão, eletrólitos e taxa de infusão de glicose. As metas dependem do contexto; a conferência reversa verifica componentes e doses efetivas após arredondamento. Não usar os arquivos de origem como diretriz independente.",
+      "url": "documentos/manual-calculadora.txt",
+      "text": "Manual completo da calculadora\n\nResumo editorial do documento de origem; não é reprodução do anexo nem protocolo clínico independente.\n\nMaterial de origem para as fórmulas de volume basal, divisão por etapas, vazão, eletrólitos e taxa de infusão de glicose. As metas dependem do contexto; a conferência reversa verifica componentes e doses efetivas após arredondamento. Não usar os arquivos de origem como diretriz independente.\n"
+    }
+  ],
+  "references": [
+    {
+      "title": "NICE · Intravenous fluid therapy (NG29)",
+      "url": "https://www.nice.org.uk/guidance/ng29/chapter/recommendations",
+      "scope": "Holliday–Segar, solução isotônica com Na 131–154 mmol/L, monitorização e bolus. Pediatria; neonatos têm recomendações específicas.",
+      "date": "Consulta: 24/11/2026"
+    },
+    {
+      "title": "RCH · Intravenous fluids",
+      "url": "https://www.rch.org.au/clinicalguide/guideline_index/intravenous_fluids/",
+      "scope": "Manutenção em crianças de 1 mês a 18 anos, solução glicosada isotônica, avaliação renal/eletrólitos antes de K e reavaliação volêmica.",
+      "date": "Atualização: jan/2026"
+    },
+    {
+      "title": "RCH · Hypokalaemia",
+      "url": "https://www.rch.org.au/clinicalguide/guideline_index/hypokalaemia/",
+      "scope": "K de manutenção individualizado: 1–4 mEq/kg/dia; limite de 10 mEq/h neste protocolo. Concentração periférica habitual até 40 mEq/L. Confirmar diurese, função renal, potassemia e todos os aportes. Reposição aguda exige outra prescrição e monitorização.",
+      "date": "Consulta: 24/11/2026"
+    },
+    {
+      "title": "RCH · Paediatric Injectable Guidelines",
+      "url": "https://pig.rch.org.au/pages/notes",
+      "scope": "Concentrações de glicose por acesso. Acima de 12,5%: cálculo isolado no aplicativo, com avaliação de acesso/protocolo específico.",
+      "date": "Consulta: 24/11/2026"
+    },
+    {
+      "title": "AAP · Maintenance Intravenous Fluids in Children",
+      "url": "https://publications.aap.org/pediatrics/article/142/6/e20183083/37529/Clinical-Practice-Guideline-Maintenance",
+      "scope": "Manutenção isotônica nos pacientes elegíveis de 28 dias a 18 anos; glicose e K apropriados ao quadro. Não universalizar para populações excluídas.",
+      "date": "Diretriz: 2018"
+    },
+    {
+      "title": "Surviving Sepsis Campaign · crianças 2026",
+      "url": "https://www.sccm.org/clinical-resources/guidelines/guidelines/surviving-sepsis-campaign-international-guidelines-for-the-management-of-sepsis-and-septic-shock-in",
+      "scope": "Bolus e reavaliação no choque séptico, diferenciando sistemas com/sem terapia intensiva e presença de hipotensão. Fluidos balanceados sugeridos; limites cumulativos não são metas automáticas.",
+      "date": "Publicação: 23/03/2026 · conferido 24/11/2026"
+    },
+    {
+      "title": "Isofarma / Halex Istar · cloreto de sódio",
+      "url": "https://halexistar.com.br/wp-content/uploads/2026/09/2-1261705.pdf",
+      "scope": "Concentrações de referência: NaCl 10% = 1,711 mEq/mL, NaCl 20% = 3,422 mEq/mL e SF 0,9% = 0,154 mEq/mL. O rótulo real prevalece.",
+      "date": "Bula do fabricante"
+    },
+    {
+      "title": "Isofarma / Halex Istar · cloreto de potássio",
+      "url": "https://halexistar.com.br/wp-content/uploads/2026/09/2-191711617.pdf",
+      "scope": "Concentrações de referência: KCl 10% = 1,341 mEq/mL e KCl 19,1% = 2,562 mEq/mL. Diluir e conferir preparo.",
+      "date": "Bula do fabricante"
+    },
+    {
+      "title": "B. Braun · Potassium Chloride7,45%",
+      "url": "https://www.bbraun.co.id/content/dam/catalog/bbraun/bbraunProductCatalog/S/AEM2015/en-id/b152/13102877-0424-7-45wvpotassiumchlorideinjection.pdf",
+      "scope": "Apresentação internacional de referência: 1 mmol/mL. Não constitui confirmação de disponibilidade brasileira.",
+      "date": "Bula do fabricante"
+    },
+    {
+      "title": "PBH · Boletim de Farmacovigilância, vol.8",
+      "url": "https://prefeitura.pbh.gov.br/sites/default/files/estrutura-de-governo/saude/2020/boletim-farmacovigilancia-vol-8.pdf",
+      "scope": "Referência local citada nos anexos: cloreto de potássio como medicamento de alta vigilância e diluição obrigatória.",
+      "date": "Fonte dos anexos"
+    },
+    {
+      "title": "NICE · Sepse em menores de 16 anos (NG254)",
+      "url": "https://www.nice.org.uk/guidance/ng254/chapter/Antibiotic-therapy-intravenous-fluid-and-oxygen",
+      "scope": "Suspeita de sepse: bolus 10 mL/kg em menos de 10 min, máximo 250 mL por bolus; reavaliar e adaptar às comorbidades. O teto pertence a este protocolo, não a toda expansão.",
+      "date": "Publicação: 19/11/2025 · conferido 24/11/2026"
+    },
+    {
+      "title": "SBP · PRONAP 27(1): fluidoterapia pediátrica",
+      "url": "https://www.sbp.com.br/fileadmin/user_upload/sbp/2025/julho/07/24906f-Pronap_cXXVII_n1_SITE.pdf",
+      "scope": "Síntese brasileira sobre manutenção, isotonicidade, individualização e monitorização. Cálculos de aditivos devem ser auditados na mistura final.",
+      "date": "Publicação: 2025 · conferido 24/11/2026"
+    },
+    {
+      "title": "ESPNIC · Manutenção IV em crianças agudas/críticas",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9705511/",
+      "scope": "Preferência por isotônicos, consideração de balanceados, glicose monitorada, ajuste de volume e contabilização de todos os aportes. Sem suplementação universal de Ca/Mg/P.",
+      "date": "Publicação: 26/10/2022 · correção2023 · conferido 24/11/2026"
+    },
+    {
+      "title": "RCH · Hyponatraemia",
+      "url": "https://www.rch.org.au/clinicalguide/guideline_index/hyponatraemia/",
+      "scope": "Hiponatremia: quadro e volemia determinam manejo; em criança sem convulsão, correção não excede 8 mmol/L/24 h. Não é protocolo de manutenção basal.",
+      "date": "Atualização: novembro/2023 · conferido 24/11/2026"
+    },
+    {
+      "title": "Fresenius Kabi · Glicose 5% e 10%",
+      "url": "https://www.fresenius-kabi.com/content/dam/fresenius-kabi/br/documents/bulas/medicamentos/Glicose%20%205_10%20-%20Bula%20Profissional%20de%20Sa%C3%BAde.pdf.coredownload.inline.pdf",
+      "scope": "Bula BU08: glicose anidra 50 e 100 mg/mL; as concentrações do modelo devem corresponder ao rótulo. SG 5%: 100, 250, 500 e 1.000 mL; SG 10%: 250 e 500 mL.",
+      "date": "Bula profissional · consulta: 24/11/2026"
+    },
+    {
+      "title": "Fresenius Kabi · Solução glicofisiológica",
+      "url": "https://www.fresenius-kabi.com/content/dam/fresenius-kabi/br/documents/bulas/medicamentos/Solucao%20Glicofisiologica%20-%20Bula%20Profissional%20de%20Sa%C3%BAde.pdf.coredownload.inline.pdf",
+      "scope": "Bula BU06: NaCl 0,9% com glicose 5%; Na 154 mEq/L e glicose 50 mg/mL. Apresentações 250, 500 e 1.000 mL. Conferir a composição de cada fabricante.",
+      "date": "Bula profissional · consulta: 24/11/2026"
+    },
+    {
+      "title": "Isofarma / Halex Istar · Glicose 25% e 50%",
+      "url": "https://halexistar.com.br/wp-content/uploads/2026/09/2-15915313.pdf",
+      "scope": "Bula BU011/08: glicose 25% = 250 mg/mL (10 mL); glicose 50% = 500 mg/mL (10 ou 20 mL). O cálculo de complementação utiliza a apresentação de 500 mg/mL.",
+      "date": "Bula profissional · consulta: 24/11/2026"
+    },
+    {
+      "title": "Isofarma / Halex Istar · Gliconato de cálcio 10%",
+      "url": "https://halexistar.com.br/wp-content/uploads/2026/09/2-13171300.pdf",
+      "scope": "Produto de 10 mL: 97,9 mg do sal/mL e 0,465 mEq de Ca/mL, cerca de 9,32 mg de Ca elementar/mL. Cálcio não é acrescentado automaticamente; para Ca, mEq = 2 × mmol. Não intercambiar com cloreto de cálcio.",
+      "date": "Bula profissional · consulta: 24/11/2026"
+    },
+    {
+      "title": "B. Braun · Calcium Gluconate 10% — compatibilidades",
+      "url": "https://www.medicines.org.uk/emc/product/15226/smpc",
+      "scope": "Incompatibilidades com bicarbonato e fosfato; cuidados com ceftriaxona e soluções contendo cálcio. Não misturar nem coinfundir sem a condição expressamente prevista na bula. Estabilidade de uma formulação não valida outra mistura.",
+      "date": "SmPC: 07/03/2024 · consulta: 24/11/2026"
+    }
+  ],
+  "clinical_review": {
+    "date": "2026-11-24",
+    "scope": "Manutenção pediátrica, expansão escolhida pelo prescritor e conferência de misturas; estrutura original preservada.",
+    "original_documents_preserved": true,
+    "known_differences": [
+      "Concentração final de Na exige incluir todos os volumes.",
+      "Holliday–Segar diário / 24 não equivale exatamente a 4–2–1.",
+      "Teto NICE NG254 de 250 mL por bolus é específico da suspeita de sepse em menores de 16 anos.",
+      "As concentrações de glicose do modelo devem corresponder à composição do fabricante."
+    ]
+  }
+}

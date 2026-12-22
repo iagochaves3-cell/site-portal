@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <title>Calculadora Pediátrica de Sintomáticos</title>
+    <meta name="robots" content="noindex, nofollow">
+    <meta http-equiv="content-language" content="pt-BR">
+    
+    <script>!function(){"use strict";if("function"!=typeof Node||!Node.prototype)return;if(Node.prototype.__wpTranslateGuard)return;Node.prototype.__wpTranslateGuard=!0;var e=Node.prototype.removeChild;Node.prototype.removeChild=function(t){return t&&t.parentNode!==this?t:e.apply(this,arguments)};var r=Node.prototype.insertBefore;Node.prototype.insertBefore=function(t,n){return n&&n.parentNode!==this?r.call(this,t,null):r.apply(this,arguments)}}();</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+
+
+
+
+<meta property="og:title" content="Calculadora Pediátrica de Sintomáticos" /><meta property="og:description" content="Calculadora pediátrica por peso, idade, indicação e apresentação com regras específicas por via." />
+
+
+
+<style>
+:root{--bg:#f4f7f9;--card:#fff;--text:#13212b;--muted:#60717c;--line:#dce5ea;--accent:#0a6670;--accent2:#10435a;--danger:#c1121f;--ok:#246b48;--soft:#eef7f7;--warn:#fff5df;--warntext:#6b5222}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--text);font:14px/1.45 Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+button,input,select{font:inherit}.wrap{width:min(1180px,94vw);margin:auto}
+.top{background:linear-gradient(135deg,var(--accent2),var(--accent));color:#fff;padding:24px 0 21px}.eyebrow{font-size:11px;letter-spacing:.13em;text-transform:uppercase;opacity:.82;font-weight:800}
+h1{font-size:clamp(28px,4.6vw,44px);line-height:1.03;margin:7px 0 8px}.lead{max-width:800px;color:#e6f1f3;margin:0}
+.input-card{margin-top:-12px;background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:0 10px 28px rgba(20,55,70,.09);padding:14px}
+.patient-fields{display:grid;grid-template-columns:1fr 1fr;gap:10px}.field label,.control label{display:block;font-weight:800;margin-bottom:5px}
+.field input,.control select{width:100%;padding:10px 11px;border:1px solid #bdccd3;border-radius:10px;background:#fff;color:var(--text);outline:none}
+.field input{font-size:18px}.field input:focus,.control select:focus{border-color:var(--accent);box-shadow:0 0 0 3px rgba(10,102,112,.10)}.status{margin-top:7px;color:var(--muted);font-size:12px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px;margin:15px 0 24px;align-items:start}
+.med{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;box-shadow:0 4px 14px rgba(20,55,70,.05)}.med[open]{grid-column:1/-1}
+.med summary{cursor:pointer;list-style:none;padding:13px 14px;font-weight:850;font-size:16px;color:var(--accent2);display:flex;gap:9px;align-items:center;min-height:58px}.med summary::-webkit-details-marker{display:none}
+.med summary::after{content:'+';font-size:19px;font-weight:900;color:var(--accent)}.med[open] summary::after{content:'−'}
+.pill{font-size:10px;border:1px solid #cfe0e4;border-radius:999px;padding:4px 7px;color:var(--accent);background:#f5fbfb;font-weight:750;margin-left:auto;white-space:nowrap}
+.body{border-top:1px solid var(--line);padding:14px}.controls{display:grid;grid-template-columns:2fr 1fr;gap:10px}.controls.three{grid-template-columns:1.4fr 1.4fr 1fr}
+.result{margin-top:12px;background:var(--soft);border:1px solid #cfe3e4;border-radius:12px;padding:13px}.result-title{font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:var(--accent);font-weight:900}
+.mg{font-size:15px;font-weight:800;margin-top:3px}.admin{font-size:20px;color:var(--danger);font-weight:950;margin-top:5px;line-height:1.3}.formula{font-size:11px;color:var(--muted);margin-top:5px}
+.note{font-size:11px;color:var(--warntext);background:var(--warn);border-radius:8px;padding:7px 9px;margin-top:8px}.max{font-size:11px;color:var(--muted);margin-top:7px}
+.blocked{color:#8a2c2c;font-weight:850}.fixed{color:var(--danger);font-weight:950}
+footer{border-top:1px solid var(--line);padding:18px 0 30px;color:var(--muted);font-size:11px}
+@media(max-width:760px){.grid{grid-template-columns:1fr}.med[open]{grid-column:auto}.controls,.controls.three,.patient-fields{grid-template-columns:1fr}.med summary{font-size:15px}.admin{font-size:18px}}
+</style>
+<meta name="disable-service-worker" content="true">
+<meta name="disable-service-worker" content="true">
+
+
+
+<style>:root{color-scheme:dark;--bg:#090d12;--card:#111b24;--text:#e9edf3;--muted:#a6b5c5;--line:#2b3b48;--accent:#8ae6d7;--accent2:#b2efe5;--danger:#ffb6ae;--ok:#90dec0;--soft:#142a2d;--warn:#302a1d;--warntext:#ecd49b}.top{background:linear-gradient(130deg,#13262b,#102022);padding:22px 0 30px}.input-card{box-shadow:none}.field input,.control select{background:#0b141c;border-color:#3b5260;color:#edf4f8}.pill{background:#172e31;border-color:#345351}.result{border-color:#345351}.blocked{color:#ffb6ae}.med summary{color:#b2efe5}.med{box-shadow:none}h1{font-size:clamp(23px,4vw,34px)}.wrap{width:min(1180px,94%)}.lead{font-size:13px;color:#b6cbd2}.body{padding:14px}footer{padding-bottom:20px}.status{line-height:1.6}.origin{padding:12px 0;color:#a6b5c5;font-size:11px}.origin a{color:#8ae6d7}input:focus-visible,select:focus-visible,summary:focus-visible{outline:2px solid #8ae6d7;outline-offset:3px}</style><link rel="stylesheet" href="sn-print-theme.css"></head>
+<body>
+<header class="top"><div class="wrap"><div class="eyebrow">Cálculo automático</div><h1>Calculadora Pediátrica de Sintomáticos</h1><p class="lead">Informe peso e idade. O cálculo muda conforme apresentação, via e indicação quando necessário.</p></div></header>
+<main class="wrap"><div class="origin">Módulo de apoio à prescrição. Resultado para uma única administração, sem repetição automática. Considere doses já recebidas, indicação, hidratação, função renal e contraindicações. Em criança com perdas e hipovolemia, priorize a reidratação e reavalie perfusão e diurese antes de considerar ibuprofeno ou cetoprofeno.</div>
+<section class="input-card">
+  <div class="patient-fields">
+    <div class="field"><label for="weight">Peso da criança (kg)</label><input id="weight" type="number" min="0.1" step="0.001" inputmode="decimal" placeholder="Ex.: 16"></div>
+    <div class="field"><label for="ageYears">Idade (anos)</label><input id="ageYears" type="number" min="0" step="any" inputmode="decimal" placeholder="Ex.: 4"></div>
+  </div>
+  <div id="status" class="status" role="status">Informe o peso em kg e a idade em anos para conferir os dados.</div>
+</section>
+<section class="grid" id="cards"></section>
+</main>
+<footer><div class="wrap">Cálculos vinculados à apresentação. Formas sólidas adultas, tópicas ou apresentações com posologia própria não herdam automaticamente a dose ponderal de outra via. Referências por apresentação: <a href="https://www.novalgina.com.br/produtos/infantil/solucao-oral/bula" target="_blank" rel="noopener">Novalgina oral</a> · <a href="https://www.novalgina.com.br/produtos/infantil/gotas/bula" target="_blank" rel="noopener">Novalgina gotas</a> · <a href="https://hypofarma.com.br/wp-content/uploads/2022/11/Medicamento_Bula_Profissional.pdf" target="_blank" rel="noopener">Dipirona injetável Hypofarma</a> · <a href="https://www.tylenol.com.br/alivio-seguro/instrucoes-de-dosagem/dosagem-para-bebes-e-criancas" target="_blank" rel="noopener">Paracetamol VO — fabricante</a> · <a href="https://assets.ctfassets.net/yyofp6qm4inx/316xodUMg0P2ZGHMR7zUxY/203eec01554b2c01621bc359c6471d44/Bula_do_Paciente_Tylenol_Gotas.pdf" target="_blank" rel="noopener">TYLENOL gotas — bula e gotejador</a> · <a href="https://halexistar.com.br/wp-content/uploads/2025/10/bula-halexminophen-100-ml-ps-141361910.pdf" target="_blank" rel="noopener">Halexminophen EV</a> · <a href="https://www.geolab.com.br/wp-content/uploads/2025/11/bula_1767732808906.pdf" target="_blank" rel="noopener">Ibuvix gotas</a> · <a href="https://eurofarma.com.br/produtos/bulas/healthcare/pt/bula-cetoprofeno-solucao-oral-gotas.pdf" target="_blank" rel="noopener">Cetoprofeno Eurofarma</a> · <a href="https://cps.ca/en/documents/position/oral-ondansetron" target="_blank" rel="noopener">Ondansetrona GEA — CPS</a> · <a href="https://www.accessdata.fda.gov/drugsatfda_docs/label/2025/020007s050lbl.pdf" target="_blank" rel="noopener">Ondansetrona quimioterapia — FDA 2025</a>. Referências internacionais estão identificadas; não substituem a bula local. Cálculos auxiliares exigem validação profissional.</div></footer>
+<script src="hydration-calculations.js?v=20261212-peso"></script>
+<script>
+(function(){
+'use strict';
+
+const MEDS=[
+ {id:'dip',name:'Dipirona',badge:'limites por apresentação e via',presentations:[
+   {label:'Solução oral Novalgina 50 mg/mL',mode:'dipSolution'},
+   {label:'Gotas Novalgina 500 mg/mL — 20 gotas/mL',mode:'dipDrops'},
+   {label:'Injetável 500 mg/mL — EV (bula Hypofarma)',mode:'dipInjection',route:'EV'},
+   {label:'Injetável 500 mg/mL — IM (bula Hypofarma)',mode:'dipInjection',route:'IM'},
+   {label:'Comprimido 500 mg',mode:'ageBlocked',minAge:180,note:'Bula: uso em adolescentes acima de 15 anos/adultos; não calcular por peso pediátrico.'},
+   {label:'Comprimido 1 g',mode:'ageBlocked',minAge:180,note:'Bula: uso em adolescentes acima de 15 anos/adultos; não calcular por peso pediátrico.'},
+   {label:'Comprimido efervescente 1 g',mode:'ageBlocked',minAge:180,note:'Apresentação não vinculada ao cálculo pediátrico ponderal.'},
+   {label:'Supositório 300 mg',mode:'dipSupp'}
+ ]},
+ {id:'para',name:'Paracetamol',badge:'VO 10–15 mg/kg/dose',presentations:[
+   {label:'Gotas TYLENOL 200 mg/mL — 14–16 gotas/mL',mode:'paraDrops'},
+   {label:'Suspensão oral 100 mg/mL',mode:'weight',conc:100,doses:[10,15],defaultDose:15,interval:'4–6 h',maxMgKgDay:75},
+   {label:'Suspensão oral 32 mg/mL',mode:'weight',conc:32,doses:[10,15],defaultDose:15,interval:'4–6 h',maxMgKgDay:75},
+   {label:'Comprimido 500 mg',mode:'mathSolid',strength:500,unit:'comprimido',doses:[10,15],defaultDose:15},
+   {label:'Comprimido revestido 750 mg',mode:'mathSolid',strength:750,unit:'comprimido',doses:[10,15],defaultDose:15,note:'Apresentações de 750 mg são tipicamente indicadas a partir de 12 anos; equivalência apenas matemática.'},
+   {label:'Comprimido de liberação prolongada 650 mg',mode:'mathSolid',strength:650,unit:'comprimido',doses:[10,15],defaultDose:15,note:'Não fracionar liberação prolongada; equivalência apenas matemática.'},
+   {label:'Comprimido efervescente 500 mg',mode:'mathSolid',strength:500,unit:'comprimido',doses:[10,15],defaultDose:15},
+   {label:'Comprimido mastigável 160 mg',mode:'mathSolid',strength:160,unit:'comprimido',doses:[10,15],defaultDose:15},
+   {label:'Comprimido mastigável 500 mg',mode:'mathSolid',strength:500,unit:'comprimido',doses:[10,15],defaultDose:15},
+   {label:'Cápsula mole 500 mg',mode:'mathSolid',strength:500,unit:'cápsula',doses:[10,15],defaultDose:15,note:'Cápsula não deve ser fracionada.'},
+   {label:'Cápsula mole 750 mg',mode:'mathSolid',strength:750,unit:'cápsula',doses:[10,15],defaultDose:15,note:'Cápsula não deve ser fracionada.'},
+   {label:'Supositório 80 mg',mode:'mathSolid',strength:80,unit:'supositório',doses:[10,15],defaultDose:15},
+   {label:'Supositório 120 mg',mode:'mathSolid',strength:120,unit:'supositório',doses:[10,15],defaultDose:15},
+   {label:'Pó/granulado 500 mg por unidade',mode:'mathSolid',strength:500,unit:'unidade',doses:[10,15],defaultDose:15},
+   {label:'Solução IV 10 mg/mL — Halexminophen bolsa 100 mL (>12 anos)',mode:'paraIV'}
+ ]},
+ {id:'ibu',name:'Ibuprofeno',badge:'VO 5–10 mg/kg/dose',presentations:[
+   {label:'Suspensão oral 20 mg/mL',mode:'weightAge',conc:20,doses:[5,10],defaultDose:10,minAge:6,interval:'6–8 h',maxMgKgDay:40},
+   {label:'Suspensão oral 30 mg/mL',mode:'weightAge',conc:30,doses:[5,10],defaultDose:10,minAge:6,interval:'6–8 h',maxMgKgDay:40},
+   {label:'Gotas Ibuvix 50 mg/mL — 10 gotas/mL',mode:'weightDropsAge',conc:50,dpm:10,doses:[5,10],defaultDose:10,minAge:6,interval:'6–8 h',maxMgKgDay:40},
+   {label:'Gotas Ibuvix 100 mg/mL — 10 gotas/mL',mode:'weightDropsAge',conc:100,dpm:10,doses:[5,10],defaultDose:10,minAge:6,interval:'6–8 h',maxMgKgDay:40},
+   {label:'Gotas 200 mg/mL',mode:'weightAge',conc:200,doses:[5,10],defaultDose:10,minAge:6,interval:'6–8 h',maxMgKgDay:40,note:'Volume em mL calculado pela concentração. Gotas não são calculadas sem o fator gotas/mL da apresentação específica.'},
+   {label:'Comprimido 200 mg',mode:'mathSolid',strength:200,unit:'comprimido',doses:[5,10],defaultDose:10},
+   {label:'Comprimido 300 mg',mode:'mathSolid',strength:300,unit:'comprimido',doses:[5,10],defaultDose:10},
+   {label:'Comprimido 400 mg',mode:'mathSolid',strength:400,unit:'comprimido',doses:[5,10],defaultDose:10},
+   {label:'Comprimido 600 mg',mode:'mathSolid',strength:600,unit:'comprimido',doses:[5,10],defaultDose:10},
+   {label:'Cápsula mole 400 mg',mode:'mathSolid',strength:400,unit:'cápsula',doses:[5,10],defaultDose:10,note:'Cápsula não deve ser fracionada.'},
+   {label:'Cápsula mole 600 mg',mode:'mathSolid',strength:600,unit:'cápsula',doses:[5,10],defaultDose:10,note:'Cápsula não deve ser fracionada.'},
+   {label:'Liberação prolongada 600 mg',mode:'ageBlocked',minAge:9999,note:'Não herda o regime pediátrico VO de liberação imediata.'},
+   {label:'Infusão IV 4 mg/mL',mode:'unsupported',note:'Posologia IV é indicação/esquema-específica; não usar automaticamente 5–10 mg/kg/dose VO.'},
+   {label:'Infusão IV 6 mg/mL',mode:'unsupported',note:'Posologia IV é indicação/esquema-específica; não usar automaticamente 5–10 mg/kg/dose VO.'},
+   {label:'Ibuprofeno levolisinato IV 10 mg/mL',mode:'unsupported',note:'Apresentação neonatal para indicação específica; não usar o regime sintomático VO.'}
+ ]},
+ {id:'ceto',name:'Cetoprofeno',badge:'gotas: dose por idade',presentations:[
+   {label:'Gotas Eurofarma 20 mg/mL — 20 gotas/mL',mode:'cetoDrops'},
+   {label:'Cápsula 50 mg',mode:'unsupported',note:'Não herda automaticamente o regime pediátrico das gotas.'},
+   {label:'Comprimido 100 mg',mode:'unsupported',note:'Não herda automaticamente o regime pediátrico das gotas.'},
+   {label:'Liberação prolongada 150 mg',mode:'unsupported',note:'Não herda automaticamente o regime pediátrico das gotas.'},
+   {label:'Retard 200 mg',mode:'unsupported',note:'Não herda automaticamente o regime pediátrico das gotas.'},
+   {label:'Supositório 100 mg',mode:'unsupported',note:'Apresentação com posologia própria; não converter a dose das gotas.'},
+   {label:'Injetável IM 50 mg/mL',mode:'unsupported',note:'Não herda automaticamente a dose das gotas.'},
+   {label:'IV pó 100 mg/frasco-ampola',mode:'unsupported',note:'Reconstituição e posologia são específicas da apresentação.'},
+   {label:'IV solução 1 mg/mL',mode:'unsupported',note:'Exige produto e protocolo pediátrico específicos. Não há teto universal validado de 1,5 mg/kg por tomada; não converter o teto diário adulto em dose única.'},
+   {label:'Gel dermatológico 25 mg/g',mode:'unsupported',note:'Forma tópica: dose sistêmica em mg/kg/dose não é aplicável.'}
+ ]},
+ {id:'onda',name:'Ondansetrona',badge:'dose depende da indicação',indications:[
+   {id:'gea',label:'Gastroenterite aguda — vômitos persistentes (VO, dose única)'},
+   {id:'w015',label:'Quimioterapia emetogênica — EV, dose inicial (bula FDA)'}
+ ],presentations:[
+   {label:'Solução oral 4 mg/5 mL (0,8 mg/mL)',mode:'ondaLiquid',conc:0.8,oral:true},
+   {label:'Gotas 4 mg/mL — confirmar gotejador do produto',mode:'ondaDrops',conc:4,oral:true},
+   {label:'Gotas 8 mg/mL — confirmar gotejador do produto',mode:'ondaDrops',conc:8,oral:true},
+   {label:'Orodispersível 4 mg',mode:'ondaSolid',strength:4,unit:'comprimido',oral:true},
+   {label:'Orodispersível 8 mg',mode:'ondaSolid',strength:8,unit:'comprimido',oral:true},
+   {label:'Comprimido revestido 8 mg',mode:'ondaSolid',strength:8,unit:'comprimido',oral:true},
+   {label:'Injetável 2 mg/mL',mode:'ondaLiquid',conc:2,oral:false}
+ ]}
+];
+
+const $=s=>document.querySelector(s);
+const fmt=(n,d=3)=>Number.isFinite(n)?n.toLocaleString('pt-BR',{minimumFractionDigits:0,maximumFractionDigits:d}):'—';
+const red=s=>'<span class="fixed">'+s+'</span>';
+const numeric=raw=>/^\d+(?:[.,]\d+)?$/.test(raw)?Number(raw.replace(',','.')):NaN;
+const getW=()=>numeric(String($('#weight').value).trim());
+const getAge=()=>{const v=$('#ageYears').value.trim();return v===''?null:numeric(v)*12;};
+
+function doseOptions(p){
+ if(!p.doses)return '';
+ return '<div class="control doseCtl"><label>Escolha a dose</label><select class="dose">'+p.doses.map(d=>'<option value="'+d+'" '+(d===p.defaultDose?'selected':'')+'>'+fmt(d,2)+' mg/kg/dose</option>').join('')+'</select></div>';
+}
+
+function cardHtml(m){
+ const hasInd=!!m.indications;
+ return '<details class="med" data-med="'+m.id+'"><summary><span>'+m.name+'</span><span class="pill">'+m.badge+'</span></summary><div class="body">'+
+ '<div class="controls '+(hasInd?'three':'')+'">'+
+ (hasInd?'<div class="control"><label>Indicação</label><select class="indication">'+m.indications.map(x=>'<option value="'+x.id+'">'+x.label+'</option>').join('')+'</select></div>':'')+
+ '<div class="control"><label>Escolha a apresentação</label><select class="presentation">'+m.presentations.map((p,i)=>'<option value="'+i+'">'+p.label+'</option>').join('')+'</select></div>'+
+ '<div class="doseSlot"></div></div>'+
+ '<div class="result"><div class="result-title">Tomada única • não repetir automaticamente</div><div class="mg">Informe o peso.</div><div class="admin"></div><div class="formula"></div><div class="note" hidden></div><div class="max"></div></div></div></details>';
+}
+
+$('#cards').innerHTML=MEDS.map(cardHtml).join('');
+
+function setNote(card,text){
+ const el=card.querySelector('.note'); if(text){el.hidden=false;el.textContent=text;}else{el.hidden=true;el.textContent='';}
+}
+function clearResult(card,msg='Informe o peso.'){
+ card.querySelector('.mg').innerHTML=msg;card.querySelector('.admin').innerHTML='';card.querySelector('.formula').textContent='';card.querySelector('.max').textContent='';
+}
+function currentP(card,m){return m.presentations[Number(card.querySelector('.presentation').value)]}
+function refreshDoseControl(card,m){
+ const p=currentP(card,m),slot=card.querySelector('.doseSlot');
+ if(p.doses){slot.innerHTML=doseOptions(p);}else{slot.innerHTML='';}
+ const sel=slot.querySelector('.dose');if(sel)sel.addEventListener('change',renderAll);
+}
+function calcLiquid(card,mg,conc,label=''){
+ const ml=mg/conc;
+ card.querySelector('.admin').innerHTML=red(fmt(ml,3)+' mL');
+ card.querySelector('.formula').textContent=fmt(mg,3)+' mg ÷ '+fmt(conc,3)+' mg/mL = '+fmt(ml,3)+' mL'+label;
+}
+function calcDrops(card,mg,conc,dpm){
+ const ml=mg/conc,drops=ml*dpm;
+ card.querySelector('.admin').innerHTML=red(fmt(ml,3)+' mL')+' • '+red(fmt(drops,2)+' gotas (equivalência matemática; não arredondar para administrar)' );
+ card.querySelector('.formula').textContent=fmt(mg,3)+' mg ÷ '+fmt(conc,3)+' mg/mL = '+fmt(ml,3)+' mL; × '+dpm+' gotas/mL = '+fmt(drops,2)+' gotas';
+}
+
+const DIP_SOL=[
+ [5,8,1.25,2.5,10],[9,15,2.5,5,20],[16,23,3.75,7.5,30],[24,30,5,10,40],[31,45,7.5,15,60],[46,53,8.75,17.5,70]
+];
+const DIP_GTT=[
+ [5,8,2,5,20],[9,15,3,10,40],[16,23,5,15,60],[24,30,8,20,80],[31,45,10,30,120],[46,53,15,35,140]
+];
+
+function renderDipBula(card,w,kind){
+ const row=(kind==='solution'?DIP_SOL:DIP_GTT).find(r=>w>=r[0]&&w<=r[1]);
+ if(!row){clearResult(card,'Peso fora de faixa pediátrica explicitamente tabelada nesta bula; não arredondar para enquadrar.');setNote(card,w<5?'Dipirona não deve ser usada abaixo de 5 kg/3 meses.':'Use a posologia correspondente à faixa etária/adolescente da bula.');return;}
+ card.querySelector('.mg').textContent='Faixa de bula para '+fmt(w,1)+' kg • limite por tomada: '+fmt(row[3]*(kind==='solution'?50:25),2)+' mg';
+ if(kind==='solution'){
+   card.querySelector('.admin').innerHTML=red(fmt(row[2],2)+'–'+fmt(row[3],2)+' mL por dose');
+   card.querySelector('.formula').textContent='Solução oral 50 mg/mL • intervalo usual da bula: 6/6 h.';
+   card.querySelector('.max').textContent='Limite diário (não é tomada única; não repetir automaticamente): '+fmt(row[4],0)+' mL/dia.';
+ }else{
+   const mlMin=row[2]/20,mlMax=row[3]/20;
+   card.querySelector('.admin').innerHTML=red(fmt(row[2],0)+'–'+fmt(row[3],0)+' gotas')+' • '+red(fmt(mlMin,3)+'–'+fmt(mlMax,3)+' mL');
+   card.querySelector('.formula').textContent='500 mg/mL • 20 gotas/mL • intervalo usual da bula: 6/6 h.';
+   card.querySelector('.max').textContent='Limite diário (não é tomada única; não repetir automaticamente): '+fmt(row[4],0)+' gotas/dia.';
+ }
+ setNote(card,'');
+}
+
+function renderCard(card,m,w,age){
+ const p=currentP(card,m),mgEl=card.querySelector('.mg'),admin=card.querySelector('.admin'),formula=card.querySelector('.formula'),max=card.querySelector('.max');
+ admin.innerHTML='';formula.textContent='';max.textContent='';setNote(card,'');
+ if(!Number.isFinite(w)||w<=0){clearResult(card);return;}
+ if(age!==null&&(!Number.isFinite(age)||age<0)){clearResult(card,'Idade inválida.');return;}
+ if(m.id==='dip'&&(age===null||age<3||w<5)){clearResult(card,age===null?'Informe a idade para dipirona.':'Dipirona contraindicada abaixo de 3 meses ou 5 kg.');return;}
+
+ if(p.mode==='dipSolution'){renderDipBula(card,w,'solution');return;}
+ if(p.mode==='dipDrops'){renderDipBula(card,w,'drops');return;}
+
+ if(p.mode==='dipSupp'){
+   if(age===null){clearResult(card,'Informe a idade para esta apresentação.');return;}
+   if(age>=48&&age<180&&w>16){mgEl.textContent='Bula pediátrica: 4–14 anos e >16 kg';admin.innerHTML=red('1 supositório de 300 mg por dose');formula.textContent='Apresentação fixa; até 4 administrações/dia conforme bula.';}
+   else{clearResult(card,'Fora dos critérios pediátricos desta apresentação.');setNote(card,'Supositório 300 mg: indicado na bula para 4–14 anos e peso >16 kg.');}
+   return;
+ }
+
+ if(p.mode==='ageBlocked'){
+   if(age!==null&&age>=p.minAge){mgEl.textContent='Apresentação etária habilitada, sem cálculo pediátrico por peso.';admin.textContent='Consultar posologia fixa da apresentação.';}else{clearResult(card,'Cálculo ponderal bloqueado para esta apresentação.');}
+   setNote(card,p.note);return;
+ }
+
+ if(m.id==='ibu'&&['weightAge'].includes(p.mode)){
+   clearResult(card,'Concentração preservada, sem dose automática até validar a bula do produto.');
+   setNote(card,'Não transferir o teto de Ibuvix gotas para outra apresentação. Confirmar produto, idade, indicação e dose máxima específica.');return;
+ }
+ if(p.mode==='dipInjection'){
+   if(p.route==='EV'&&(age<12||w<9)){clearResult(card,'Via EV contraindicada abaixo de 1 ano ou 9 kg.');setNote(card,'Entre 3–11 meses, somente IM conforme bula; selecionar a via correta.');return;}
+   const row=[[5,8,.1,.2],[9,15,.2,.5],[16,23,.3,.8],[24,30,.4,1],[31,45,.5,1.5],[46,53,.8,1.8]].find(r=>w>=r[0]&&w<=r[1]);
+   if(!row){clearResult(card,'Peso fora de faixa pediátrica explicitamente tabelada nesta bula.');setNote(card,'Não arredondar o peso para enquadrar em uma faixa. Validar a prescrição, inclusive adolescentes/adultos.');return;}
+   mgEl.textContent='Faixa por administração '+p.route+': '+fmt(row[2]*500)+'–'+fmt(row[3]*500)+' mg';
+   admin.textContent=fmt(row[2],2)+'–'+fmt(row[3],2)+' mL • limite da faixa: '+fmt(row[3]*500)+' mg';
+   formula.textContent='Hypofarma 500 mg/mL • faixa de peso '+row[0]+'–'+row[1]+' kg. Não é teto universal de 25 mg/kg.';
+   max.textContent='Uma administração; não repetir automaticamente. Bula permite até 4 administrações/dia, respeitando faixa e avaliação clínica.';
+   setNote(card,p.route==='EV'?'Administrar muito lentamente (não exceder 1 mL/min), paciente deitado, com supervisão e monitorização de pressão arterial; risco de hipotensão/anafilaxia.':'Uso intramuscular por profissional habilitado; não extrapolar esta faixa para EV em lactentes.');return;
+ }
+ if(p.mode==='weight'||p.mode==='weightAge'||p.mode==='weightDropsAge'){
+   if(p.minAge!==undefined&&(age===null||age<p.minAge)){clearResult(card,age===null?'Informe a idade para esta apresentação.':'Apresentação contraindicada abaixo da idade mínima.');setNote(card,'Idade mínima desta apresentação: '+p.minAge+' meses.');return;}
+   const d=Number(card.querySelector('.dose').value),raw=w*d,mg=m.id==='ibu'?Math.min(raw,200):raw;mgEl.textContent=fmt(d,2)+' mg/kg × '+fmt(w,3)+' kg = '+fmt(raw,3)+' mg calculados; dose por tomada '+fmt(mg,3)+' mg'+(mg<raw?' (limitada ao teto de 200 mg)':'');
+   if(m.id==='para'&&mg>1000){clearResult(card,'Cálculo ponderal acima de 1 g: não extrapolar a posologia pediátrica.');setNote(card,'Peso elevado exige protocolo e apresentação validados; este módulo não autoriza a dose ponderal calculada.');return;}
+   if(p.mode==='weightDropsAge')calcDrops(card,mg,p.conc,p.dpm);else calcLiquid(card,mg,p.conc);
+   if(p.interval)formula.textContent+=' • tomada única; sem repetição automática.';
+   if(p.maxMgKgDay)max.textContent='Máximo: '+fmt(p.maxMgKgDay,0)+' mg/kg/dia = '+fmt(w*p.maxMgKgDay,1)+' mg/dia.';
+   if(p.maxAbsDaily)max.textContent='Máximo absoluto: '+fmt(p.maxAbsDaily,0)+' mg/dia.';
+   if(m.id==='ibu'){
+     if(age>=144){clearResult(card,'Regime de gotas pediátricas: usar posologia específica para ≥12 anos.');return;}
+     max.textContent='Ibuvix: limite por tomada 200 mg; resultado limitado quando necessário. Repetição: 6–8 h, até 4 doses; máximo 800 mg/24 h (e 40 mg/kg/dia), não uma dose única.';
+     setNote(card,'Não usar em suspeita de dengue; avaliar desidratação/risco renal e evitar associação com outros anti-inflamatórios. Gotas fracionárias são equivalência matemática, não arredondar para cima.');
+   }
+   if(m.id==='para'){
+     if(age===null||age>=144){clearResult(card,age===null?'Informe a idade para a suspensão pediátrica.':'Suspensão pediátrica: posologia para menores de 12 anos; validar apresentação para adolescentes.');return;}
+     max.textContent='Limite por tomada: 15 mg/kg. Repetição (não autorizada aqui): 4–6 h, até 5 doses/24 h; máximo '+fmt(Math.min(w*75,4000),1)+' mg/24 h somando todas as vias.';
+     setNote(card,'Abaixo de 2 anos ou 11 kg: avaliação médica antes do uso. Não associar outro produto com paracetamol; doença hepática exige avaliação.');
+   }
+   if(p.note)setNote(card,p.note);return;
+ }
+
+ if(p.mode==='paraDrops'){
+   if(age===null){clearResult(card,'Informe a idade para paracetamol gotas.');return;}
+   if(age>=144){clearResult(card,'O regime pediátrico de gotas deste módulo é para menores de 12 anos.');return;}
+   if(age<24||w<11)setNote(card,'Para crianças <2 anos ou <11 kg, a bula orienta avaliação médica.');
+   const drops=Math.min(w,35),mlLow=drops/16,mlHigh=drops/14,mgLow=mlLow*200,mgHigh=mlHigh*200;
+   mgEl.textContent='Bula TYLENOL: 1 gota/kg por dose, máximo 35 gotas';
+   admin.innerHTML=red(fmt(drops,2)+' gotas')+' • volume equivalente '+fmt(mlLow,3)+'–'+fmt(mlHigh,3)+' mL';
+   formula.textContent='200 mg/mL; a bula informa 14–16 gotas/mL. Massa correspondente: '+fmt(mgLow,1)+'–'+fmt(mgHigh,1)+' mg. O intervalo representa a variação do gotejador, não uma dose em mL a escolher.';
+   max.textContent='Até 35 gotas por tomada. Bula: intervalo 4–6 h, até 5 administrações/24 h; somar paracetamol de todas as vias. Gotas fracionárias são equivalência matemática: não arredondar automaticamente; escolher apresentação dosável quando necessário.';
+   return;
+ }
+
+ if(p.mode==='paraIV'){
+   if(age===null){clearResult(card,'Informe a idade para esta apresentação EV.');return;}
+   if(age<=144||w<=33){clearResult(card,'Bolsa de 100 mL: cálculo restrito à bula para >12 anos e >33 kg.');setNote(card,'Não extrapolar esta apresentação para lactentes ou crianças menores. Outras apresentações/protocolos precisam de validação própria.');return;}
+   const mg=w<=50?w*15:1000,dayMax=w<=50?Math.min(w*60,3000):4000;
+   mgEl.textContent='Limite por administração: '+fmt(mg,2)+' mg'+(w<=50?' (15 mg/kg)':' (1 g)');
+   calcLiquid(card,mg,10);
+   formula.textContent+=' • infusão EV em 15 minutos.';
+   max.textContent='Repetição não autorizada por este cálculo. Bula: 6/6 h, até 4 doses; máximo '+fmt(dayMax,0)+' mg/24 h somando todas as vias. Com risco hepatotóxico: teto 3.000 mg/24 h, sem manter automaticamente 1 g de 6/6 h.';
+   setNote(card,'50 kg permanece na faixa de 15 mg/kg (750 mg). Doença hepática grave é contraindicação; risco hepático, desnutrição, desidratação e função renal exigem avaliação.');
+   return;
+ }
+
+ if(p.mode==='mathSolid'){
+   const d=Number(card.querySelector('.dose').value),mg=w*d,units=mg/p.strength;
+   mgEl.textContent='Conversão matemática, NÃO dose validada nem limite permitido';
+   admin.textContent='Equivalência matemática: '+fmt(units,3)+' '+p.unit+(Math.abs(units-1)>1e-9?'s':'');
+   formula.textContent=fmt(mg,3)+' mg ÷ '+fmt(p.strength,0)+' mg/'+p.unit+' = '+fmt(units,3);
+   setNote(card,(p.note?p.note+' ':'')+'Não autoriza administrar: idade, via, indicação e teto não estão validados para esta apresentação. Não arredondar nem fracionar automaticamente.');
+   return;
+ }
+
+ if(p.mode==='cetoDrops'){
+   if(age===null){clearResult(card,'Informe a idade para cetoprofeno gotas.');return;}
+   if(age<=12){clearResult(card,'Esta bula orienta uso pediátrico acima de 1 ano.');return;}
+   if(age>=144&&age<216){clearResult(card,'Faixa de 12–17 anos: posologia não automatizada nesta bula.');setNote(card,'A bula distingue crianças 7–11 anos de adultos, sem definir a transição. Validar prescrição e produto; não prolongar 1 mg/kg automaticamente.');return;}
+   const mg=age>=216?50:age>=84?25:w;
+   mgEl.textContent='Dose da bula por administração: '+fmt(mg,2)+' mg'+(age<84?' (1 mg/kg)':' (dose fixa)');
+   calcDrops(card,mg,20,20);
+   max.textContent='Não repetir automaticamente. Bula: intervalo 6–8 h. Não há teto pediátrico universal validado de 1,5 mg/kg por dose; 300 mg/dia é limite ADULTO, não tomada única pediátrica.';
+   setNote(card,'Cetoprofeno Eurofarma 20 mg/mL, 1 mg/gota. Não associar a outro anti-inflamatório; evitar em suspeita de dengue e avaliar risco renal/desidratação.');
+   return;
+ }
+
+ if(m.id==='onda'){
+   if(p.mode==='ondaDrops'){clearResult(card,'Concentração mantida, sem cálculo de gotas até validar produto e gotejador.');setNote(card,'Não existe fator universal de 20 gotas/mL para ondansetrona. Confirmar bula específica; usar apresentação validada.');return;}
+   const ind=card.querySelector('.indication').value;
+   let doseMg=null;
+   if(age===null||age<6){clearResult(card,age===null?'Informe a idade para esta indicação.':'Esquema não calculado abaixo de 6 meses.');return;}
+   if(ind==='gea'){
+     if(!p.oral){clearResult(card,'Gastroenterite: somente via oral neste esquema.');return;}
+     doseMg=Math.min(w*0.15,8);
+     mgEl.textContent='GEA: dose oral única 0,15 mg/kg, limitada a 8 mg = '+fmt(doseMg,3)+' mg';
+     max.textContent='Não repetir. CPS: ≥6 meses, vômitos com desidratação leve/moderada ou falha da reidratação oral; iniciar SRO 15–30 minutos depois. Não usar rotineiramente quando diarreia moderada/grave predomina.';
+   }else{
+     if(p.oral){clearResult(card,'Este regime de quimioterapia é EV; não converter para VO.');return;}
+     doseMg=Math.min(w*0.15,16);
+     mgEl.textContent='Quimioterapia: dose EV inicial 0,15 mg/kg, limitada a 16 mg = '+fmt(doseMg,3)+' mg';
+     max.textContent='Bula FDA, ≥6 meses: diluir e infundir em 15 minutos, 30 minutos antes da quimioterapia. O esquema completo é especializado; doses posteriores de 4 e 8 h NÃO são autorizadas por este cálculo.';
+   }
+   setNote(card,'Avaliar QT longo, arritmias, medicamentos que prolongam QT e distúrbios de potássio/magnésio. Insuficiência hepática grave: não exceder 8 mg/dia. Confirmar concentração e gotejador do produto.');
+   if(p.mode==='ondaLiquid')calcLiquid(card,doseMg,p.conc);
+   else if(p.mode==='ondaDrops')calcDrops(card,doseMg,p.conc,p.dpm);
+   else{
+     const u=doseMg/p.strength;admin.textContent='Equivalência matemática: '+fmt(u,3)+' '+p.unit+(Math.abs(u-1)>1e-9?'s':'');formula.textContent=fmt(doseMg,3)+' mg ÷ '+p.strength+' mg = '+fmt(u,3);setNote(card,card.querySelector('.note').textContent+' Não fracionar ou arredondar automaticamente comprimidos/ODT; selecionar forma que permita a dose prescrita.');
+   }
+   return;
+ }
+
+ if(p.mode==='unsupported'){
+   clearResult(card,'Sem cálculo automático para esta apresentação.');
+   setNote(card,p.note);return;
+ }
+}
+
+function renderAll(){
+ const w=getW(),age=getAge();
+ const problem=(!Number.isFinite(w)||age===null)?'Informe o peso em kg e a idade em anos para conferir os dados.':
+   typeof Hydration==='undefined'||typeof Hydration.patientWeightIssue!=='function'?'Conferência indisponível. Atualize a página antes de calcular.':
+   Hydration.patientWeightIssue(w,age);
+ $('#status').textContent=problem||'Cálculos ativos para '+fmt(w,3)+' kg • '+fmt(age,3)+' meses.';
+ document.querySelectorAll('.med').forEach(card=>{
+  if(problem){clearResult(card,problem);setNote(card,'');return;}
+  const m=MEDS.find(x=>x.id===card.dataset.med);renderCard(card,m,w,age);
+ });
+}
+
+document.querySelectorAll('.med').forEach(card=>{
+ const m=MEDS.find(x=>x.id===card.dataset.med);
+ refreshDoseControl(card,m);
+ card.querySelector('.presentation').addEventListener('change',()=>{refreshDoseControl(card,m);renderAll();});
+ const ind=card.querySelector('.indication');if(ind)ind.addEventListener('change',renderAll);
+ card.addEventListener('toggle',()=>{if(card.open)document.querySelectorAll('.med').forEach(o=>{if(o!==card)o.open=false;});});
+});
+$('#weight').addEventListener('input',renderAll);$('#ageYears').addEventListener('input',renderAll);
+renderAll();
+})();
+</script>
+
+<!-- WPE-DEBUG path=api slug=calculadora-sintomaticos-pediatricos.html -->
+
+
+
+<script defer src="/ivac-aparencia.js" data-ivac-aparencia="4.5"></script>
+</body></html>

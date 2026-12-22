@@ -1,0 +1,5 @@
+Manual completo da calculadora
+
+Resumo editorial do documento de origem; não é reprodução do anexo nem protocolo clínico independente.
+
+Material de origem para as fórmulas de volume basal, divisão por etapas, vazão, eletrólitos e taxa de infusão de glicose. As metas dependem do contexto; a conferência reversa verifica componentes e doses efetivas após arredondamento. Não usar os arquivos de origem como diretriz independente.

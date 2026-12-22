@@ -1,0 +1,65 @@
+{
+  "incorporated_on": "2026-11-25",
+  "source_project_id": "appgprj_6b063788962c819181ba2a4efdd90c13",
+  "source_project_url": "https://anvisa-oficial.iagovalmeida.chatgpt.site",
+  "classification": "fontes_documentais_oficiais_do_projeto",
+  "scope": [
+    "medicações",
+    "apresentações",
+    "indicações",
+    "posologias",
+    "preparo e administração",
+    "fontes e proveniência"
+  ],
+  "origin_policy": "Adotadas pelo proprietário como fontes do projeto. A autoria da Anvisa e a validação clínica devem estar vinculadas à fonte primária e ao registro correspondente; a incorporação não representa revisão clínica universal.",
+  "clinical_content_modified": false,
+  "items": [
+    {
+      "id": "anvisa-project-corpus",
+      "title": "Acervo de fontes do projeto ANVISA",
+      "url": "https://anvisa-oficial.iagovalmeida.chatgpt.site/#arquivos",
+      "type": "project_corpus",
+      "note": "Fontes oficiais adotadas pelo projeto ANVISA; origem documental identificada por registro."
+    },
+    {
+      "id": "anvisa-master-corrigida",
+      "title": "PLANILHA ANVISA MASTER CORRIGIDA FINAL",
+      "url": "https://anvisa-oficial.iagovalmeida.chatgpt.site/fontes/PLANILHA_ANVISA_MASTER_CORRIGIDA_FINAL.xlsx",
+      "type": "project_documentary_workbook",
+      "original_filename": "PLANILHA_ANVISA_MASTER_CORRIGIDA_FINAL.xlsx",
+      "sha256": "1ab2308968565ee8376b33c58e13f809c426aa086e83c0efd6e972a693f99b58",
+      "bytes": 4825822,
+      "note": "Fonte oficial adotada pelo projeto ANVISA. Consultar a origem, a versão e a aplicabilidade de cada registro."
+    },
+    {
+      "id": "anvisa-consolidada-revisada",
+      "title": "PLANILHA ANVISA CONSOLIDADA REVISADA",
+      "url": "https://anvisa-oficial.iagovalmeida.chatgpt.site/fontes/PLANILHA_ANVISA_CONSOLIDADA_REVISADA.xlsx",
+      "type": "project_documentary_workbook",
+      "original_filename": "PLANILHA_ANVISA_CONSOLIDADA_REVISADA.xlsx",
+      "sha256": "1714c495dc12494666f15cb449a6514cfeea8a79d16652850036b6a35f94af68",
+      "bytes": 3409912,
+      "note": "Fonte oficial adotada pelo projeto ANVISA. Consultar a origem, a versão e a aplicabilidade de cada registro."
+    },
+    {
+      "id": "anvisa-planilha",
+      "title": "PLANILHA ANVISA",
+      "url": "https://anvisa-oficial.iagovalmeida.chatgpt.site/fontes/PLANILHA_ANVISA.xlsx",
+      "type": "project_documentary_workbook",
+      "original_filename": "planilha anvisa.xlsx",
+      "sha256": "286e499105e6b04bb315713edbc2fb6f49cdbe83d3c137635057ce776417bf63",
+      "bytes": 4152110,
+      "note": "Fonte oficial adotada pelo projeto ANVISA. Consultar a origem, a versão e a aplicabilidade de cada registro."
+    },
+    {
+      "id": "anvisa-project-source-catalogue",
+      "title": "Catálogo de fontes do projeto ANVISA",
+      "url": "https://anvisa-oficial.iagovalmeida.chatgpt.site/fontes/fontes-projeto-anvisa.json",
+      "type": "source_catalogue",
+      "note": "Identificação dos documentos, versões e origem do acervo incorporado."
+    }
+  ],
+  "destination_project_id": "appgprj_6ae951f03f5c81918432e78ff9813e3b",
+  "destination_site": "neonatologia",
+  "local_catalogue_path": "/fontes-projeto-anvisa.json"
+}

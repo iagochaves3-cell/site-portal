@@ -1,0 +1,45 @@
+{
+  "registry_id": "ANVISA-FONTES-20261125",
+  "adopted_on": "2026-11-25",
+  "site": "soroterapia-simplificado",
+  "source_policy": [
+    "Documentos da Anvisa permanecem identificados como fontes primárias; as planilhas são compilações documentais do projeto e conservam as referências de cada registro.",
+    "Autoria, conteúdo, coordenadas, fórmulas e versões originais são preservados. Arquivos de código e backups comprovam histórico técnico, não posologias.",
+    "Nesta incorporação, a integridade dos anexos é conferida; a classificação como fonte oficial do projeto não representa auditoria clínica universal de todas as doses.",
+    "Divergências de dose, apresentação, via ou população devem ser resolvidas com a referência diretamente aplicável antes de alterar os motores de cálculo."
+  ],
+  "central_registry": "https://anvisa-oficial.iagovalmeida.chatgpt.site/fontes/fontes-projeto-anvisa.json",
+  "source_files": [
+    {
+      "name": "PLANILHA_ANVISA_CONSOLIDADA_REVISADA.xlsx",
+      "bytes": 3409912,
+      "sha256": "1714c495dc12494666f15cb449a6514cfeea8a79d16652850036b6a35f94af68",
+      "adotada_oficialmente_pelo_projeto": true,
+      "data_incorporacao": "2026-11-25",
+      "categoria": "compilacao_documental_do_projeto",
+      "origem_preservada": "https://docs.google.com/spreadsheets/d/1s-VipCii-OoKrVx5rMYRpr1KJh7erz4r/edit?usp=drivesdk&ouid=106384467160937859176&rtpof=true&sd=true",
+      "arquivo_publicado": "https://anvisa-oficial.iagovalmeida.chatgpt.site/fontes/PLANILHA_ANVISA_CONSOLIDADA_REVISADA.xlsx"
+    },
+    {
+      "name": "PLANILHA_ANVISA_MASTER_CORRIGIDA_FINAL.xlsx",
+      "bytes": 4825822,
+      "sha256": "1ab2308968565ee8376b33c58e13f809c426aa086e83c0efd6e972a693f99b58",
+      "adotada_oficialmente_pelo_projeto": true,
+      "data_incorporacao": "2026-11-25",
+      "categoria": "compilacao_documental_do_projeto",
+      "origem_preservada": "https://docs.google.com/spreadsheets/d/1l-sQwrQUmVm_zpUY8qkBJSpncGw0tjDZ/edit?usp=drivesdk&ouid=106384467160937859176&rtpof=true&sd=true",
+      "arquivo_publicado": "https://anvisa-oficial.iagovalmeida.chatgpt.site/fontes/PLANILHA_ANVISA_MASTER_CORRIGIDA_FINAL.xlsx"
+    },
+    {
+      "name": "planilha anvisa.xlsx",
+      "bytes": 4152110,
+      "sha256": "286e499105e6b04bb315713edbc2fb6f49cdbe83d3c137635057ce776417bf63",
+      "adotada_oficialmente_pelo_projeto": true,
+      "data_incorporacao": "2026-11-25",
+      "categoria": "compilacao_documental_do_projeto",
+      "origem_preservada": "https://docs.google.com/spreadsheets/d/1zryEV7ou7UhqMl7ctBfCbYd7n04Q0ZT8/edit?usp=drivesdk&ouid=106384467160937859176&rtpof=true&sd=true",
+      "arquivo_publicado": "https://anvisa-oficial.iagovalmeida.chatgpt.site/fontes/PLANILHA_ANVISA.xlsx"
+    }
+  ],
+  "clinical_content_modified": false
+}

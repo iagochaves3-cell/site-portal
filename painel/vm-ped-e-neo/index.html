@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#102d3b">
+  <meta name="description" content="Biblioteca de ventilação mecânica pediátrica e neonatal: guias clínicos, cálculos, intubação, infusão contínua e referências rastreáveis.">
+  <title>VM ped e neo — Ventilação pediátrica e neonatal</title>
+  <link rel="icon" href="favicon.ico" type="image/x-icon">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="calculators.css">
+  <link rel="stylesheet" href="vm-20261124-ui.css">
+  <script src="calculators.js?v=20261125-bic-unidades" defer></script>
+  <script src="app.js?v=20261125-noradrenalina-dexmed" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Ir para o conteúdo</a>
+  <button class="mobile-menu" id="menu-toggle" aria-label="Abrir navegação" aria-expanded="false" aria-controls="sidebar"><span></span><span></span><span></span></button>
+  <div id="sidebar-scrim" class="sidebar-scrim" hidden></div>
+  <aside class="sidebar" id="sidebar">
+    <a class="brand" href="#inicio" aria-label="VM ped e neo, início">
+      <span class="brand-symbol" aria-hidden="true"><svg viewBox="0 0 42 42"><path d="M3 22h8l4-10 6 21 5-16 4 5h9"/></svg></span>
+      <span>VM ped e neo<small>REFERÊNCIA CLÍNICA</small></span>
+    </a>
+    <p class="nav-eyebrow">ESPAÇO DE CONSULTA</p>
+    <nav aria-label="Navegação principal" id="main-nav">
+      <a href="#inicio" data-nav="inicio"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 10 9-7 9 7M5 9v12h5v-7h4v7h5V9"/></svg>Visão geral</a>
+      <a href="#guia" data-nav="guia"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v16M12 5C8 2 4 3 2 4v15c3-1 7-1 10 2 3-3 7-3 10-2V4c-2-1-6-2-10 1Z"/></svg>Guia clínico</a>
+      <a href="#calculadoras" data-nav="calculadoras"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="2" width="14" height="20" rx="2"/><path d="M8 6h8M8 11h1m6 0h1m-8 4h1m6 0h1m-8 4h1m6 0h1"/></svg>Calculadoras</a>
+      <a href="#biblioteca" data-nav="biblioteca"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 3v18M9 3v18M14 3v18m3-17 4 16M3 21h19"/></svg>Biblioteca</a>
+    </nav>
+    <div class="sidebar-note"><span class="small-rule"></span><p>Do recém-nascido<br>ao adolescente.</p><small>Fundamentos, prática clínica<br>e consulta às fontes.</small></div>
+    <div class="sidebar-bottom"><span class="online-dot" aria-hidden="true"></span> Pediatria & Neonatologia<small>Uma biblioteca. Múltiplas perspectivas.</small></div>
+  </aside>
+  <div class="workspace">
+    <header class="topbar"><span id="breadcrumb">Visão geral</span><div class="topbar-label"><span class="topbar-line"></span> SUPORTE RESPIRATÓRIO</div></header>
+    <main id="main" tabindex="-1" aria-live="off"><div class="initial-loading"><span class="loading-ring"></span><p>Organizando a biblioteca clínica…</p></div></main>
+    <footer class="site-footer"><span>VM ped e neo</span><p>Material de referência para profissionais de saúde. Aplicar conforme avaliação clínica e contexto assistencial. <a href="https://anvisa-oficial.iagovalmeida.chatgpt.site/#arquivos" target="_blank" rel="noopener noreferrer">Fontes oficiais do projeto ANVISA</a> · <a href="https://anvisa-oficial.iagovalmeida.chatgpt.site/fontes/fontes-projeto-anvisa.json" target="_blank" rel="noopener noreferrer">Catálogo e procedência</a>.</p></footer>
+  </div>
+  <dialog id="reader-dialog" class="reader-dialog" aria-labelledby="reader-title">
+    <header class="reader-header"><div><p class="eyebrow">LEITURA DO DOCUMENTO</p><h2 id="reader-title">Documento</h2></div><button id="reader-close" class="icon-button" aria-label="Fechar documento">×</button></header>
+    <div class="reader-body"><aside class="reader-toc" id="reader-toc-panel"><div class="toc-heading"><h3>Índice do documento</h3><span id="toc-count"></span></div><label class="sr-only" for="toc-search">Pesquisar no índice</label><input id="toc-search" class="input" type="search" placeholder="Encontrar capítulo…"><div id="toc-items" class="toc-items"></div></aside><section class="reader-content"><div class="reader-toolbar"><button id="reader-prev" class="button button-small button-outline" aria-label="Página anterior">← Anterior</button><label class="page-number">Página <input id="reader-page" type="number" min="1" aria-label="Número da página"><span id="reader-total"></span></label><button id="reader-next" class="button button-small button-outline" aria-label="Próxima página">Próxima →</button></div><div class="reader-actions"><button id="reader-toc-toggle" class="text-button reader-toc-toggle" aria-expanded="false" aria-controls="reader-toc-panel">Índice</button><button id="reader-bookmark" class="text-button">Salvar página</button><button id="reader-copy" class="text-button">Copiar referência</button><button id="reader-print" class="text-button">Imprimir</button></div><p class="reader-source-note">Referência bibliográfica. O conteúdo integral é de acesso autorizado.</p><div id="reader-text" class="reader-text" tabindex="0"></div></section></div>
+  </dialog>
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+<script defer src="/ivac-aparencia.js" data-ivac-aparencia="4.5"></script>
+</body>
+</html>

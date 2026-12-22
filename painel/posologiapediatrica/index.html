@@ -1,0 +1,34 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="dark"><meta name="description" content="Consulta pediátrica da planilha ANVISA Unificada."><title>ANVISA Unificada | Posologia Pediátrica</title><link rel="stylesheet" href="./style.css"></head>
+<body><a href="#conteudo" class="skip">Ir ao conteúdo</a>
+<header class="mast"><div class="shell mastrow"><div class="brand"><span class="brandicon" aria-hidden="true">+</span><div><span class="mark">ANVISA UNIFICADA</span><span class="subbrand">Posologia pediátrica</span></div></div><div class="pill">Uso profissional · Acervo independente</div></div></header>
+<main id="conteudo" class="shell">
+<section class="hero"><span class="eyebrow">REFERÊNCIA PEDIÁTRICA · PLANILHA ÚNICA</span><h1>Posologia pediátrica</h1><p>Consulte por princípio ativo ou diagnóstico. Confira a apresentação do frasco, calcule a dose e prepare uma orientação em texto simples.</p><div id="metrics" class="metrics" aria-live="polite">Carregando planilha…</div></section>
+<div role="tablist" aria-label="Método de consulta" class="tabs">
+<button id="tm" role="tab" aria-controls="mp" aria-selected="true" type="button"><span>01</span> Por medicação</button><button id="td" role="tab" aria-controls="dp" aria-selected="false" tabindex="-1" type="button"><span>02</span> Por diagnóstico</button><button id="tw" role="tab" aria-controls="wp" aria-selected="false" tabindex="-1" type="button"><span>03</span> Planilha original</button></div>
+<div id="loadError" class="notice warn" role="alert" hidden></div>
+<section id="patient" class="panel patient" aria-labelledby="patientTitle"><div><span class="eyebrow">PARÂMETROS DO CÁLCULO</span><h2 id="patientTitle">Dados da criança</h2><p>Sem identificação pessoal. A idade é informada em anos e meses completos.</p></div>
+<label for="weight">Peso (kg)<input id="weight" inputmode="decimal" autocomplete="off" placeholder="Ex.: 12,5" maxlength="10"></label>
+<label for="ageYears">Anos completos<input id="ageYears" inputmode="numeric" autocomplete="off" placeholder="Ex.: 0" maxlength="2"></label>
+<label for="ageMonths">Meses adicionais<input id="ageMonths" inputmode="numeric" autocomplete="off" placeholder="Ex.: 7" maxlength="2"></label></section>
+<section id="mp" role="tabpanel" aria-labelledby="tm" tabindex="0"><div class="panel">
+<div class="sectionhead"><div><span class="eyebrow">01 / NOTAS E POSOLOGIAS</span><h2>Selecione a medicação</h2></div><span class="pill">Ordem alfabética</span></div>
+<div class="pair"><label for="medSearch">Buscar princípio ativo<input id="medSearch" type="search" placeholder="Ex.: paracetamol" autocomplete="off"></label><label for="med">Medicação<select id="med"><option value="">Selecione</option></select></label></div><div id="medBody"></div>
+</div></section>
+<section id="dp" role="tabpanel" aria-labelledby="td" hidden tabindex="0"><div class="panel">
+<div class="sectionhead"><div><span class="eyebrow">02 / TRATAMENTO POR CONDIÇÃO</span><h2>Selecione o diagnóstico</h2></div><span class="pill">Ordem alfabética</span></div>
+<div class="pair"><label for="dxSearch">Buscar diagnóstico ou CID<input id="dxSearch" type="search" placeholder="Ex.: J21, asma, otite média aguda" autocomplete="off"></label><label for="dx">Diagnóstico<select id="dx"><option value="">Selecione</option></select></label></div><div id="dxBody"></div>
+</div></section>
+<section id="summary" class="panel out" aria-labelledby="summaryTitle"><div class="sectionhead"><div><span class="eyebrow">SAÍDA EM TEXTO SIMPLES</span><h2 id="summaryTitle">Resumo para responsáveis</h2></div><button id="copy" class="button primary" type="button" disabled>Copiar resumo</button></div>
+<p>Somente itens que você conferiu e adicionou. Revise o texto antes de entregar.</p>
+<label for="ownCare">Orientações que você conferiu ou acrescentou (opcional)<textarea id="ownCare" rows="2" placeholder="Escreva o que fazer em casa, o que evitar e quando retornar. Não inclua dados identificáveis."></textarea></label>
+<div id="selectedLines"></div>
+<textarea id="plain" rows="7" readonly aria-label="Resumo pronto para copiar" placeholder="O resumo aparecerá aqui."></textarea><p id="copyStatus" class="caption" role="status"></p></section>
+<section id="wp" role="tabpanel" aria-labelledby="tw" hidden tabindex="0" class="panel workbook"><div class="sectionhead"><div><span class="eyebrow">03 / DOCUMENTO-FONTE</span><h2>Planilha original</h2></div><a class="button primary" href="./planilha/ANVISA_UNIFICADA.xlsx" download="ANVISA_UNIFICADA(1).xlsx">Baixar XLSX original</a></div><p>Visualização de leitura com as abas, células e fórmulas do arquivo. A planilha não executa macros nem recalcula fórmulas nesta tela.</p>
+<div class="gridbar"><label for="sheet">Aba da planilha<select id="sheet"></select></label><label for="gridSearch">Buscar na aba<input id="gridSearch" type="search" placeholder="Termo ou coordenada" autocomplete="off"></label><label class="check"><input id="formula" type="checkbox"> Mostrar fórmulas</label></div>
+<div class="pager"><button id="prev" class="button" type="button">Anterior</button><span id="gridInfo" role="status"></span><button id="next" class="button" type="button">Próxima</button></div>
+<div id="grid" class="tableview" tabindex="0" aria-label="Visualização da planilha; deslize para ver mais colunas"></div><p id="fingerprint" class="caption"></p></section>
+</main>
+<footer class="shell foot">Ferramenta de conferência. A planilha reúne fontes e contextos distintos; a presença de um registro não confirma que se aplique à criança nem que o esquema seja aprovado pela Anvisa.</footer>
+<script src="./cid10.js"></script>
+<script type="module" src="./app.mjs"></script><script defer src="/ivac-aparencia.js" data-ivac-aparencia="4.5"></script>
+</body></html>

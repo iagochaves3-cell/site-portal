@@ -1,0 +1,122 @@
+{
+ "anamnese-pediatrica": {
+  "titulo": null,
+  "versao": "appgver_475268a84c1081919464c955bc9012f9",
+  "commit": "d5ad04a5b2d8cc39606ced228155c7b7c3e4608c",
+  "url_original": null,
+  "html": 3,
+  "scripts_antigos_removidos": 3
+ },
+ "catalogo-pediatrico": {
+  "titulo": null,
+  "versao": "appgver_3c23862129c0819186c519c2a8bc86b2",
+  "commit": "4438cb375d7f1e37f0f4fa792ad98acb708b5404",
+  "url_original": null,
+  "html": 3,
+  "scripts_antigos_removidos": 3
+ },
+ "central-clinica-pediatrica": {
+  "titulo": "Central Clínica Pediátrica",
+  "versao": "appgver_d29b8488e3748191b8e98ee1df9b5f28",
+  "commit": "06dc3ed7623a30f50f12ef3f7cb13aa6f679eadd",
+  "url_original": null,
+  "html": 45,
+  "scripts_antigos_removidos": 45
+ },
+ "diagnosticos-diferenciais": {
+  "titulo": "Diagnósticos Diferenciais",
+  "versao": 14,
+  "commit": "581b3fe2bbc6a2bbf93fe43e9d052a41cd929881",
+  "url_original": "https://diagnosticos-diferenciais.iagovalmeida.chatgpt.site",
+  "html": 1,
+  "scripts_antigos_removidos": 1
+ },
+ "drogas-cardiopapers": {
+  "titulo": "Drogas CardioPapers",
+  "versao": 17,
+  "commit": "0ae91eda335d43201f46abd72bcb43e17b34df97",
+  "url_original": "https://drogas-cardiopapers.iagovalmeida.chatgpt.site",
+  "html": 1,
+  "scripts_antigos_removidos": 1
+ },
+ "emergencia-uti": {
+  "titulo": "Emergência & UTI",
+  "versao": "appgver_bdcaaa19bf8881919f7883d4d0eb231e",
+  "commit": "14375d57288d410ba56e31c3c88d1923fd331461",
+  "url_original": null,
+  "html": 2,
+  "scripts_antigos_removidos": 2
+ },
+ "emergencias-e-terapeutica": {
+  "titulo": "Emergências e Terapêutica",
+  "versao": 25,
+  "commit": "d4598e092445eeb0d0ea916fe312d747ce35cb9a",
+  "url_original": "https://emergencias-e-terapeutica.iagovalmeida.chatgpt.site",
+  "html": 2,
+  "scripts_antigos_removidos": 2
+ },
+ "galeria-replicas-visuais": {
+  "titulo": "Galeria de Réplicas Visuais",
+  "versao": 4,
+  "commit": "51dc159804d781601f80d3125513407a7c832b07",
+  "url_original": "https://galeria-replicas-visuais.iagovalmeida.chatgpt.site",
+  "html": 1,
+  "scripts_antigos_removidos": 0
+ },
+ "neonatologia": {
+  "titulo": "NEONATOLOGIA",
+  "versao": "appgver_71f1098ed2dc819188725eadd5e3b916",
+  "commit": "506747d1399c8ff3ca9482fa3d955a3212dc62f4",
+  "url_original": null,
+  "html": 1,
+  "scripts_antigos_removidos": 1
+ },
+ "posologiapediatrica": {
+  "titulo": "Posologia Pediátrica",
+  "versao": 13,
+  "commit": "559d2e9eeef79bcd4d90efefbba1bad669b6f002",
+  "url_original": "https://posologiapediatrica.iagovalmeida.chatgpt.site",
+  "html": 1,
+  "scripts_antigos_removidos": 2
+ },
+ "reidratacao-completa": {
+  "titulo": "Reidratação - 2026",
+  "versao": "appgver_23b8c54656ac8191ba31405c15e96a9e",
+  "commit": "e8fd4b4508707d4a2fa796748449829e8cdcd7a8",
+  "url_original": null,
+  "html": 2,
+  "scripts_antigos_removidos": 2
+ },
+ "relatorios-medicos": {
+  "titulo": "Relatórios Médicos",
+  "versao": 16,
+  "commit": "8b6793f84841b89fba22972878cbf0895f9fbd7f",
+  "url_original": "https://relatorios-medicos.iagovalmeida.chatgpt.site",
+  "html": 1,
+  "scripts_antigos_removidos": 2
+ },
+ "soroterapia-simplificado": {
+  "titulo": "Soroterapia Simplificado",
+  "versao": "appgver_83af7c5b5298819199543e416c8e35f6",
+  "commit": "2b2e39882be5c5ad4777ed3cdd92263662e7dcae",
+  "url_original": null,
+  "html": 1,
+  "scripts_antigos_removidos": 2
+ },
+ "vm-ped-e-neo": {
+  "titulo": "VM ped e neo",
+  "versao": "appgver_5117322046c48191acdf99278046cc77",
+  "commit": "fa0477851cf5eab94831911ef14a109dce1e42fe",
+  "url_original": null,
+  "html": 1,
+  "scripts_antigos_removidos": 1
+ },
+ "receita-ped-v2": {
+  "titulo": "Receituario Ped",
+  "versao": 19,
+  "commit": "14f9ac122bae39242d7271392592aec13c55d472",
+  "url_original": "https://receita-ped-v2.iagovalmeida.chatgpt.site",
+  "html": 1,
+  "scripts_antigos_removidos": 1
+ }
+}

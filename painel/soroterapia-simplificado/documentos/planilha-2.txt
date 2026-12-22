@@ -1,0 +1,5 @@
+Soroterapia simples · planilha 2
+
+Resumo editorial do documento de origem; não é reprodução do anexo nem protocolo clínico independente.
+
+Segunda cópia das duas abas de manutenção e expansão. Os dois arquivos de origem têm o mesmo SHA-256; a segunda cópia não constitui validação independente. O motor web usa equações próprias e foi testado separadamente.

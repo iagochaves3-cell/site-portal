@@ -1,0 +1,1948 @@
+{
+  "modules": [
+    {
+      "id": "fundamentos",
+      "title": "Avaliação inicial e fundamentos",
+      "subtitle": "Paciente, fisiologia e escolha do suporte",
+      "population": "Pediatria e neonatologia",
+      "category": "Fundamentos",
+      "overview": "Comece pela via aérea, esforço respiratório, oxigenação, ventilação e perfusão. A escolha do suporte depende da fisiopatologia e da resposta clínica.",
+      "checklist": [
+        "Identifique apneia, fadiga, capacidade de proteger a via aérea e risco de aspiração.",
+        "Relacione SpO₂ e FiO₂ com esforço, consciência, circulação e tendência gasométrica.",
+        "Diferencie hipoxemia, obstrução, falha de bomba e doença cardiopulmonar.",
+        "Registre o objetivo do suporte e o momento da reavaliação."
+      ],
+      "sources": [
+        {
+          "page": 3,
+          "label": "Avaliação e matriz de decisão",
+          "slug": "guia-tecnico-ventilacao-pediatrica-neonatal-sem-data-1"
+        },
+        {
+          "page": 4,
+          "label": "Terminologia e mecânica",
+          "slug": "guia-tecnico-ventilacao-pediatrica-neonatal-sem-data-1"
+        },
+        {
+          "page": 4,
+          "label": "Populações e limites de aplicação",
+          "slug": "projeto-ventilacao-mecanica-prompt-mestre-v1-0"
+        }
+      ],
+      "keywords": [
+        "fisiologia",
+        "avaliação",
+        "mecânica",
+        "oxigenação",
+        "ventilação",
+        "insuficiência respiratória"
+      ]
+    },
+    {
+      "id": "vmi-pediatrica",
+      "title": "VMI pediátrica",
+      "subtitle": "Configuração, metas e reavaliação",
+      "population": "Lactentes, crianças e adolescentes",
+      "category": "Ventilação invasiva",
+      "overview": "Organize a ventilação invasiva a partir do peso de cálculo, fenótipo pulmonar, equipamento e metas clínicas. Leia volumes, pressões e curvas em conjunto.",
+      "checklist": [
+        "Registre modo, FiO₂, PEEP, frequência, tempo inspiratório, peso de referência e alvo de volume; diferencie o alvo do volume expirado medido. Use o fenótipo e as metas para interpretar o conjunto, sem recorrer a um padrão único.",
+        "Confira volume expirado, fugas e compensação da complacência do circuito. Em PARDS sob VMI, acompanhe o volume continuamente e verifique se a compensação já é feita pelo ventilador (PALICC‑2, 6.2.1–6.2.2).",
+        "Diferencie pressão de pico e platô; para interpretar a pressão de distensão estática, confirme medida de platô com fluxo interrompido e PEEP total válida. Em PARDS, curvas de fluxo/pressão e PEEP intrínseca ajudam a identificar limitação expiratória e assincronia (PALICC‑2, 3.3.2 e 6.2.3–6.2.5; AARC 2024).",
+        "Após estabilização e alterações relevantes, confira resposta clínica, gasométrica e hemodinâmica. Em PARDS sob VMI, monitore CO₂ continuamente; a frequência da gasometria depende da gravidade, da fase clínica e dos dados não invasivos (PALICC‑2, 6.3.2–6.3.3)."
+      ],
+      "sources": [
+        {
+          "page": 7,
+          "label": "Preparo e primeira hora da VMI",
+          "slug": "guia-tecnico-ventilacao-pediatrica-neonatal-sem-data-1"
+        },
+        {
+          "page": 10,
+          "label": "Ajustes por fenótipo",
+          "slug": "guia-tecnico-ventilacao-pediatrica-neonatal-sem-data-1"
+        },
+        {
+          "page": 10,
+          "label": "Fórmulas e conferência reversa",
+          "slug": "projeto-ventilacao-mecanica-prompt-mestre-v1-0"
+        }
+      ],
+      "keywords": [
+        "VMI",
+        "invasiva",
+        "PCV",
+        "VCV",
+        "PRVC",
+        "SIMV",
+        "PSV",
+        "PIP",
+        "platô",
+        "volume corrente"
+      ]
+    },
+    {
+      "id": "neonatologia",
+      "title": "Ventilação neonatal",
+      "subtitle": "Prematuro, recém-nascido a termo e doença respiratória",
+      "population": "Neonatologia",
+      "category": "Ventilação invasiva",
+      "overview": "Considere idade gestacional, idade pós-natal, peso atual, doença de base e limites do sensor. As estratégias para prematuros e PARDS têm escopos diferentes.",
+      "checklist": [
+        "Sala de parto no Brasil (PRN-SBP 2026): quando houver indicação de ventilação com pressão positiva (VPP) ao nascer, a FiO₂ inicial depende da idade gestacional: abaixo de 34 semanas, 60% (0,60); a partir de 34 semanas completas, ar ambiente, 21% (0,21). Ajuste a oferta de oxigênio pela SpO₂ pré-ductal, segundo o alvo para o minuto de vida. Com idade gestacional desconhecida, não presuma qual faixa se aplica. Esses valores não são metas de saturação nem parâmetros para CPAP isolada, compressões torácicas ou ventilação na UTIN ou em pediatria.",
+        "Na avaliação inicial, considere idade gestacional, respiração espontânea, apneias, esforço e hemodinâmica. Para prematuro com risco de síndrome do desconforto respiratório (SDR) que não necessita de intubação para estabilização, o consenso europeu recomenda suporte não invasivo desde o nascimento, com CPAP nasal ou NIPPV, preferencialmente sincronizada se disponível (suporte não invasivo, recomendações 1–2).",
+        "Quando o prematuro com SDR precisa de VMI, o consenso europeu prefere inicialmente a ventilação com volume-alvo em relação à ventilação ciclada por pressão (A1). Acompanhe o volume medido, a pressão necessária e a evolução da complacência; a indicação não se estende automaticamente a todos os recém-nascidos (ventilação mecânica, recomendações 1–2).",
+        "Antes de interpretar o volume medido, confira o circuito, o sensor e a fuga ao redor do tubo. Fuga importante pode inviabilizar o modo com volume-alvo; não compense cegamente aumentando o volume ou a pressão (consenso europeu, seção de ventilação mecânica).",
+        "Planeje a redução do suporte e a modalidade pós-extubação. Em prematuros, a NIPPV sincronizada pode reduzir a necessidade de nova ventilação; há menos dados em menores de 28 semanas (consenso europeu, suporte não invasivo, recomendação 4 e discussão).",
+        "Surfactante no prematuro com SDR em piora: não aplique um limiar automático. Em maiores de 28 semanas, o consenso europeu 2025 (publicado em 2026) cita FiO₂ ≥0,30 e pressão média ≥6 cmH₂O no contexto de suporte não invasivo e admite indicação pelo ultrassom pulmonar; não exija que oxigênio e pressão atinjam simultaneamente esses valores se o ultrassom indicar necessidade. Prematuridade extrema e intubação para estabilização têm recomendações próprias. A escolha entre LISA e administração pela cânula depende da respiração espontânea, estabilidade e experiência da equipe.",
+        "Sedoanalgesia na UTIN: no prematuro ventilado, o consenso europeu de SDR 2025 (publicado em 2026) não recomenda infusão rotineira de morfina ou midazolam (A1). Isso não significa omitir analgesia indicada: avalie dor e desconforto e use opioides seletivamente quando a avaliação clínica justificar (D1). Não transfira recomendações da UTIP para a UTIN, nem confunda analgesia na ventilação contínua com pré-medicação para intubação eletiva."
+      ],
+      "sources": [
+        {
+          "page": 11,
+          "label": "Suporte não invasivo neonatal",
+          "slug": "guia-tecnico-ventilacao-pediatrica-neonatal-sem-data-1"
+        },
+        {
+          "page": 12,
+          "label": "Ventilação invasiva neonatal",
+          "slug": "guia-tecnico-ventilacao-pediatrica-neonatal-sem-data-1"
+        },
+        {
+          "page": 14,
+          "label": "Particularidades da extubação neonatal",
+          "slug": "guia-tecnico-ventilacao-pediatrica-neonatal-sem-data-1"
+        }
+      ],
+      "keywords": [
+        "neonato",
+        "prematuro",
+        "recém-nascido",
+        "SDR",
+        "RDS",
+        "volume garantido",
+        "NIPPV",
+        "CPAP",
+        "surfactante",
+        "HPPN"
+      ],
+      "externalSources": [
+        "european-rds-2025",
+        "sbp-neo-lt34-2026",
+        "sbp-neo-ge34-2026"
+      ]
+    },
+    {
+      "id": "nao-invasiva",
+      "title": "VNI, CPAP e alto fluxo",
+      "subtitle": "Seleção, interface e critérios de resposta",
+      "population": "Pediatria e neonatologia",
+      "category": "Suporte não invasivo",
+      "overview": "A tentativa de suporte não invasivo começa com seleção do paciente, interface adequada e critérios de sucesso e escalonamento.",
+      "checklist": [
+        "Confirme ventilação espontânea, proteção da via aérea e capacidade de manejar secreções.",
+        "Observe selagem, fugas, conforto, integridade da pele e sincronia.",
+        "Compare esforço, frequência, FiO₂, SpO₂ e perfusão antes e após iniciar o suporte.",
+        "Apneia, rebaixamento, instabilidade ou deterioração progressiva exigem avaliação imediata da via aérea.",
+        "CNAF pediátrica em enfermaria (protocolo institucional RCH): sem sinais de estabilização clínica até 2 horas após o início, solicite avaliação pela equipe de terapia intensiva pediátrica; se persistir sem estabilização em 4 horas, considere transferência para a UTIP. Esses prazos não são períodos de espera em caso de apneia, exaustão, instabilidade ou deterioração; nesses casos, reavalie imediatamente. Não extrapole para prematuros ou para o escalonamento da VNI por máscara."
+      ],
+      "sources": [
+        {
+          "page": 5,
+          "label": "VNI pediátrica",
+          "slug": "guia-tecnico-ventilacao-pediatrica-neonatal-sem-data-1"
+        },
+        {
+          "page": 6,
+          "label": "Falha e escalonamento",
+          "slug": "guia-tecnico-ventilacao-pediatrica-neonatal-sem-data-1"
+        },
+        {
+          "page": 11,
+          "label": "CPAP e NIPPV neonatal",
+          "slug": "guia-tecnico-ventilacao-pediatrica-neonatal-sem-data-1"
+        }
+      ],
+      "keywords": [
+        "VNI",
+        "NIV",
+        "CNAF",
+        "HFNC",
+        "alto fluxo",
+        "CPAP",
+        "BiPAP",
+        "EPAP",
+        "IPAP",
+        "NIPPV",
+        "máscara"
+      ],
+      "externalSources": [
+        "rch-hfnp"
+      ]
+    },
+    {
+      "id": "pards",
+      "title": "PARDS e ventilação protetora",
+      "subtitle": "Volume, pressões e índices de oxigenação",
+      "population": "Pediatria; excluir doença pulmonar perinatal",
+      "category": "Doenças e fenótipos",
+      "overview": "Integre proteção pulmonar e oferta de oxigênio. Acompanhe a evolução de volume expirado, Pplat, PEEP total, pressão de distensão e hemodinâmica.",
+      "checklist": [
+        "Use os critérios PALICC‑2 em menores de 18 anos sem doença pulmonar perinatal ativa. O índice isolado não basta: verifique hipoxemia e nova opacidade pulmonar em até sete dias do insulto conhecido, com opacidade não explicada principalmente por atelectasia ou derrame, e edema não explicado integralmente por insuficiência cardíaca ou sobrecarga de volume (definições 1.1–1.4, Tabela 4).",
+        "Em PARDS sob VMI, registre o menor entre o peso real e o predito para expressar o volume corrente. A PALICC‑2 sugere 6–8 mL/kg; volumes menores podem ser necessários para respeitar os limites de pressão, com cautela abaixo de 4 mL/kg (3.2 e 6.1.2; recomendação condicional para a faixa).",
+        "Em condições estáticas e na ausência de medidas de pressão transpulmonar, a PALICC‑2 sugere platô ≤28 cmH₂O; 29–32 cmH₂O podem ser aceitáveis se a complacência da parede torácica estiver reduzida. A pressão de distensão estática sugerida é ≤15 cmH₂O. São referências condicionais para PARDS, não limites universais de VMI (3.3.1–3.3.2).",
+        "Na VMI, prefira OI com PaO₂ arterial quando disponível; use OSI com SpO₂ estável entre 88% e 97% na ausência de PaO₂. Informe FiO₂ em porcentagem no campo do site; a fórmula a converte para fração decimal. Informe SpO₂ em porcentagem. Em VNI por máscara facial total com CPAP/EPAP ≥5 cmH₂O, a definição usa P/F ou S/F, não OI/OSI. A gravidade é estratificada a partir de quatro horas após o diagnóstico inicial, não por dessaturação transitória (1.4–1.5, Tabela 4).",
+        "PALICC-2 (Tabelas 4–5): para PARDS durante VNI por máscara facial total, o suporte deve incluir CPAP ou EPAP ≥5 cmH₂O e o critério de oxigenação é P/F ≤300 ou S/F ≤250. CPAP/BiPAP por interface nasal ou cânula nasal de alto fluxo (≥1,5 L/kg/min ou ≥30 L/min para o alto fluxo) só enquadram como possível PARDS quando o mesmo critério de oxigenação e os demais critérios aplicáveis forem atendidos. Use PaO₂ arterial para P/F e SpO₂ estável na faixa de 88–97% para S/F; FiO₂ no denominador em fração decimal. Esses valores classificam, não prescrevem fluxo, pressão ou meta terapêutica. Obstrução isolada de via aérea não caracteriza possível PARDS."
+      ],
+      "sources": [
+        {
+          "page": 8,
+          "label": "Estratégia protetora",
+          "slug": "guia-tecnico-ventilacao-pediatrica-neonatal-sem-data-1"
+        },
+        {
+          "page": 9,
+          "label": "OI, OSI e relações de oxigenação",
+          "slug": "guia-tecnico-ventilacao-pediatrica-neonatal-sem-data-1"
+        },
+        {
+          "page": 15,
+          "label": "Fluxo de consulta",
+          "slug": "guia-tecnico-ventilacao-pediatrica-neonatal-sem-data-1"
+        }
+      ],
+      "keywords": [
+        "PARDS",
+        "SDRA",
+        "PALICC",
+        "hipoxemia",
+        "OI",
+        "OSI",
+        "recrutamento",
+        "PEEP",
+        "driving pressure"
+      ],
+      "externalSources": [
+        "palicc2"
+      ]
+    },
+    {
+      "id": "obstrucao",
+      "title": "Asma, bronquiolite e auto-PEEP",
+      "subtitle": "Tempo expiratório e aprisionamento aéreo",
+      "population": "Pediatria",
+      "category": "Doenças e fenótipos",
+      "overview": "Na obstrução, interprete a expiração e a hemodinâmica antes de aumentar a ventilação. Bronquiolite pode combinar obstrução, secreções e atelectasias.",
+      "checklist": [
+        "Observe se o fluxo expiratório retorna a zero antes do próximo ciclo.",
+        "Avalie auto-PEEP, tempo expiratório e repercussão circulatória.",
+        "Diferencie elevação resistiva da pressão de pico de elevação da pressão de platô.",
+        "Revise secreções, circuito, cânula e broncoespasmo."
+      ],
+      "sources": [
+        {
+          "page": 10,
+          "label": "Estratégia por fenótipo",
+          "slug": "guia-tecnico-ventilacao-pediatrica-neonatal-sem-data-1"
+        },
+        {
+          "page": 48,
+          "label": "Fluxo expiratório e auto-PEEP",
+          "slug": "guia-clinico-ventilacao-mecanica-pediatrica-neonatal-edicao-profissional-2"
+        },
+        {
+          "page": 94,
+          "label": "Mecânica da PEEP intrínseca",
+          "slug": "guia-clinico-ventilacao-mecanica-pediatrica-neonatal-edicao-profissional-2"
+        }
+      ],
+      "keywords": [
+        "asma",
+        "bronquiolite",
+        "auto-PEEP",
+        "obstrução",
+        "hiperinsuflação",
+        "aprisionamento aéreo",
+        "tempo expiratório"
+      ]
+    },
+    {
+      "id": "intubacao",
+      "title": "Sequência rápida de intubação",
+      "subtitle": "Preparação, monitorização e cuidado após IOT",
+      "population": "Pediatria",
+      "category": "Via aérea",
+      "overview": "Estruture equipe, material, pré-oxigenação, estratégia de via aérea e plano de resgate. Antecipe instabilidade e prepare a sedoanalgesia após o procedimento.",
+      "checklist": [
+        "Organize aspiração, ventilação manual, laringoscópio, cânulas e dispositivo de resgate.",
+        "Monitore oxigenação, frequência cardíaca, pressão arterial e capnografia.",
+        "Escolha fármacos e doses conforme condição clínica e apresentação disponível.",
+        "Confirme a posição da cânula e mantenha monitorização e analgesia após IOT.",
+        "Atropina: pré-medicação seletiva para intubação pediátrica não equivale ao tratamento de bradicardia. Na pré-medicação, a recomendação AHA/AAP é 0,02 mg/kg quando indicada, sem dose mínima; siga a via e o máximo do protocolo local. Na bradicardia com comprometimento cardiopulmonar, use o algoritmo PALS: a indicação de atropina é bradicardia por aumento do tônus vagal ou bloqueio AV, e nesse ramo permanece a dose mínima de 0,1 mg. Não use atropina como substituto da correção imediata de oxigenação e ventilação na bradicardia hipóxica.",
+        "Confirmação do tubo em lactentes e crianças com ritmo perfusor (AHA/AAP PALS 2025, §17.4): use CO₂ exalado (capnografia ou detector colorimétrico); observe a passagem pelas cordas quando visível. Ausculta, condensação ou expansão torácica isoladas não confirmam a posição traqueal. Fluxo pulmonar muito baixo ou parada reduzem a confiabilidade do CO₂; ausência ou perda do sinal exige reavaliar de imediato a posição e a ventilação. Não use radiografia como confirmação inicial.",
+        "No transporte intra ou extra-hospitalar de lactente ou criança intubada com ritmo perfusor, monitore o CO₂ exalado para acompanhar o tubo (PALS 2025, §17.4)."
+      ],
+      "sources": [
+        {
+          "page": 7,
+          "label": "Sequência do procedimento",
+          "slug": "e-book-de-sequencia-rapida-de-intubacao-na-pediatria"
+        },
+        {
+          "page": 9,
+          "label": "Material de via aérea",
+          "slug": "e-book-de-sequencia-rapida-de-intubacao-na-pediatria"
+        },
+        {
+          "page": 21,
+          "label": "Monitorização após intubação",
+          "slug": "e-book-de-sequencia-rapida-de-intubacao-na-pediatria"
+        },
+        {
+          "page": 7,
+          "label": "Preparo e confirmação",
+          "slug": "guia-tecnico-ventilacao-pediatrica-neonatal-sem-data-1"
+        }
+      ],
+      "keywords": [
+        "SRI",
+        "RSI",
+        "IOT",
+        "intubação",
+        "cânula",
+        "tubo",
+        "pré-oxigenação",
+        "capnografia",
+        "via aérea"
+      ],
+      "externalSources": [
+        "aha-atropine-2026",
+        "aha-pals-2025-full"
+      ]
+    },
+    {
+      "id": "sedoanalgesia",
+      "title": "Sedoanalgesia e bloqueio",
+      "subtitle": "Conforto, sincronia e avaliação contínua",
+      "population": "Pediatria; individualizar no neonato",
+      "category": "Terapias associadas",
+      "overview": "Defina o alvo de conforto e sedação e reavalie as causas de agitação. Bloqueio neuromuscular exige analgesia e sedação adequadas.",
+      "checklist": [
+        "Avalie dor, hipóxia, desconforto, abstinência e interação com o ventilador.",
+        "Avaliação em UTIP (PANDEM): avalie dor por autorrelato quando aplicável, ou FLACC/COMFORT-B se a criança não comunica. Para profundidade da sedação em ventilação mecânica, prefira COMFORT-B ou SBS; RASS é opção com recomendação condicional. Documente alvo com escala validada ao menos diariamente e reavalie após intervenções. Sinais vitais isolados não substituem a avaliação de dor.",
+        "Considere idade, função renal/hepática, exposição acumulada e duração da terapia.",
+        "Registre dose, concentração final e velocidade da bomba; confira a dose por cálculo reverso.",
+        "Propofol: a bula brasileira do Propovan indica sedação em UTI para adultos ventilados; isso não é autorização de sedação prolongada pediátrica, nem permite extrapolar para neonatos. A PANDEM descreve uso seletivo e breve em UTIP, de baixa certeza, com risco de síndrome de infusão do propofol (acidose, rabdomiólise, hipercalemia e disfunção cardíaca). Não automatizar dose, duração ou preparo. Infusão de bloqueador exige analgesia e sedação adequadas e monitorização próprias.",
+        "Dexmedetomidina (PCH): a partir de 4 semanas, para o cenário hospitalar descrito, a manutenção intravenosa é de 0,2–1 mcg/kg/h. A faixa de 0,1–0,2 mcg/kg/h é incremento de titulação, não faixa inicial. O máximo é específico para a idade; 1,4 mcg/kg/h é o máximo de 1 a 5 anos na referência, não um teto universal. A bula brasileira Precedex é de uso adulto intravenoso e contém 100 mcg de base/mL no frasco de 2 mL.",
+        "Dexmedetomidina: PCH reserva a carga de 1 mcg/kg em 15 minutos à decisão do médico responsável, pelo risco de bradicardia e hipotensão. Não automatize a carga nem extrapole o esquema pediátrico para recém-nascidos. Monitore ECG, pressão e sedação; considere ajuste na insuficiência hepática.",
+        "Bloqueio neuromuscular em UTIP (PANDEM): garanta analgesia e sedação adequadas antes e durante o bloqueio; ausência de movimento não indica conforto. Após otimizar a ventilação e a sedoanalgesia, use a menor dose de bloqueador que alcance o efeito necessário, avalie o bloqueio por train-of-four junto do exame clínico e proteja os olhos com fechamento palpebral passivo e lubrificação. Reavalie frequentemente a necessidade.",
+        "Sedoanalgesia na UTIN: no prematuro ventilado, o consenso europeu de SDR 2025 (publicado em 2026) não recomenda infusão rotineira de morfina ou midazolam (A1). Isso não significa omitir analgesia indicada: avalie dor e desconforto e use opioides seletivamente quando a avaliação clínica justificar (D1). Não transfira recomendações da UTIP para a UTIN, nem confunda analgesia na ventilação contínua com pré-medicação para intubação eletiva."
+      ],
+      "sources": [
+        {
+          "page": 34,
+          "label": "Seleção e preparo da sedação",
+          "slug": "guia-da-infusao-continua-em-pediatria-final-1"
+        },
+        {
+          "page": 35,
+          "label": "Monitorização e bomba",
+          "slug": "guia-da-infusao-continua-em-pediatria-final-1"
+        },
+        {
+          "page": 42,
+          "label": "Bloqueio neuromuscular",
+          "slug": "guia-da-infusao-continua-em-pediatria-final-1"
+        },
+        {
+          "page": 12,
+          "label": "Particularidades em prematuros",
+          "slug": "guia-tecnico-ventilacao-pediatrica-neonatal-sem-data-1"
+        }
+      ],
+      "keywords": [
+        "sedação",
+        "analgesia",
+        "fentanil",
+        "midazolam",
+        "cetamina",
+        "dexmedetomidina",
+        "rocurônio",
+        "bloqueio neuromuscular",
+        "COMFORT",
+        "FLACC"
+      ],
+      "externalSources": [
+        "pandem-2022",
+        "propovan-cristalia-br",
+        "pch-dexmedetomidine",
+        "bula-precedex-2026",
+        "european-rds-2025"
+      ]
+    },
+    {
+      "id": "vasoativas",
+      "title": "Drogas vasoativas",
+      "subtitle": "Perfusão, titulação e vigilância do acesso",
+      "population": "Pediatria",
+      "category": "Terapias associadas",
+      "overview": "Acompanhe a resposta hemodinâmica e a perfusão durante a titulação. Interprete a pressão arterial junto com pulsos, consciência, diurese e evolução clínica.",
+      "checklist": [
+        "Defina o objetivo hemodinâmico e reavalie a resposta após cada mudança.",
+        "Confira apresentação, princípio ativo, concentração final e unidade da dose.",
+        "Observe o sítio de infusão, permeabilidade do acesso e sinais de extravasamento.",
+        "Considere fatores que alterem a resposta, como acidose, glicemia e temperatura.",
+        "Acesso para vasoativas: na sepse/choque séptico pediátrico, não atrase o tratamento por espera de cateter central. A SSC 2026 favorece iniciar por acesso venoso periférico, com concentração e monitorização do protocolo local. A via intraóssea é uma alternativa de emergência apenas quando o protocolo e a referência do fármaco sustentarem seu uso; não é autorização genérica para todos os agentes ou para manutenção. Reavaliar o acesso e o risco de extravasamento.",
+        "Noradrenalina pediátrica (PCH): a monografia institucional descreve infusão contínua, com início de 0,02–0,1 mcg/kg/min e máximo usual de 1–2 mcg/kg/min, titulados à resposta. Prefira acesso venoso central; a infusão periférica diluída é uma ponte na emergência e a via intraóssea é recurso temporário conforme protocolo local. Em acesso periférico ou intraósseo, vigie extravasamento e obtenha acesso central assim que viável. Não extrapole para UTIN.",
+        "Noradrenalina em UTIN (NeoMedQ, 24/07/2026): o protocolo neonatal institucional descreve início de 0,05 mcg/kg/min e máximo de 1 mcg/kg/min, com titulação conforme a pressão. A monografia descreve infusão intravenosa contínua, preferencialmente central e dedicada; o acesso periférico calibroso é temporário, sob vigilância de extravasamento. A monografia não descreve a via intraóssea.",
+        "Noradrenalina base versus sal (Hypofarma, registro 1.0387.0060): a ampola de 4 mL contém 8 mg de hemitartarato, equivalentes a 4 mg de norepinefrina base (2 mg/mL de sal = 1 mg/mL de base). Quando o protocolo expressar a dose em base, use a concentração equivalente em base na conferência. Esta bula brasileira é de uso adulto e intravenoso; não autoriza uso pediátrico nem intraósseo. Não transfira diluentes ou concentrações de um protocolo estrangeiro sem conferência farmacêutica da apresentação real."
+      ],
+      "sources": [
+        {
+          "page": 10,
+          "label": "Titulação e fatores associados",
+          "slug": "dva-ped-1"
+        },
+        {
+          "page": 11,
+          "label": "Monitorização da resposta",
+          "slug": "dva-ped-1"
+        },
+        {
+          "page": 13,
+          "label": "Acesso e administração",
+          "slug": "guia-da-infusao-continua-em-pediatria-final-1"
+        },
+        {
+          "page": 14,
+          "label": "Bomba e vigilância",
+          "slug": "guia-da-infusao-continua-em-pediatria-final-1"
+        }
+      ],
+      "keywords": [
+        "DVA",
+        "vasoativas",
+        "adrenalina",
+        "noradrenalina",
+        "vasopressina",
+        "dopamina",
+        "dobutamina",
+        "milrinona",
+        "choque",
+        "perfusão"
+      ],
+      "externalSources": [
+        "ssc-pediatric2026",
+        "pch-noradrenaline",
+        "qld-noradrenaline-2026",
+        "qld-neomedq-index",
+        "bula-norepinefrina"
+      ]
+    },
+    {
+      "id": "infusoes",
+      "title": "Infusão contínua em BIC",
+      "subtitle": "Dose, apresentação, diluição e mL/h",
+      "population": "Pediatria e neonatologia",
+      "category": "Cálculos e preparo",
+      "overview": "Converta a dose prescrita para mL/h com a concentração da solução final. Distinga volume do medicamento, volume do diluente e volume total.",
+      "checklist": [
+        "Registre peso e unidade da dose: mcg/kg/min, mcg/kg/h, mg/kg/h ou U/kg/h.",
+        "Calcule a quantidade total e a concentração no volume final.",
+        "Converta a velocidade para a mesma unidade da dose e faça a conferência reversa.",
+        "Confira diluente, estabilidade, compatibilidade e precisão da bomba para a preparação escolhida."
+      ],
+      "sources": [
+        {
+          "page": 23,
+          "label": "Fórmula dimensional de infusão",
+          "slug": "dva-ped-1"
+        },
+        {
+          "page": 14,
+          "label": "Preparo e bomba",
+          "slug": "guia-da-infusao-continua-em-pediatria-final-1"
+        },
+        {
+          "page": 45,
+          "label": "Exemplo de concentração final",
+          "slug": "guia-da-infusao-continua-em-pediatria-final-1"
+        },
+        {
+          "page": 10,
+          "label": "Checagem matemática",
+          "slug": "projeto-ventilacao-mecanica-prompt-mestre-v1-0"
+        }
+      ],
+      "keywords": [
+        "BIC",
+        "bomba",
+        "infusão contínua",
+        "mL/h",
+        "mcg/kg/min",
+        "mg/kg/h",
+        "diluição",
+        "concentração",
+        "volume final"
+      ]
+    },
+    {
+      "id": "curvas",
+      "title": "Curvas, alças e assincronias",
+      "subtitle": "Pressão, fluxo e volume em tempo real",
+      "population": "Pediatria e neonatologia",
+      "category": "Monitorização",
+      "overview": "Examine pressão-tempo, fluxo-tempo e volume-tempo, além das alças. Relacione os achados ao paciente, ao modo e às condições de medida.",
+      "checklist": [
+        "Diferencie pressão de pico, platô e PEEP.",
+        "Procure expiração incompleta e sinais de fuga.",
+        "Identifique esforços ineficazes, autodisparo, duplo disparo e ciclagem inadequada.",
+        "Revise interface, circuito, sensibilidade e tempo inspiratório conforme o mecanismo."
+      ],
+      "sources": [
+        {
+          "page": 47,
+          "label": "Curvas e alças",
+          "slug": "guia-clinico-ventilacao-mecanica-pediatrica-neonatal-edicao-profissional-2"
+        },
+        {
+          "page": 52,
+          "label": "Assincronias",
+          "slug": "guia-clinico-ventilacao-mecanica-pediatrica-neonatal-edicao-profissional-2"
+        },
+        {
+          "page": 54,
+          "label": "Checklist de interpretação",
+          "slug": "guia-clinico-ventilacao-mecanica-pediatrica-neonatal-edicao-profissional-2"
+        },
+        {
+          "page": 4,
+          "label": "Significado das pressões",
+          "slug": "guia-tecnico-ventilacao-pediatrica-neonatal-sem-data-1"
+        }
+      ],
+      "keywords": [
+        "curvas",
+        "alças",
+        "assincronia",
+        "trigger",
+        "disparo",
+        "ciclagem",
+        "vazamento",
+        "fluxo",
+        "pressão",
+        "volume"
+      ]
+    },
+    {
+      "id": "desmame",
+      "title": "Desmame e extubação",
+      "subtitle": "Prontidão, teste e suporte após extubação",
+      "population": "Pediatria e neonatologia",
+      "category": "Liberação ventilatória",
+      "overview": "Reavalie a necessidade de suporte e a prontidão para extubação de forma estruturada. Planeje proteção da via aérea e suporte após a retirada da cânula.",
+      "checklist": [
+        "Confirme melhora da doença e estabilidade circulatória e respiratória.",
+        "Avalie respiração espontânea, nível de sedação, tosse e manejo de secreções.",
+        "Integre o teste de respiração espontânea à avaliação de prontidão quando aplicável.",
+        "Na UTI pediátrica, em crianças sob ventilação invasiva convencional por mais de 24 horas, o teste de respiração espontânea pode usar CPAP isolada ou CPAP com pressão de suporte se o risco de falha de extubação for habitual. Se o risco for maior, a PALISI sugere CPAP sem pressão de suporte: o auxílio inspiratório pode subestimar o esforço após a retirada do tubo. São recomendações condicionais, com certeza muito baixa. O teste não substitui a avaliação da proteção da via aérea e das secreções, não autoriza extubação por si só e não define a técnica para prematuros na UTIN.",
+        "Na UTI pediátrica, após mais de 24 horas de VMI convencional, a PALISI sugere teste de respiração espontânea (TRE) de 30 minutos ou de 60–120 minutos, conforme o risco de falha da extubação. No alto risco, o painel considerou 60–120 minutos mais apropriado. A recomendação é condicional, com certeza muito baixa, sem comparação direta entre durações. Interrompa se houver intolerância clínica. O TRE integra a avaliação de prontidão e não decide, isoladamente, a extubação. Não extrapole esta duração para prematuros na UTIN.",
+        "Na UTI pediátrica, após mais de 24 horas de ventilação invasiva, o teste de fuga de ar ao redor do tubo com balonete pode complementar a avaliação do risco de obstrução de via aérea superior após a extubação. Com tubo sem balonete, o teste não estima esse risco de modo confiável. A presença ou ausência de fuga não decide, sozinha, se a criança pode ser extubada. A recomendação é condicional, com evidência de certeza muito baixa; não extrapole este critério para prematuros na UTIN.",
+        "Defina suporte pós-extubação, observação e critérios de reintubação."
+      ],
+      "sources": [
+        {
+          "page": 14,
+          "label": "Prontidão pediátrica e particularidades neonatais",
+          "slug": "guia-tecnico-ventilacao-pediatrica-neonatal-sem-data-1"
+        },
+        {
+          "page": 5,
+          "label": "Fluxo de liberação ventilatória",
+          "slug": "projeto-ventilacao-mecanica-prompt-mestre-v1-0"
+        }
+      ],
+      "keywords": [
+        "desmame",
+        "extubação",
+        "SBT",
+        "ERT",
+        "TRE",
+        "cafeína",
+        "pós-extubação",
+        "reintubação"
+      ],
+      "externalSources": [
+        "palisi-liberation2023",
+        "khemani2016-tre"
+      ]
+    },
+    {
+      "id": "intercorrencias",
+      "title": "Intercorrências na ventilação",
+      "subtitle": "Dessaturação, pressão elevada e instabilidade",
+      "population": "Pediatria e neonatologia",
+      "category": "Emergências",
+      "overview": "Diante de deterioração súbita, avalie o paciente e a via aérea imediatamente. Considere causas relacionadas à cânula, ao circuito, à pleura e à mecânica.",
+      "checklist": [
+        "Na dessaturação, revise deslocamento, obstrução, secreções, desconexão e pneumotórax.",
+        "Na pressão elevada, examine resistência, complacência, auto-PEEP e sincronia.",
+        "Na hipotensão após mudança de PEEP, avalie repercussão circulatória e hiperinsuflação.",
+        "Registre o evento, a intervenção e a resposta clínica."
+      ],
+      "sources": [
+        {
+          "page": 13,
+          "label": "Eventos adversos e monitorização",
+          "slug": "guia-tecnico-ventilacao-pediatrica-neonatal-sem-data-1"
+        },
+        {
+          "page": 6,
+          "label": "Deterioração e escalonamento",
+          "slug": "guia-tecnico-ventilacao-pediatrica-neonatal-sem-data-1"
+        }
+      ],
+      "keywords": [
+        "emergência",
+        "dessaturação",
+        "pneumotórax",
+        "hipotensão",
+        "obstrução do tubo",
+        "extubação acidental",
+        "alarme"
+      ]
+    },
+    {
+      "id": "resgate",
+      "title": "Terapias de resgate e ECMO",
+      "subtitle": "Discussão especializada e encaminhamento",
+      "population": "Pediatria e neonatologia",
+      "category": "Terapias associadas",
+      "overview": "Em falha respiratória refratária, reavalie o mecanismo e a otimização do suporte. Discuta terapias adjuvantes conforme população, indicação e recursos disponíveis.",
+      "checklist": [
+        "Reveja mecânica, oxigenação, hemodinâmica e reversibilidade da doença.",
+        "Individualize prona, surfactante, óxido nítrico e modalidades avançadas conforme a indicação.",
+        "Discuta precocemente com centro especializado quando o suporte convencional falhar.",
+        "Reúna evolução gasométrica, parâmetros, resposta às intervenções e condições de transporte."
+      ],
+      "sources": [
+        {
+          "page": 8,
+          "label": "Intervenções adjuvantes na PARDS",
+          "slug": "guia-tecnico-ventilacao-pediatrica-neonatal-sem-data-1"
+        },
+        {
+          "page": 108,
+          "label": "ECMO e encaminhamento",
+          "slug": "guia-clinico-ventilacao-mecanica-pediatrica-neonatal-edicao-profissional-2"
+        },
+        {
+          "page": 109,
+          "label": "Checklist de transferência",
+          "slug": "guia-clinico-ventilacao-mecanica-pediatrica-neonatal-edicao-profissional-2"
+        }
+      ],
+      "keywords": [
+        "ECMO",
+        "resgate",
+        "prona",
+        "HFOV",
+        "VAFO",
+        "óxido nítrico",
+        "iNO",
+        "surfactante",
+        "hipoxemia refratária"
+      ]
+    }
+  ],
+  "sourceReferences": [
+    {
+      "id": "palicc2",
+      "title": "PALICC-2 — Executive Summary",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9848214/",
+      "doi": "10.1097/PCC.0000000000003147",
+      "year": 2023,
+      "purpose": "VMI pediátrica e PARDS: definições 1.1–1.5 e Tabela 4; recomendações 3.2 e 3.3.1–3.3.2; monitoramento 6.1.2, 6.2.1–6.2.5 e 6.3.2–6.3.3."
+    },
+    {
+      "id": "aarc2024",
+      "title": "AARC Clinical Practice Guideline: Patient-Ventilator Assessment",
+      "url": "https://www.aarc.org/wp-content/uploads/2024/10/patient-ventilator-assessment-aarc-cpg.pdf",
+      "doi": "10.4187/respcare.12007",
+      "year": 2024,
+      "purpose": "Driving pressure = Pplat menos PEEP total; interpretação com avaliação paciente-ventilador.",
+      "retrievalRef": "turn275091743view1"
+    },
+    {
+      "id": "rch-airway",
+      "title": "Royal Children’s Hospital — Airway management",
+      "url": "https://www.rch.org.au/trauma-service/manual/airway-management/",
+      "purpose": "Fórmula de diâmetro do tubo com cuff por idade em anos.",
+      "retrievalRef": "turn827130317view0"
+    },
+    {
+      "id": "anzcor-pals",
+      "title": "ANZCOR Guideline 12.2 — Paediatric Advanced Life Support",
+      "url": "https://www.anzcor.org/home/paediatric-advanced-life-support/guideline-12-2-paediatric-advanced-life-support-pals",
+      "purpose": "Tabela de tubo com cuff para crianças >2 anos: idade em anos/4 + 3,5.",
+      "retrievalRef": "turn827130317view1"
+    },
+    {
+      "id": "osi-study",
+      "title": "Oxygenation Saturation Index Predicts Clinical Outcomes in ARDS",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5812755/",
+      "purpose": "Estudo primário com definição algébrica do OSI: FiO₂ × MAP × 100 / SpO₂. Não usar limiares de estudo em adultos para crianças.",
+      "retrievalRef": "turn827130317search2"
+    },
+    {
+      "id": "european-rds-2025",
+      "title": "European Consensus Guidelines on the Management of Respiratory Distress Syndrome: 2025",
+      "url": "https://doi.org/10.1159/000551062",
+      "doi": "10.1159/000551062",
+      "year": 2026,
+      "purpose": "SDR do prematuro: suporte não invasivo (recomendações 1, 2 e 4) e ventilação mecânica (recomendações 1 e 2; limitação de volume-alvo por fuga importante). Edição intitulada 2025, publicada em 09/03/2026: SDR do prematuro; CPAP/NIPPV, VTV, surfactante e metas. VTV A1; CPAP/NIPPV A2; SpO₂ <28 semanas B2; alarmes D2; hipercapnia no desmame B2.",
+      "population": "prematuros com SDR; recomendações possuem recortes próprios de IG",
+      "source_type": "consenso de sociedades com GRADE"
+    },
+    {
+      "id": "palicc2-monitoring",
+      "title": "PALICC-2 — Monitoring in Pediatric Acute Respiratory Distress Syndrome",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9980912/",
+      "year": 2023,
+      "doi": "10.1097/PCC.0000000000003163",
+      "purpose": "Monitorização pediátrica de volumes, pressões, curva de fluxo, esforço, CO₂ e oxigenação; boas práticas, sem GRADE de efeito do monitor."
+    },
+    {
+      "id": "pemvecc2017",
+      "title": "PEMVECC — Recommendations for mechanical ventilation of critically ill children",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5717127/",
+      "year": 2017,
+      "doi": "10.1007/s00134-017-4920-z",
+      "purpose": "Consenso pediátrico sobre mecânica, tempos respiratórios, obstrução, cardiopatia e monitorização; interpretar recomendações antigas à luz de PALICC-2 e PALISI posteriores."
+    },
+    {
+      "id": "btf-pediatric2019",
+      "title": "Brain Trauma Foundation — Guidelines for the Management of Pediatric Severe TBI, 3rd Edition",
+      "url": "https://braintrauma.org/coma/guidelines/pediatric",
+      "year": 2019,
+      "doi": "",
+      "purpose": "TCE grave pediátrico: evitar hiperventilação profilática grave nas primeiras 48 horas; recomendação nível III, fraca."
+    },
+    {
+      "id": "ssc-pediatric2026",
+      "title": "SCCM/ESICM — Surviving Sepsis Campaign: crianças, 2026",
+      "url": "https://sccm.org/clinical-resources/guidelines/guidelines/surviving-sepsis-campaign-international-guidelines-for-the-management-of-sepsis-and-septic-shock-in",
+      "year": 2026,
+      "doi": "10.1007/s00134-026-08360-2",
+      "purpose": "Meta de oxigênio após ressuscitação e uso seletivo de ECMO na sepse/choque séptico pediátricos. Não define superioridade universal entre adrenalina e noradrenalina; recomenda não atrasar vasoativa por acesso central; contextualiza vasopressina e etomidato."
+    },
+    {
+      "id": "oxy-picu2024",
+      "title": "Oxy-PICU — Conservative versus liberal oxygenation targets in critically ill children",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/38048787/",
+      "year": 2024,
+      "doi": "10.1016/S0140-6736(23)01968-2",
+      "purpose": "Ensaio randomizado pediátrico em VMI: SpO₂ 88–92% versus >94%; benefício pequeno no desfecho composto, com população e exclusões específicas."
+    },
+    {
+      "id": "oxy-picu-protocol2022",
+      "title": "ICNARC — Oxy-PICU protocol, version 1.4",
+      "url": "https://www.icnarc.org/wp-content/uploads/2024/04/Oxy-PICU-protocol-v1.4-04NOV2022-clean.pdf",
+      "year": 2022,
+      "doi": "",
+      "purpose": "Critérios de inclusão e exclusão do ensaio de metas de oxigenação."
+    },
+    {
+      "id": "hamilton-modes",
+      "title": "Hamilton Medical — Comparison of volume-targeted and volume-controlled modes",
+      "url": "https://www.hamilton-medical.com/pt/Resource-center/Article-page~knowledge-base~b049345e-5a77-4daa-9998-e85acd2bbaad~Comparison-of-volume-targeted-and-volume-controlled-modes~.html",
+      "year": null,
+      "doi": "",
+      "purpose": "Fonte do fabricante para nomenclatura e funcionamento; não é diretriz de indicação clínica."
+    },
+    {
+      "id": "hamilton-c1-manual",
+      "title": "Hamilton Medical — Manual do Operador HAMILTON-C1/C1 neo, software 3.0.x",
+      "url": "https://www.hamilton-medical.com/dam/jcr%3Aa7e2b9e2-10cc-4703-8528-ea5bf6e47360/HAMILTON-C1-C1-neo_v3.0.x_ops-manual_pt_10101876.00.pdf",
+      "year": null,
+      "doi": "",
+      "purpose": "Diferença entre pressão acima da PEEP e pressão absoluta; modos, tempos e suporte de pressão. Aplicar somente ao equipamento e versão descritos."
+    },
+    {
+      "id": "rch-hfnp",
+      "title": "Royal Children’s Hospital — High flow nasal prong therapy",
+      "url": "https://www.rch.org.au/rchcpg/hospital_clinical_guideline_index/high_flow_nasal_prong_hfnp_oxygen_therapy__sugar_glider_medical_care/",
+      "year": null,
+      "doi": "",
+      "purpose": "Protocolo institucional pediátrico: fórmula de fluxo, interface, contraindicações e reavaliação; não usar como regra neonatal universal."
+    },
+    {
+      "id": "aarc-palisi-asthma2025",
+      "title": "AARC/PALISI — Clinical Practice Guideline: Pediatric Critical Asthma",
+      "url": "https://www.aarc.org/wp-content/uploads/2025/05/white-et-al-2025-aarc-and-palisi-clinical-practice-guideline-pediatric-critical-asthma.pdf",
+      "year": 2025,
+      "doi": "10.1089/respcare.12897",
+      "purpose": "Asma crítica pediátrica: suporte não invasivo e limites da evidência; população dos estudos predominantemente 2 a <18 anos."
+    },
+    {
+      "id": "chop-asthma2025",
+      "title": "Children’s Hospital of Philadelphia — Acute Asthma Exacerbation Clinical Pathway, PICU",
+      "url": "https://www.chop.edu/clinical-pathway/asthma-picu-clinical-pathway",
+      "year": 2025,
+      "doi": "",
+      "purpose": "Protocolo institucional revisado em julho de 2025, com escalonamento de bilevel e sinais de falência."
+    },
+    {
+      "id": "nice-bronchiolitis",
+      "title": "NICE NG9 — Bronchiolitis in children: diagnosis and management",
+      "url": "https://www.nice.org.uk/guidance/ng9/chapter/Recommendations",
+      "year": 2021,
+      "doi": "",
+      "purpose": "Limiar para oxigênio por idade/comorbidade, critérios de falência iminente e CPAP. Recomendações originais 2015, oxigenação atualizada em 2021."
+    },
+    {
+      "id": "rch-bronchiolitis",
+      "title": "Royal Children’s Hospital — Bronchiolitis clinical practice guideline",
+      "url": "https://www.rch.org.au/clinicalguide/guideline_index/Bronchiolitis_Guideline/",
+      "year": null,
+      "doi": "",
+      "purpose": "Papel do oxigênio de baixo fluxo e alto fluxo; evitar escalonamento por dessaturações breves isoladas."
+    },
+    {
+      "id": "sbp-asthma-consensus",
+      "title": "Sociedade Brasileira de Pediatria — I Consenso Brasileiro: Ventilação Mecânica na Crise de Asma Aguda",
+      "url": "https://www.sbp.com.br/fileadmin/user_upload/2015/02/I-Consenso-Brasileiro-de-Ventilacao-Mecanica-Pediatrica-Ventilacao-Mecanica-na-Crise-de-Asma-Aguda.pdf",
+      "year": null,
+      "doi": "",
+      "purpose": "Referência brasileira histórica; não interpretar o ano da pasta como atualização e não sobrepor a documentos pediátricos posteriores."
+    },
+    {
+      "id": "hamilton-asynchrony2023",
+      "title": "Hamilton Medical — Patient-ventilator asynchrony reference card",
+      "url": "https://www.hamilton-medical.com/dam/jcr:5210eb9f-7449-495c-b318-a3d7f6b9f5c3/asynchrony%20reference%20card-EN-ELO2019041N.00.pdf",
+      "year": 2023,
+      "doi": "",
+      "purpose": "Descrição técnica de disparo, fluxo e ciclagem; a aplicação clínica deve considerar fisiologia e população."
+    },
+    {
+      "id": "blokpoel-asynchrony2016",
+      "title": "Blokpoel et al. — Patient-Ventilator Asynchrony During Assisted Ventilation in Children",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/26914624/",
+      "year": 2016,
+      "doi": "",
+      "purpose": "Estudo observacional pediátrico sobre tipos de assincronia; não estabelece superioridade de um tratamento."
+    },
+    {
+      "id": "palisi-liberation2023",
+      "title": "PALISI Network — International Clinical Practice Guidelines for Pediatric Ventilator Liberation",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9952867/",
+      "year": 2023,
+      "doi": "10.1164/rccm.202204-0795SO",
+      "purpose": "Ventilação invasiva convencional por mais de 24 h em crianças; prontidão, TRE (recomendações 4–6), avaliação da fuga (recomendação 8) e suporte pós-extubação. Quanto ao método do TRE, a diretriz distingue risco habitual de risco maior; não generalizar para prematuros.",
+      "alternateUrls": [
+        "https://scholarworks.indianapolis.iu.edu/bitstream/1805/29831/1/ExecutiveSummary_PedsVentLib.pdf"
+      ]
+    },
+    {
+      "id": "first-abc-extubation2022",
+      "title": "FIRST-ABC Step-Down — HFNC versus CPAP following extubation in critically ill children",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8990361/",
+      "year": 2022,
+      "doi": "10.1001/jama.2022.3367",
+      "purpose": "Ensaio randomizado pediátrico pós-extubação; não inferioridade de CNAF frente ao CPAP não demonstrada para liberação do suporte."
+    },
+    {
+      "id": "aarc-suction2022",
+      "title": "AARC Clinical Practice Guidelines — Artificial Airway Suctioning",
+      "url": "https://www.aarc.org/wp-content/uploads/2022/10/cpg-artificial-airway-suctioning.pdf",
+      "year": 2022,
+      "doi": "10.4187/respcare.09548",
+      "purpose": "Aspiração pediátrica e neonatal por indicação, duração, seleção do cateter, pressão e prevenção de complicações."
+    },
+    {
+      "id": "rch-chest-trauma",
+      "title": "Royal Children’s Hospital — Trauma Service: Chest injury",
+      "url": "https://www.rch.org.au/trauma-service/manual/chest-injury/",
+      "year": null,
+      "doi": "",
+      "purpose": "Referência pediátrica para reconhecimento e tratamento imediato de pneumotórax hipertensivo no contexto de instabilidade."
+    },
+    {
+      "id": "nice-major-trauma",
+      "title": "NICE NG39 — Major trauma: assessment and initial management",
+      "url": "https://www.nice.org.uk/guidance/ng39/chapter/Recommendations",
+      "year": 2016,
+      "doi": "",
+      "purpose": "Recomendação 1.4.1: descompressão antes da imagem em pneumotórax hipertensivo com instabilidade hemodinâmica ou comprometimento respiratório grave; diretriz inclui crianças."
+    },
+    {
+      "id": "elso-pediatric2020",
+      "title": "ELSO — 2020 Pediatric Respiratory Guideline",
+      "url": "https://www.elso.org/portals/0/files/pdf/extracorporeal_life_support_organization__elso__.1%20pediatric.pdf",
+      "year": 2020,
+      "doi": "10.1097/MAT.0000000000001223",
+      "purpose": "Seleção individual, reversibilidade, modalidade VV/VA, riscos e encaminhamento para ECMO respiratória pediátrica. Documento ainda listado na página ELSO consultada."
+    },
+    {
+      "id": "sbp-neo-ge34-2026",
+      "title": "SBP — Reanimação do recém-nascido ≥34 semanas em sala de parto: Diretrizes 2026",
+      "url": "https://www.sbp.com.br/wp-content/uploads/2026/06/PRN-SBP-Diretrizes-2026-Reanimacao-RN-igual-maior-34-semanas-12junho2026.pdf",
+      "doi": "10.25060/PRN-SBP-2026-1",
+      "year": 2026,
+      "purpose": "Sala de parto brasileira: VPP, FiO₂, pressões, FC e saturação na transição. Não extrapolar para metas da UTIN. | Complemento do espelho SiteGPT: PRN-SBP, 12/06/2026, seção 7.1, p. 17: FiO₂ inicial na VPP indicada ao nascer e ajuste por SpO₂ pré-ductal no RN ≥34 semanas.",
+      "population": "RN ≥34 semanas ao nascimento",
+      "source_type": "diretriz de sociedade"
+    },
+    {
+      "id": "sbp-neo-lt34-2026",
+      "title": "SBP — Reanimação do recém-nascido <34 semanas em sala de parto: Diretrizes 2026",
+      "url": "https://www.sbp.com.br/wp-content/uploads/2026/06/PRN-SBP-Diretrizes-2026-Reanimacao-RN-menor-34-semanas-12junho2026.pdf",
+      "doi": "10.25060/PRN-SBP-2026-2",
+      "year": 2026,
+      "purpose": "Diretriz PRN-SBP 2026, seção 9.1: FiO₂ inicial de 0,60 quando a VPP está indicada ao nascer em RN <34 semanas, com titulação por SpO₂ pré-ductal; não aplicar como alvo de manutenção na UTI neonatal. PIP, PEEP e FR conforme contexto e diretriz.",
+      "population": "RN <34 semanas ao nascimento",
+      "source_type": "diretriz de sociedade",
+      "alternateUrls": [
+        "https://www.sbp.com.br/wp-content/uploads/2022/05/PRN-SBP-Diretrizes-2026-Reanimacao-RN-menor-34-semanas-12junho2026c.pdf"
+      ]
+    },
+    {
+      "id": "aha-neo-2025",
+      "title": "AHA/AAP — Part 5: Neonatal Resuscitation, 2025 Guidelines",
+      "url": "https://cpr.heart.org/en/resuscitation-science/cpr-and-ecc-guidelines/neonatal-resuscitation/",
+      "year": 2025,
+      "purpose": "Conferência independente de VPP, titulação de O₂ e diferenças internacionais na FiO₂ inicial por IG.",
+      "population": "recém-nascidos na reanimação",
+      "source_type": "diretriz de sociedade"
+    },
+    {
+      "id": "nice-neonatal-ng124",
+      "title": "NICE NG124 — Specialist neonatal respiratory care for babies born preterm",
+      "url": "https://www.nice.org.uk/guidance/ng124/chapter/Recommendations",
+      "year": 2019,
+      "purpose": "VTV sincronizada; suporte respiratório neonatal; SpO₂ após estabilização 91–95%; CO₂; sem iNO rotineiro em SDR.",
+      "population": "prematuros em cuidados respiratórios especializados",
+      "source_type": "diretriz nacional"
+    },
+    {
+      "id": "nhs-lothian-ttv-2024",
+      "title": "NHS Lothian — Targeted Tidal Volume (TTV)",
+      "url": "https://www.rightdecisions.scot.nhs.uk/media/yjipw11n/nhsl_targeted-tidal-volume_neonates-30-4-24.pdf",
+      "year": 2024,
+      "purpose": "VT inicial 5mL/kg, intervalo usual4–6; FR40–60/min no baixo drive; Ti0,3–0,4s; atenção à fuga e algoritmo do SLE5/6000.",
+      "population": "neonatos ventilados; instruções de equipamento específicas",
+      "source_type": "protocolo institucional oficial"
+    },
+    {
+      "id": "cahs-nippv-2024",
+      "title": "CAHS — Ventilation: Non-Invasive Positive Pressure Ventilation",
+      "url": "https://fsfhg.health.wa.gov.au/-/media/HSPs/CAHS/Documents/Health-Professionals/Neonatology-guidelines/Ventilation-Non-Invasive-Positive-Pressure-Ventilation.pdf?thn=0",
+      "year": 2024,
+      "purpose": "Exemplo institucional neonatal de PIP/PEEP/FR/Ti em NIPPV e riscos de interface; parâmetros dependem do aparelho.",
+      "population": "UTIN; protocolo Draeger VN500 e interfaces neonatais",
+      "source_type": "protocolo institucional oficial"
+    },
+    {
+      "id": "curosurf-br",
+      "title": "Chiesi Brasil — Curosurf, bula profissional aprovada pela ANVISA em 17/06/2025",
+      "url": "https://www.chiesi.com.br/curosurf/bula-profissional",
+      "year": 2025,
+      "purpose": "Alfaporactanto80mg/mL; resgate100–200mg/kg e repetição100mg/kg12/12h; total300–400mg/kg; LISA e administração.",
+      "population": "prematuros com SDR",
+      "source_type": "bula oficial do fabricante no Brasil"
+    },
+    {
+      "id": "curosurf-dailymed",
+      "title": "DailyMed — CUROSURF (poractant alfa) intratracheal suspension",
+      "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=99bef307-00bd-4379-9f45-ede1380e74d4",
+      "purpose": "Conferência independente da apresentação80mg/mL, dose200mg/kg=2,5mL/kg e doses adicionais100mg/kg=1,25mL/kg.",
+      "population": "prematuros com SDR",
+      "source_type": "rotulagem regulatória dos EUA"
+    },
+    {
+      "id": "survanta-dailymed",
+      "title": "DailyMed — SURVANTA (beractant) intratracheal suspension",
+      "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=7ef9e3a5-fc39-4ae1-0dad-6b47a1684635",
+      "year": 2020,
+      "purpose": "25mg/mL,100mg/kg=4mL/kg pelo peso ao nascer; até4doses nas primeiras48h e intervalo≥6h. Apresentação internacional, conferir produto local.",
+      "population": "prematuros com SDR",
+      "source_type": "rotulagem regulatória dos EUA"
+    },
+    {
+      "id": "peyona-br",
+      "title": "Chiesi Brasil — Peyona, bula profissional aprovada pela ANVISA em 26/06/2025",
+      "url": "https://www.chiesi.com.br/peyona/bula-profissional",
+      "year": 2025,
+      "purpose": "Citrato de cafeína20mg/mL; ataque20mg/kg em30min e manutenção5mg/kg em10min/VO24h após ataque; não confundir cafeína base.",
+      "population": "apneia primária da prematuridade",
+      "source_type": "bula oficial do fabricante no Brasil"
+    },
+    {
+      "id": "peyona-ema",
+      "title": "EMA — Peyona 20mg/mL, informação do medicamento em português",
+      "url": "https://www.ema.europa.eu/pt/documents/product-information/peyona-epar-product-information_pt.pdf",
+      "purpose": "Checagem independente da cafeína citrato/base; via, concentração, tempo de infusão, possibilidade de10mg/kg/dia e diluição.",
+      "population": "prematuros com apneia",
+      "source_type": "regulador europeu"
+    },
+    {
+      "id": "who-caffeine-2026",
+      "title": "WHO — Caffeine citrate10mg/mL oral solution, information for HCP",
+      "url": "https://extranet.who.int/prequal/sites/default/files/whopar_files/AP001part4v1.pdf",
+      "year": 2026,
+      "purpose": "Conferência independente de ataque20mg/kg e manutenção5mg/kg/dia, equivalência citrato/base, ajustes por função renal/hepática e indicações de suporte à extubação.",
+      "population": "prematuros; produto oral10mg/mL, distinto do20mg/mL usado nos cálculos do site",
+      "source_type": "OMS, informação regulatória de produto"
+    },
+    {
+      "id": "cps-ino-2023",
+      "title": "Canadian Paediatric Society — Inhaled nitric oxide use in newborns",
+      "url": "https://cps.ca/en/documents/position/inhaled-nitric-oxide",
+      "year": 2023,
+      "purpose": "HPPN, ecocardiograma e seleção para iNO; não usar rotineiramente em prematuros; resposta e desmame.",
+      "population": "neonatos; distinguir termo/próximo do termo de prematuros",
+      "source_type": "recomendação de sociedade"
+    },
+    {
+      "id": "inomax-dailymed",
+      "title": "DailyMed — INOMAX (nitric oxide) gas",
+      "url": "https://www.dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=762b51be-1893-4cd1-9511-e645fc420d3a",
+      "purpose": "Dose20ppm; >20ppm não recomendado; metemoglobina4–8h e durante tratamento; monitorar NO₂ e evitar retirada abrupta.",
+      "population": "termo e próximo do termo com insuficiência respiratória hipoxêmica",
+      "source_type": "rotulagem regulatória dos EUA"
+    },
+    {
+      "id": "nhsggc-hfov",
+      "title": "NHSGGC — High Frequency Oscillatory Ventilation: guide to use in the neonate (888)",
+      "url": "https://www.clinicalguidelines.scot.nhs.uk/ggc-paediatric-guidelines/ggc-paediatric-guidelines/neonatology/high-frequency-oscillatory-ventilation-hfov-a-guide-to-the-use-of-hfov-in-the-neonate-888/",
+      "purpose": "Parâmetros iniciais exemplificativos e direção dos ajustes de HFOV; distinguir Hz de cmH₂O. Há erro tipográfico na página em uma ocorrência de unidade de amplitude; o restante do documento confirma cmH₂O.",
+      "population": "neonatos em centro capacitado",
+      "source_type": "protocolo institucional oficial"
+    },
+    {
+      "id": "cahs-mas-2023",
+      "title": "CAHS — Meconium Aspiration Syndrome",
+      "url": "https://www.cahs.health.wa.gov.au/~/media/HSPs/CAHS/Documents/Health-Professionals/Neonatology-guidelines/Meconium-Aspiration-Syndrome-MAS.pdf",
+      "year": 2023,
+      "purpose": "SAM, heterogeneidade pulmonar, pneumotórax/HPPN e ausência de aspiração traqueal rotineira.",
+      "population": "RN a termo ou próximo do termo",
+      "source_type": "protocolo institucional oficial"
+    },
+    {
+      "id": "cahs-ttn",
+      "title": "CAHS — Transient Tachypnoea of the Newborn",
+      "url": "https://www.cahs.health.wa.gov.au/~/media/HSPs/CAHS/Documents/Health-Professionals/Neonatology-guidelines/Transient-Tachypnoea-of-the-Newborn.pdf",
+      "purpose": "Suporte/CPAP na TTN e reavaliação se FiO₂>0,40, VMI, doença sistêmica ou sintomas>72h.",
+      "population": "RN tardio/termo com desconforto inicial",
+      "source_type": "protocolo institucional oficial"
+    },
+    {
+      "id": "bpd-respiratory-2023",
+      "title": "Respiratory support strategies in the prevention and treatment of bronchopulmonary dysplasia",
+      "url": "https://www.frontiersin.org/journals/pediatrics/articles/10.3389/fped.2023.1087857/full",
+      "doi": "10.3389/fped.2023.1087857",
+      "year": 2023,
+      "purpose": "Mecânica da DBP estabelecida e necessidade de distinguir suporte crônico da SDR aguda; evidência comparativa limitada.",
+      "population": "prematuros com DBP em evolução ou estabelecida",
+      "source_type": "revisão clínica por autores; recomendações fisiológicas"
+    },
+    {
+      "id": "hie-co2-2023",
+      "title": "Hypocarbia is associated with adverse outcomes in hypoxic ischaemic encephalopathy",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/36662594/",
+      "doi": "10.1111/apa.16679",
+      "year": 2023,
+      "purpose": "Associação de hipocapnia com desfechos adversos; apoio à monitorização de CO₂ em HIE, sem inferir um alvo universal.",
+      "population": "RN a termo com HIE moderada/grave",
+      "source_type": "revisão de9estudos; associação não equivale a causalidade"
+    },
+    {
+      "id": "nsw-hie",
+      "title": "South Eastern Sydney Local Health District — Hypoxic Ischaemic Encephalopathy",
+      "url": "https://www.seslhd.health.nsw.gov.au/royal-hospital-for-women/hypoxic-ischaemic-encephalopathy",
+      "purpose": "Menor produção de CO₂ durante hipotermia e ajuste de suporte em HIE.",
+      "population": "RN com HIE/hipotermia",
+      "source_type": "protocolo hospitalar oficial"
+    },
+    {
+      "id": "cahs-cdh",
+      "title": "CAHS — Congenital Diaphragmatic Hernia",
+      "url": "https://www.cahs.health.wa.gov.au/~/media/HSPs/CAHS/Documents/Health-Professionals/Neonatology-guidelines/Congenital-Diaphragmatic-Hernia-CDH.pdf?thn=0",
+      "purpose": "Intubação planejada, evitar máscara, descompressão gástrica, hipoplasia/HPPN e metas próprias.",
+      "population": "RN com hérnia diafragmática congênita",
+      "source_type": "protocolo institucional oficial"
+    },
+    {
+      "id": "cahs-extubation-2024",
+      "title": "CAHS — Extubation: Planned and Unplanned",
+      "url": "https://www.cahs.health.wa.gov.au/~/media/HSPs/CAHS/Documents/Health-Professionals/Neonatology-guidelines/Extubation-Planned-Unplanned.pdf?thn=0",
+      "year": 2024,
+      "purpose": "Prontidão individualizada, cafeína, suporte após extubação, precauções no teste espontâneo neonatal e preparação de reintubação.",
+      "population": "neonatos em UTIN",
+      "source_type": "protocolo institucional oficial"
+    },
+    {
+      "id": "rch-emergency-airway",
+      "title": "Royal Children’s Hospital — Emergency airway management",
+      "url": "https://www.rch.org.au/clinicalguide/guideline_index/Emergency_airway_management/",
+      "purpose": "Via aérea pediátrica de emergência; preparação, cetamina racêmica, rocurônio, confirmação e cuidados após intubação."
+    },
+    {
+      "id": "qld-paediatric-sepsis",
+      "title": "Children’s Health Queensland — Sepsis: paediatric emergency guideline",
+      "url": "https://www.childrens.health.qld.gov.au/for-health-professionals/queensland-paediatric-emergency-care-qpec/queensland-paediatric-clinical-guidelines/sepsis",
+      "purpose": "Indução pediátrica no choque: reduzir cetamina, uso criterioso de fentanila e rocurônio. Condutas hemodinâmicas confrontadas com SSC 2026."
+    },
+    {
+      "id": "aha-atropine-2026",
+      "title": "AHA/AAP — Esclarecimento do grupo PALS sobre atropina antes da intubação",
+      "url": "https://professional.heart.org/-/media/PHD-Files/Guidelines-and-Statements/Correspondence/Writing-Group-response-to-PALS-2025-Letter-to-Editor-Atropine.pdf?sc_lang=en",
+      "purpose": "Carta de 30/04/2026: distinguir pré-medicação para intubação de tratamento da bradicardia com comprometimento cardiopulmonar.",
+      "year": 2026
+    },
+    {
+      "id": "aha-pals-2025-full",
+      "title": "AHA/AAP — Part 8: Pediatric Advanced Life Support, 2025",
+      "url": "https://www.ahajournals.org/doi/pdf/10.1161/CIR.0000000000001368",
+      "purpose": "Pré-medicação de intubação: atropina 0,02 mg/kg sem mínimo; o item específico não informa teto numérico.",
+      "year": 2025,
+      "doi": "10.1161/CIR.0000000000001368"
+    },
+    {
+      "id": "bula-ketamin-escetamina",
+      "title": "Cristália — Ketamin, bula profissional de escetamina",
+      "url": "https://www.cristalia.com.br/produto/112/bula-profissional",
+      "purpose": "Identidade do princípio ativo: escetamina 50 mg/mL, distinta da cetamina racêmica."
+    },
+    {
+      "id": "bula-rocuron",
+      "title": "Cristália — Rocuron, bula profissional",
+      "url": "https://www.cristalia.com.br/produto/152/bula-profissional",
+      "purpose": "Rocurônio 10 mg/mL; apresentação e limites da indicação pediátrica na bula brasileira."
+    },
+    {
+      "id": "pandem-2022",
+      "title": "SCCM — PANDEM: dor, sedação, bloqueio neuromuscular, delirium e abstinência pediátricos",
+      "url": "https://sccm.org/clinical-resources/guidelines/guidelines/pandem-guidelines-for-infants-and-children",
+      "purpose": "Sedação orientada por metas, escalas, alfa-2 agonistas, redução de benzodiazepínicos, bloqueio neuromuscular e desmame.",
+      "year": 2022
+    },
+    {
+      "id": "uftm-sedacao-v3",
+      "title": "HC-UFTM/Ebserh — Manejo da Sedação e Analgesia em Paciente Crítico Pediátrico, versão 3",
+      "url": "https://www.gov.br/hubrasil/pt-br/hospitais-universitarios/regiao-sudeste/hc-uftm/documentos/protocolos-assistenciais/PRT.UTIPN.002ManejodaSedacaoeAnalgesiaemPacienteCriticoPediatricoversao3.pdf",
+      "purpose": "Emitido em 20/02/2025: faixas de fentanila e avaliação de agitação. Apenas os valores individualmente confrontados foram incorporados.",
+      "year": 2025
+    },
+    {
+      "id": "bula-fentanest",
+      "title": "Cristália — Fentanest, bula profissional",
+      "url": "https://www.cristalia.com.br/produto/98/bula-profissional",
+      "purpose": "Apresentação de fentanila 50 mcg/mL, base versus citrato, diluição, função renal/hepática e faixa etária registrada."
+    },
+    {
+      "id": "rch-fentanyl-injectable",
+      "title": "Royal Children’s Hospital — Fentanyl: Paediatric Injectable Guidelines",
+      "url": "https://pig.rch.org.au/pages/fentanyl",
+      "purpose": "Administração lenta e risco de rigidez torácica; apresentações e diluentes."
+    },
+    {
+      "id": "hcufmg-dor-neonatal",
+      "title": "HC-UFMG/HU Brasil — Avaliação e tratamento do neonato com dor aguda e crônica, versão 2",
+      "url": "https://www.gov.br/hubrasil/pt-br/hospitais-universitarios/regiao-sudeste/hc-ufmg/saude/protocolos-assistenciais-hc-ufmg-ebserh/copy_of_PR_038_Avaliacao_tratamento_neonato_dor_aguda_cronica_V02.pdf",
+      "purpose": "Diferencia doses de opioides em recém-nascido a termo e prematuro, guiadas pela intensidade de dor."
+    },
+    {
+      "id": "bula-dormire",
+      "title": "Cristália — Dormire injetável, bula profissional",
+      "url": "https://www.cristalia.com.br/produto/334/bula-profissional",
+      "purpose": "Midazolam: apresentações, sedação em UTI por idade, ausência de bolus neonatal, ajustes e incompatibilidade com bicarbonato."
+    },
+    {
+      "id": "rch-midazolam-injectable",
+      "title": "Royal Children’s Hospital — Midazolam: Paediatric Injectable Guidelines",
+      "url": "https://pig.rch.org.au/pages/midazolam",
+      "purpose": "Concentrações compatíveis com cloreto de sódio 0,9% e glicose; administração e vigilância."
+    },
+    {
+      "id": "bula-precedex-2026",
+      "title": "Pfizer Brasil — Precedex, bula profissional PDXSOI_20, aprovação Anvisa em 21/01/2026",
+      "url": "https://www.pfizer.com.br/files/Precedex_Profissional_de_Saude_20.pdf",
+      "purpose": "A data de versão no cabeçalho é 02/01/2026; a aprovação pela Anvisa indicada nos dizeres legais é 21/01/2026. A mesma bula brasileira (registro 1.2110.0372) descreve uso adulto EV e concentrado equivalente a 100 mcg de dexmedetomidina base/mL em frasco de 2 mL; não extrapolar sua indicação a crianças.",
+      "year": 2026,
+      "alternateTitles": [
+        "Pfizer Brasil — Precedex, bula profissional de 02/01/2026"
+      ]
+    },
+    {
+      "id": "pch-dexmedetomidine",
+      "title": "Perth Children’s Hospital — Dexmedetomidine medication monograph",
+      "url": "https://pch.health.wa.gov.au/~/media/Files/Hospitals/PCH/General-documents/Health-professionals/MedicationMonographs/Dexmedetomidine.pdf",
+      "purpose": "Monografia institucional pediátrica: a partir de 4 semanas, manutenção de 0,2–1 mcg/kg/h; incremento de titulação 0,1–0,2 mcg/kg/h; máximos por faixa etária, carga seletiva, monitorização e ajuste hepático. Não extrapolar para neonatos."
+    },
+    {
+      "id": "bula-dimorf",
+      "title": "Cristália — Dimorf injetável, bula profissional aprovada em 05/08/2026",
+      "url": "https://www.cristalia.com.br/produto/80/bula-profissional",
+      "purpose": "PDF reúne várias apresentações; seção injetável 1 e 10 mg/mL nas páginas 47–65. Uso adulto na bula; pediatria/neonatologia off-label.",
+      "year": 2026
+    },
+    {
+      "id": "rch-pain-management",
+      "title": "Royal Children’s Hospital — Trauma Service: Pain Management",
+      "url": "https://www.rch.org.au/trauma-service/manual/Pain_Management/",
+      "purpose": "Faixa de infusão de morfina em criança ventilada; individualizar conforme exposição e resposta."
+    },
+    {
+      "id": "qld-morphine-2026",
+      "title": "Queensland Health — NeoMedQ: Morphine",
+      "url": "https://www.health.qld.gov.au/__data/assets/pdf_file/0025/1508344/nmq-morphine.pdf",
+      "purpose": "Monografia neonatal NMedQ26.124-V1-R31: início baixo, titulação, cautelas renais/hepáticas e em hipotermia terapêutica.",
+      "year": 2026
+    },
+    {
+      "id": "pch-adrenaline",
+      "title": "Perth Children’s Hospital — Adrenaline medication monograph",
+      "url": "https://www.pch.health.wa.gov.au/~/media/Files/Hospitals/PCH/General-documents/Health-professionals/MedicationMonographs/Adrenaline.pdf",
+      "purpose": "Infusão inotrópica inicial, titulação e concentração central de 60 mcg/mL para maiores de 10 kg."
+    },
+    {
+      "id": "bula-hyfren",
+      "title": "Hypofarma — Hyfren, bula profissional",
+      "url": "https://hypofarma.com.br/wp-content/uploads/2022/07/1-0387-0082.pdf",
+      "purpose": "Adrenalina 1 mg/mL em ampola de 1 mL."
+    },
+    {
+      "id": "pch-noradrenaline",
+      "title": "Perth Children’s Hospital — Noradrenaline medication monograph",
+      "url": "https://www.pch.health.wa.gov.au/~/media/Files/Hospitals/PCH/General-documents/Health-professionals/MedicationMonographs/Noradrenaline.pdf",
+      "purpose": "Doses pediátricas, máximos usuais da referência, concentração central, monitorização e ausência de ajuste renal/hepático fixo."
+    },
+    {
+      "id": "bula-norepinefrina",
+      "title": "Hypofarma — Hemitartarato de norepinefrina, bula profissional",
+      "url": "https://hypofarma.com.br/wp-content/uploads/2025/05/Hemit.-de-Norepinefrina_-Bula_Profissional.pdf",
+      "purpose": "Ampola 8 mg de sal em 4 mL equivalente a 4 mg de base; situação pediátrica na bula.",
+      "year": 2025
+    },
+    {
+      "id": "qld-noradrenaline-2026",
+      "title": "Queensland Health — NeoMedQ: Noradrenaline",
+      "url": "https://www.health.qld.gov.au/__data/assets/pdf_file/0022/1123078/nmq-noradrenaline.pdf",
+      "purpose": "Versão NMedQ26.073-V3-R31, revisão 24/07/2026: dose inicial neonatal, máximo do protocolo e acesso.",
+      "year": 2026
+    },
+    {
+      "id": "dobutamine-smpc",
+      "title": "Dobutamine 12.5 mg/mL — Summary of Product Characteristics",
+      "url": "https://www.medicines.org.uk/emc/product/100017/smpc",
+      "purpose": "Bula do fabricante no repositório britânico: pediatria do nascimento a 18 anos, dose inicial e intervalo, concentração e via.",
+      "year": 2024
+    },
+    {
+      "id": "bula-dobutamina",
+      "title": "Hypofarma — Cloridrato de dobutamina",
+      "url": "https://hypofarma.com.br/portfolio-item/cloridrato-de-dobutamina/",
+      "purpose": "Apresentação brasileira: 250 mg em ampola de 20 mL, 12,5 mg/mL."
+    },
+    {
+      "id": "qld-dobutamine-2025",
+      "title": "Queensland Health — NeoMedQ: Dobutamine",
+      "url": "https://www.health.qld.gov.au/__data/assets/pdf_file/0031/892318/nmq-dobutamine.pdf",
+      "purpose": "Monografia neonatal 2025: 5–20 mcg/kg/min, concentração máxima de referência, acesso, diluentes e incompatibilidade alcalina.",
+      "year": 2025
+    },
+    {
+      "id": "starship-milrinone",
+      "title": "Starship Child Health — Milrinone: paediatrics",
+      "url": "https://www.starship.org.nz/guidelines/milrinone-paediatrics/",
+      "purpose": "Faixa pediátrica de manutenção, ajuste renal e cuidados com a infusão.",
+      "year": 2020
+    },
+    {
+      "id": "cheo-milrinone",
+      "title": "CHEO/Ottawa Hospital — Milrinone: Neonatal Drug Therapy Manual",
+      "url": "https://outreach.cheo.on.ca/manual/1376",
+      "purpose": "Monografia neonatal revisada em 2024 e página atualizada em 2025; ajuste renal, evitar ataque e precipitação com furosemida.",
+      "year": 2025
+    },
+    {
+      "id": "cheo-vasopressin",
+      "title": "CHEO — Vasopressin: Parenteral Manual",
+      "url": "https://outreach.cheo.on.ca/manual/1731",
+      "purpose": "Revisão novembro/2024: faixa pediátrica no choque, diferença minuto/hora, 20 U/mL, preparo 1 U/mL e monitorização.",
+      "year": 2024
+    },
+    {
+      "id": "cheo-dopamine",
+      "title": "CHEO/Ottawa Hospital — Dopamine: Neonatal Drug Therapy Manual",
+      "url": "https://outreach.cheo.on.ca/manual/1332",
+      "purpose": "Faixa neonatal de referência, máximo de 20 mcg/kg/min e vigilância cardiovascular e do acesso.",
+      "year": 2025
+    },
+    {
+      "id": "bula-dopacris",
+      "title": "Cristália — Dopacris: apresentação injetável",
+      "url": "https://www.cristalia.com.br/produto/solucao-injetavel-5-mgml-2",
+      "purpose": "Dopamina 5 mg/mL em ampola de 10 mL; não confundir com dobutamina."
+    },
+    {
+      "id": "bcch-ventilation2025",
+      "title": "BC Children’s Hospital PICU Physicians & Respiratory Therapists — Pediatric Respiratory Support",
+      "url": "https://childhealthbc.ca/sites/default/files/pcc-pdfs/pediatric-respiratory-support-powerpoint-2025.pdf",
+      "year": 2025,
+      "doi": "",
+      "purpose": "Material educacional hospitalar, 4 de março de 2025: slide 17, FR e Ti por idade; slides 20–21, PEEP inicial por cenário; slide 15, incrementos de bilevel. Sem graduação GRADE. Consultado diretamente no PDF oficial."
+    },
+    {
+      "id": "rcuk-pediatric2025",
+      "title": "Resuscitation Council UK — Paediatric Life Support (basic and advanced), 2025",
+      "url": "https://www.resus.org.uk/professional-library/2025-resuscitation-guidelines/paediatric-basic-life-support-guidelines",
+      "year": 2025,
+      "doi": "",
+      "purpose": "Diretriz publicada em 27 de outubro de 2025. Prevenção de parada/abordagem da criança crítica: VMI com PEEP inicial de 5 cmH₂O e FR no limite inferior da faixa normal para a idade. Frequências numéricas de ventilação com bolsa-máscara não foram rotuladas como tabela de VMI."
+    },
+    {
+      "id": "propovan-cristalia-br",
+      "title": "Propovan — bula profissional, Cristália",
+      "url": "https://www.cristalia.com.br/produto/203/bula-profissional",
+      "purpose": "Indicações, contraindicações e síndrome de infusão do propofol; seções 1, 4 e 5."
+    },
+    {
+      "id": "qld-neomedq-index",
+      "title": "Queensland Health — índice vigente de monografias neonatais",
+      "url": "https://www.health.qld.gov.au/qcg/neonatal-medicines",
+      "purpose": "Acesso à revisão neonatal de noradrenalina: NMedQ26.073-V3-R31, de 24/07/2026."
+    },
+    {
+      "id": "khemani2016-tre",
+      "title": "Khemani et al. — Pediatric extubation readiness tests should not use pressure support",
+      "year": 2016,
+      "doi": "10.1007/s00134-016-4387-3",
+      "url": "https://doi.org/10.1007/s00134-016-4387-3",
+      "purpose": "Estudo fisiológico prospectivo em crianças intubadas. O suporte de pressão subestimou esforço pré-extubação em relação ao observado após a retirada do tubo. Complementa, sem substituir, as recomendações PALISI 4–5; não é regra universal ou neonatal."
+    }
+  ],
+  "sourceNotes": [
+    {
+      "id": "sri-tube-age",
+      "pages": [
+        10,
+        11
+      ],
+      "title": "Tamanho do tubo: utilizar idade, não peso",
+      "severity": "correcao",
+      "text": "O exemplo da página 11 substitui idade por “12 kg”. Na fórmula apresentada na página 10, a variável é idade em anos. Para crianças >2 anos, a estimativa com cuff é idade/4 + 3,5 mm. O peso de 12 kg isoladamente não permite obter 6,5 mm nem fixação de 19,5 cm por essa fórmula. Confirmar tamanho e posição clinicamente.",
+      "externalSources": [
+        "rch-airway",
+        "anzcor-pals"
+      ],
+      "action": "Não usar o exemplo de 12 kg como cálculo automático; vincular esta nota à leitura da página.",
+      "slug": "e-book-de-sequencia-rapida-de-intubacao-na-pediatria",
+      "sources": [
+        {
+          "title": "Royal Children’s Hospital — Airway management",
+          "url": "https://www.rch.org.au/trauma-service/manual/airway-management/"
+        },
+        {
+          "title": "ANZCOR Guideline 12.2 — Paediatric Advanced Life Support",
+          "url": "https://www.anzcor.org/home/paediatric-advanced-life-support/guideline-12-2-paediatric-advanced-life-support-pals"
+        }
+      ]
+    },
+    {
+      "id": "dva-final-volume",
+      "pages": [
+        19,
+        20,
+        21,
+        22,
+        34,
+        29
+      ],
+      "title": "Concentração calculada pelo volume final",
+      "severity": "nota",
+      "text": "Para converter dose em mL/h, use o volume final da solução, incluindo o volume do medicamento. Por exemplo, 2 mL de adrenalina 1 mg/mL completados até 100 mL resultam em 20 mcg/mL; 2 mL adicionados a 100 mL de SF resultam em 102 mL e 19,61 mcg/mL. O coeficiente muda. Os macetes arredondados não substituem essa definição.",
+      "action": "Calculadora exige volume final explícito e calcula a concentração sem coeficientes fixos.",
+      "slug": "dva-ped-1",
+      "sources": []
+    },
+    {
+      "id": "dva-vasopressin-units",
+      "pages": [
+        29
+      ],
+      "title": "Vasopressina: equivalência entre mL, U e mUI",
+      "severity": "correcao",
+      "text": "A página associa 0,15 mL a 15 unidades. Na apresentação de 20 U/mL usada pelo próprio cálculo, 0,15 mL corresponde a 3 U. A aritmética do exemplo é 0,2 mUI/kg/min × 10 kg × 1.440 min = 2.880 mUI = 2,88 U = 0,144 mL. Essa quantidade, completada para volume final de 96 mL, corresponde a 4 mL/h no exemplo. Se forem usados 0,15 mL em volume final de 96 mL, a mesma vazão fornece aproximadamente 0,2083 mUI/kg/min. A unidade da dose de vasopressina neste exemplo é mUI/kg/min; a indicação de mcg/kg/min no texto original é incorreta. Conferência dimensional do exemplo, sem definir um regime clínico para um paciente.",
+      "action": "Não reproduzir “0,15 mL = 15 U”; manter U e mUI explicitamente separadas.",
+      "slug": "dva-ped-1",
+      "sources": []
+    },
+    {
+      "id": "sri-unit-conversions",
+      "pages": [
+        23
+      ],
+      "title": "Faixas em unidades distintas não são equivalentes",
+      "severity": "correcao",
+      "text": "As faixas de pancurônio mostradas em mcg/kg/min e mg/kg/h não são matematicamente equivalentes: 0,02–0,06 mcg/kg/min = 0,0012–0,0036 mg/kg/h, enquanto 0,02–0,03 mg/kg/h = 0,333–0,5 mcg/kg/min. As faixas de cetamina também diferem: 0,5–2 mg/kg/h = 8,33–33,33 mcg/kg/min. A conversão correta não define qual regime clínico usar.",
+      "action": "Nenhuma faixa deste quadro será adotada como dose automática; converter somente a dose informada.",
+      "slug": "e-book-de-sequencia-rapida-de-intubacao-na-pediatria",
+      "sources": []
+    },
+    {
+      "id": "prompt-complete-formulas",
+      "slug": "prompt-master-vm-ped-neo",
+      "pages": [
+        4
+      ],
+      "title": "Equações completas no documento do projeto",
+      "text": "A tabela desta página contém trechos truncados no próprio PDF. As calculadoras do site utilizam as equações completas do Projeto Ventilação Mecânica — Especificação e Prompt Mestre v1.0, páginas 10–11, preservado no acervo.",
+      "sources": []
+    }
+  ],
+  "calculators": [
+    {
+      "id": "volume-corrente",
+      "title": "Volume corrente",
+      "inputs": [
+        {
+          "id": "weight",
+          "label": "Peso de cálculo",
+          "unit": "kg",
+          "minExclusive": 0
+        },
+        {
+          "id": "target",
+          "label": "Alvo definido pela equipe",
+          "unit": "mL/kg",
+          "minExclusive": 0
+        }
+      ],
+      "outputs": [
+        {
+          "id": "vt",
+          "label": "Volume corrente",
+          "unit": "mL",
+          "formula": "weight * target"
+        }
+      ],
+      "reverse": "vt / weight = target",
+      "example": {
+        "weight": 12,
+        "target": 6,
+        "vt": 72
+      },
+      "sources": [
+        {
+          "page": 10,
+          "label": "Fórmulas",
+          "slug": "projeto-ventilacao-mecanica-prompt-mestre-v1-0"
+        },
+        {
+          "page": 9,
+          "label": "Exemplo aritmético",
+          "slug": "guia-tecnico-ventilacao-pediatrica-neonatal-sem-data-1"
+        }
+      ],
+      "notes": [
+        "Não inferir peso predito a partir do peso atual.",
+        "O alvo é informado pela equipe; não há alvo universal por idade."
+      ]
+    },
+    {
+      "id": "ventilacao-minuto",
+      "title": "Ventilação-minuto",
+      "inputs": [
+        {
+          "id": "vt",
+          "label": "VT expirado",
+          "unit": "mL",
+          "minExclusive": 0
+        },
+        {
+          "id": "rr",
+          "label": "Frequência total",
+          "unit": "irpm",
+          "minExclusive": 0
+        }
+      ],
+      "outputs": [
+        {
+          "id": "ve",
+          "label": "Ventilação-minuto",
+          "unit": "L/min",
+          "formula": "vt * rr / 1000"
+        }
+      ],
+      "reverse": "ve * 1000 / rr = vt",
+      "example": {
+        "vt": 72,
+        "rr": 24,
+        "ve": 1.728
+      },
+      "sources": [
+        {
+          "page": 10,
+          "label": "Fórmulas",
+          "slug": "projeto-ventilacao-mecanica-prompt-mestre-v1-0"
+        }
+      ],
+      "notes": [
+        "Ventilação-minuto não equivale à ventilação alveolar."
+      ]
+    },
+    {
+      "id": "tempos",
+      "title": "Tempos e relação I:E",
+      "inputs": [
+        {
+          "id": "rr",
+          "label": "Frequência",
+          "unit": "irpm",
+          "minExclusive": 0
+        },
+        {
+          "id": "ti",
+          "label": "Tempo inspiratório total",
+          "unit": "s",
+          "minExclusive": 0
+        }
+      ],
+      "outputs": [
+        {
+          "id": "ttot",
+          "label": "Tempo de ciclo",
+          "unit": "s",
+          "formula": "60 / rr"
+        },
+        {
+          "id": "te",
+          "label": "Tempo expiratório",
+          "unit": "s",
+          "formula": "60 / rr - ti"
+        },
+        {
+          "id": "ie",
+          "label": "Relação I:E",
+          "unit": "1:x",
+          "formula": "(60 / rr - ti) / ti"
+        }
+      ],
+      "validation": [
+        "ti < 60 / rr",
+        "finite inputs only"
+      ],
+      "reverse": "ti + te = 60 / rr",
+      "example": {
+        "rr": 24,
+        "ti": 0.7,
+        "ttot": 2.5,
+        "te": 1.8,
+        "ie": 2.5714285714
+      },
+      "sources": [
+        {
+          "page": 10,
+          "label": "Fórmulas",
+          "slug": "projeto-ventilacao-mecanica-prompt-mestre-v1-0"
+        }
+      ],
+      "notes": [
+        "Incluir a pausa inspiratória no Ti total quando aplicável.",
+        "O cálculo não determina o tempo adequado para o paciente."
+      ]
+    },
+    {
+      "id": "mecanica",
+      "title": "Driving pressure e complacência",
+      "inputs": [
+        {
+          "id": "pplat",
+          "label": "Pressão de platô",
+          "unit": "cmH₂O",
+          "minExclusive": 0
+        },
+        {
+          "id": "peep",
+          "label": "PEEP total",
+          "unit": "cmH₂O",
+          "min": 0
+        },
+        {
+          "id": "vt",
+          "label": "VT",
+          "unit": "mL",
+          "minExclusive": 0
+        },
+        {
+          "id": "pip",
+          "label": "Pressão inspiratória de pico",
+          "unit": "cmH₂O",
+          "optional": true
+        },
+        {
+          "id": "flow",
+          "label": "Fluxo inspiratório constante",
+          "unit": "L/min",
+          "minExclusive": 0,
+          "optional": true
+        }
+      ],
+      "outputs": [
+        {
+          "id": "dp",
+          "label": "Driving pressure",
+          "unit": "cmH₂O",
+          "formula": "pplat - peep"
+        },
+        {
+          "id": "crs",
+          "label": "Complacência estática",
+          "unit": "mL/cmH₂O",
+          "formula": "vt / (pplat - peep)"
+        },
+        {
+          "id": "resistance",
+          "label": "Resistência inspiratória",
+          "unit": "cmH₂O/(L/s)",
+          "formula": "(pip - pplat) / (flow / 60)"
+        },
+        {
+          "id": "tau",
+          "label": "Constante de tempo",
+          "unit": "s",
+          "formula": "resistance * (crs / 1000)"
+        }
+      ],
+      "validation": [
+        "pplat > peep",
+        "valid plateau measured with zero flow/passive conditions",
+        "For resistance, require constant inspiratory flow and PIP >= Pplat; flow > 0.",
+        "For tau, convert compliance from mL/cmH2O to L/cmH2O."
+      ],
+      "reverse": "dp + peep = pplat; crs * dp = vt; pplat + resistance * (flow/60) = pip; tau / (crs/1000) = resistance",
+      "example": {
+        "pplat": 22,
+        "peep": 8,
+        "vt": 72,
+        "dp": 14,
+        "crs": 5.142857142857,
+        "pip": 28,
+        "flow": 18,
+        "resistance": 20,
+        "tau": 0.102857142857
+      },
+      "sources": [
+        {
+          "page": 10,
+          "label": "Fórmulas",
+          "slug": "projeto-ventilacao-mecanica-prompt-mestre-v1-0"
+        },
+        {
+          "page": 4,
+          "label": "Terminologia",
+          "slug": "guia-tecnico-ventilacao-pediatrica-neonatal-sem-data-1"
+        }
+      ],
+      "externalSources": [
+        "aarc2024"
+      ],
+      "notes": [
+        "Usar PEEP total.",
+        "PIP − PEEP durante fluxo não é driving pressure estática.",
+        "Esforço e vazamentos podem invalidar a medida."
+      ]
+    },
+    {
+      "id": "oxigenacao",
+      "title": "OI, OSI e relações de oxigenação",
+      "inputs": [
+        {
+          "id": "fio2",
+          "label": "FiO₂",
+          "unit": "fração",
+          "min": 0.21,
+          "max": 1
+        },
+        {
+          "id": "map",
+          "label": "Pressão média das vias aéreas",
+          "unit": "cmH₂O",
+          "minExclusive": 0
+        },
+        {
+          "id": "pao2",
+          "label": "PaO₂ arterial",
+          "unit": "mmHg",
+          "minExclusive": 0,
+          "optional": true
+        },
+        {
+          "id": "spo2",
+          "label": "SpO₂",
+          "unit": "%",
+          "minExclusive": 0,
+          "max": 100,
+          "optional": true
+        }
+      ],
+      "outputs": [
+        {
+          "id": "oi",
+          "label": "Índice de oxigenação",
+          "unit": "",
+          "formula": "100 * fio2 * map / pao2"
+        },
+        {
+          "id": "osi",
+          "label": "Índice de saturação",
+          "unit": "",
+          "formula": "100 * fio2 * map / spo2"
+        },
+        {
+          "id": "pf",
+          "label": "PaO₂/FiO₂",
+          "unit": "mmHg",
+          "formula": "pao2 / fio2"
+        },
+        {
+          "id": "sf",
+          "label": "SpO₂/FiO₂",
+          "unit": "",
+          "formula": "spo2 / fio2"
+        }
+      ],
+      "validation": [
+        "Require pao2 for OI/PF and spo2 for OSI/SF independently.",
+        "For PALICC-2 interpretation, SpO2 must be <=97 and in steady state; do not assign an automatic severity category."
+      ],
+      "reverse": "100 * fio2 * map / oi = pao2; 100 * fio2 * map / osi = spo2",
+      "example": {
+        "fio2": 0.6,
+        "map": 15,
+        "pao2": 75,
+        "spo2": 90,
+        "oi": 12,
+        "osi": 10,
+        "pf": 125,
+        "sf": 150
+      },
+      "sources": [
+        {
+          "page": 9,
+          "label": "Equações e unidades",
+          "slug": "guia-tecnico-ventilacao-pediatrica-neonatal-sem-data-1"
+        },
+        {
+          "page": 10,
+          "label": "Fórmulas",
+          "slug": "projeto-ventilacao-mecanica-prompt-mestre-v1-0"
+        }
+      ],
+      "externalSources": [
+        "palicc2",
+        "osi-study"
+      ],
+      "notes": [
+        "FiO₂ = 0,40 para 40%; SpO₂ = 90 para 90%.",
+        "Pressão média é ventilatória, não pressão arterial média.",
+        "Índices isolados não diagnosticam PARDS e não fornecem indicação de intubação."
+      ]
+    },
+    {
+      "id": "infusao",
+      "title": "Dose e velocidade da infusão",
+      "inputs": [
+        {
+          "id": "weight",
+          "label": "Peso",
+          "unit": "kg",
+          "minExclusive": 0
+        },
+        {
+          "id": "dose",
+          "label": "Dose informada",
+          "unit": "unit chosen below",
+          "min": 0
+        },
+        {
+          "id": "doseUnit",
+          "label": "Unidade da dose",
+          "choices": [
+            "mcg/kg/min",
+            "mcg/kg/h",
+            "mg/kg/h",
+            "U/kg/h",
+            "mUI/kg/min"
+          ]
+        },
+        {
+          "id": "amount",
+          "label": "Quantidade total na solução",
+          "unit": "mg, mcg, U or mUI",
+          "minExclusive": 0
+        },
+        {
+          "id": "amountUnit",
+          "label": "Unidade da quantidade",
+          "choices": [
+            "mg",
+            "mcg",
+            "U",
+            "mUI"
+          ]
+        },
+        {
+          "id": "finalVolume",
+          "label": "Volume final da solução",
+          "unit": "mL",
+          "minExclusive": 0
+        }
+      ],
+      "outputs": [
+        {
+          "id": "concentration",
+          "label": "Concentração final",
+          "formula": "amount converted to the numerator unit of dose / finalVolume"
+        },
+        {
+          "id": "rate",
+          "label": "Velocidade",
+          "unit": "mL/h",
+          "formula": "dose * weight * timeFactor / concentration"
+        }
+      ],
+      "timeFactors": {
+        "perMinute": 60,
+        "perHour": 1
+      },
+      "unitFactors": {
+        "mgToMcg": 1000,
+        "UToMilliU": 1000
+      },
+      "validation": [
+        "Do not convert units of biological activity (U/mUI) to mass (mg/mcg).",
+        "finalVolume > 0, amount > 0, weight > 0; dose >= 0.",
+        "All values must be finite; blank input is not zero."
+      ],
+      "reverse": "dose = rate * concentration / (weight * timeFactor)",
+      "examples": [
+        {
+          "doseUnit": "mcg/kg/min",
+          "dose": 0.1,
+          "weight": 10,
+          "amount": 2,
+          "amountUnit": "mg",
+          "finalVolume": 100,
+          "concentration": 20,
+          "concentrationUnit": "mcg/mL",
+          "rate": 3
+        },
+        {
+          "doseUnit": "mg/kg/h",
+          "dose": 0.1,
+          "weight": 10,
+          "amount": 5,
+          "amountUnit": "mg",
+          "finalVolume": 50,
+          "concentration": 0.1,
+          "concentrationUnit": "mg/mL",
+          "rate": 10
+        },
+        {
+          "doseUnit": "U/kg/h",
+          "dose": 0.05,
+          "weight": 10,
+          "amount": 50,
+          "amountUnit": "U",
+          "finalVolume": 50,
+          "concentration": 1,
+          "concentrationUnit": "U/mL",
+          "rate": 0.5
+        },
+        {
+          "doseUnit": "mUI/kg/min",
+          "dose": 0.2,
+          "weight": 10,
+          "amount": 2.88,
+          "amountUnit": "U",
+          "finalVolume": 96,
+          "concentration": 30,
+          "concentrationUnit": "mUI/mL",
+          "rate": 4
+        }
+      ],
+      "sources": [
+        {
+          "page": 23,
+          "label": "Fórmula dimensional",
+          "slug": "dva-ped-1"
+        },
+        {
+          "page": 45,
+          "label": "Concentração final e mL/h",
+          "slug": "guia-da-infusao-continua-em-pediatria-final-1"
+        }
+      ],
+      "notes": [
+        "Exemplos matemáticos; não representam recomendações de tratamento.",
+        "O volume final inclui medicamento e diluente.",
+        "Conferir concentração do princípio ativo na apresentação, inclusive sal versus base quando aplicável.",
+        "Não inferir diluente, estabilidade, compatibilidade ou faixa de dose."
+      ]
+    },
+    {
+      "id": "vazamento",
+      "title": "Diferença entre volume inspirado e expirado",
+      "inputs": [
+        {
+          "id": "vti",
+          "label": "Volume inspirado",
+          "unit": "mL",
+          "minExclusive": 0
+        },
+        {
+          "id": "vte",
+          "label": "Volume expirado",
+          "unit": "mL",
+          "min": 0
+        }
+      ],
+      "outputs": [
+        {
+          "id": "leak",
+          "label": "Diferença relativa",
+          "unit": "%",
+          "formula": "100 * (vti - vte) / vti"
+        }
+      ],
+      "reverse": "vti * (1 - leak/100) = vte",
+      "example": {
+        "vti": 100,
+        "vte": 90,
+        "leak": 10
+      },
+      "sources": [
+        {
+          "slug": "projeto-ventilacao-mecanica-prompt-mestre-v1-0",
+          "page": 10,
+          "label": "Fórmulas e definição do fabricante"
+        }
+      ],
+      "notes": [
+        "Confirmar a definição de vazamento e o local do sensor no manual do equipamento.",
+        "VTe maior que VTi exige revisão de medida; não interpretar valor negativo como fuga clínica."
+      ]
+    }
+  ],
+  "metadata": {
+    "moduleCount": 14,
+    "scope": "Curadoria de navegação e matemática explícita a partir dos PDFs fornecidos. Não representa auditoria integral das 2.012 páginas.",
+    "clinicalCopyPolicy": "Sem rótulos de validação pendente; sem certificação institucional; sem doses automáticas.",
+    "primarySourcesChecked": "PALICC-2 indexação, AARC 2024 texto integral, RCH e ANZCOR para correção pontual do tubo.",
+    "referenceCount": 86
+  }
+}

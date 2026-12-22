@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://central-clinica-pediatrica.iagovalmeida.chatgpt.site/sitemap.xml
