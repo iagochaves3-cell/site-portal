@@ -64,9 +64,10 @@ export function calculate(id,rawInputObject={},conditionsObject={}){
   const input=Object.fromEntries(rule.inputs.map(f=>{
    try{return [f.id,num(rawInputObject[f.id])];}catch(e){throw Error(f.label+': '+e.message);}
   }));
-  for(const c of rule.conditions)if(conditionsObject[c.id]!==true)throw Error('Confirme a condição de validade: '+c.label);
+  // Condição de validade não confirmada não trava o cálculo: vira alerta (só na tela).
+  const alertas=rule.conditions.filter(c=>conditionsObject[c.id]!==true).map(c=>({nivel:'aviso',texto:'Condição não confirmada: '+c.label}));
   const r=rule.run(input);
   if(!Number.isFinite(r.value)||r.value<0||/Infinity|NaN/.test(r.reverse))throw Error('Resultado fora da faixa numérica representável.');
-  return {ok:true,unit:rule.unit,...r,...((id==='osi'||id==='sf')&&(input.spo2<88||input.spo2>97)?{notice:'O índice é apenas aritmético; SpO₂ fora de 88–97% não se aplica aos critérios de saturação do PALICC-2.'}:{})};
+  return {ok:true,unit:rule.unit,alertas,...r,...((id==='osi'||id==='sf')&&(input.spo2<88||input.spo2>97)?{notice:'O índice é apenas aritmético; SpO₂ fora de 88–97% não se aplica aos critérios de saturação do PALICC-2.'}:{})};
  }catch(e){return {ok:false,error:e.message};}
 }

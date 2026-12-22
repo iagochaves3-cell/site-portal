@@ -82,28 +82,41 @@ function patientWeightIssue(w,a){
  if(w<min||w>max)return 'Confira peso, idade, unidade (kg) e separador decimal. Combinação fora da faixa de conferência automática. Se os dados estiverem corretos, individualize com a equipe. Não ajuste o peso para liberar o cálculo.';
  return '';
 }
+// Erros de entrada que impedem qualquer cálculo (peso não positivo, >200 kg ou com mais de 3 casas).
+// A plausibilidade peso × idade de patientWeightIssue vira alerta (R1), nunca trava.
+function patientInputError(w,a){
+ if(!positive(w)||w>200)return 'Confira o peso em kg (positivo e até 200 kg).';
+ if(Math.abs(w*1000-Math.round(w*1000))>1e-8)return 'Informe o peso medido em kg, com até três casas decimais (gramas). Confira a unidade.';
+ return '';
+}
 function calculateForPatient(x){
  // Preserve explicit input errors, neonatal triage and age limits.
  if(x.invalidFields?.length||!positive(x.weight)||x.weight>200||!Number.isFinite(x.ageMonths)||x.ageMonths<1||x.ageMonths>216)return calculate(x);
+ const hard=patientInputError(x.weight,x.ageMonths);
+ if(hard)return {valid:false,pump:null,reason:hard,weightReview:true};
  const problem=patientWeightIssue(x.weight,x.ageMonths);
- if(problem)return {valid:false,pump:null,reason:problem,weightReview:true};
  if(x.priorWeight!=null&&(x.priorWeight>200||Math.abs(x.priorWeight*1000-Math.round(x.priorWeight*1000))>1e-8)){
   return {valid:false,pump:null,reason:'Confira o peso anterior em kg, até 200 kg e com no máximo três casas decimais.',weightReview:true};
  }
- return calculate(x);
+ const r=calculate(x);
+ // R1: peso fora da faixa de conferência para a idade = alerta; o cálculo segue.
+ if(problem){r.weightReview=true;if(r.valid)r.alerts=[{nivel:'aviso',texto:problem},...(r.alerts||[])];}
+ return r;
 }
 // The arithmetic engine is retained for independent reference calculations.
 function calculate(x){
  const w=x.weight,a=x.ageMonths;
  const invalid=reason=>({valid:false,reason,pump:null});
+ // R2: idade fora da população e perdas >20% viram alertas (nunca travam). Ficam como erro só os campos inválidos e os pesos incoerentes.
+ const alerts=[],warn=texto=>alerts.push({nivel:'aviso',texto});
  if(x.invalidFields?.length)return invalid('Corrija valores inválidos: '+x.invalidFields.join(', ')+'.');
  if(!positive(w)||w>200||!Number.isFinite(a)||a<0)return invalid('Preencha idade e peso válidos (peso até 200 kg neste módulo).');
- if(a<1)return invalid('Menor de 1 mês: este calculador geral exige avaliação específica com dias de vida, idade gestacional, diurese, Na e glicemia. Neonatos (até 28 dias) têm protocolo próprio.');
- if(a>216)return invalid('Idade fora da população pediátrica deste guia (até 18 anos).');
- if(a<12&&w>50)return invalid('Peso acima de 50 kg em menor de 1 ano: confira idade, unidade e separador decimal. Combinação fora do escopo operacional; não é um teto clínico de fluidos.');
+ if(a<1)warn('Menor de 1 mês: este calculador geral exige avaliação específica com dias de vida, idade gestacional, diurese, Na e glicemia. Neonatos (até 28 dias) têm protocolo próprio.');
+ if(a>216)warn('Idade fora da população pediátrica deste guia (até 18 anos).');
+ if(a<12&&w>50)warn('Peso acima de 50 kg em menor de 1 ano: confira idade, unidade e separador decimal. Combinação fora do escopo operacional; não é um teto clínico de fluidos.');
  for(const k of ['priorWeight','deficitPct','fraction','hours','sodium','potassium','glucose','creatinine','urea','lossVolume','lossHours','other','priorBolus','previousDeficit','urine','urineHours','ngRate','ngLimit'])if(x[k]!=null&&!nonnegative(x[k]))return invalid('Valor inválido: '+k+'.');
  if(x.priorWeight!=null&&(!positive(x.priorWeight)||x.priorWeight<w))return invalid('Peso anterior inválido ou menor que o atual: rever pesos e balanço.');
- if(x.deficitPct>20)return invalid('Déficit >20%: conferir dados e avaliação especializada.');
+ if(x.deficitPct>20)warn('Déficit >20%: conferir dados e avaliação especializada.');
  if(x.fraction!=null&&!maintenanceFractions.includes(x.fraction))return invalid('Escolha uma fração de manutenção disponível.');
  if(x.method&&!['daily','421'].includes(x.method))return invalid('Método de manutenção inválido.');
  if(x.lossVolume>0&&!positive(x.lossHours))return invalid('Perdas positivas exigem prazo de reposição maior que zero.');
@@ -115,11 +128,11 @@ function calculate(x){
  const d=daily(w),fraction=x.fraction??1,m=rchMaintenance(w,method)*fraction,niceM=d*fraction/24;
  const deficit=positive(x.priorWeight)?(x.priorWeight-w)*1000:nonnegative(x.deficitPct)?w*x.deficitPct*10:null;
  const residualPct=positive(x.priorWeight)?(x.priorWeight-w)/x.priorWeight*100:x.deficitPct;
- if(residualPct>20)return invalid('Perda ponderal >20%: verificar peso e avaliação especializada.');
+ if(residualPct>20&&!(x.deficitPct>20))warn('Perda ponderal >20%: verificar peso e avaliação especializada.');
  if(positive(x.priorWeight)&&nonnegative(x.deficitPct)&&Math.abs(residualPct-x.deficitPct)>0.5)return invalid('Peso anterior e percentual residual discordam; conciliar antes de calcular.');
  const loss=x.lossVolume===0?0:positive(x.lossVolume)&&positive(x.lossHours)?x.lossVolume/x.lossHours:null;
  const other=x.other??0,assessment=assess(x);
- const result={valid:true,w,a,daily:d,m,niceM,other,deficit,residualPct,loss,assessment,method,urineRate:nonnegative(x.urine)&&positive(x.urineHours)?x.urine/w/x.urineHours:null,ivNormalNa:Number.isFinite(x.sodium)&&x.sodium>=135&&x.sodium<=145,maintenanceReview:w>50,rchCapApplied:maintenance(w,method)>100,warnings:[]};
+ const result={valid:true,w,a,daily:d,m,niceM,other,deficit,residualPct,loss,assessment,method,urineRate:nonnegative(x.urine)&&positive(x.urineHours)?x.urine/w/x.urineHours:null,ivNormalNa:Number.isFinite(x.sodium)&&x.sodium>=135&&x.sodium<=145,maintenanceReview:w>50,rchCapApplied:maintenance(w,method)>100,warnings:[],alerts};
  result.b={volume:75*w,hours:4,rate:75*w/4};
  result.c={first:30*w,firstHours:a<12?1:0.5,second:70*w,secondHours:a<12?5:2.5,total:100*w};
  result.c.firstRate=result.c.first/result.c.firstHours;result.c.secondRate=result.c.second/result.c.secondHours;
@@ -266,5 +279,5 @@ function calculate(x){
  if(result.checks.some(z=>!z.ok)){result.pump=null;delete result.initialDraft;result.initialDraftPending=['Falha de conferência matemática.'];result.planPending='Falha de conferência matemática: não utilizar programação.';}
  return result;
 }
-root.Hydration={daily,hourly421,maintenance,rchMaintenance,mix,calculate,calculateForPatient,patientWeightIssue,assess,withinImciAge,initialPlans,maintenanceFractions,parseAge,infusionMetrics,version:'2026-12-12-conferencia-peso'};if(typeof module!=='undefined')module.exports=root.Hydration;
+root.Hydration={daily,hourly421,maintenance,rchMaintenance,mix,calculate,calculateForPatient,patientWeightIssue,patientInputError,assess,withinImciAge,initialPlans,maintenanceFractions,parseAge,infusionMetrics,version:'2026-12-12-conferencia-peso'};if(typeof module!=='undefined')module.exports=root.Hydration;
 })(typeof window!=='undefined'?window:globalThis);

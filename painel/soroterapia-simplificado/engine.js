@@ -319,10 +319,9 @@ export function calculateMaintenance(input = {}) {
   // Accept tiny label/rounding differences at the isotonic limits; targets remain explicit.
   if (final.sodiumMeqL < 130.5 || final.sodiumMeqL > 154.5) reasons.push('A concentração final de sódio está fora da faixa de manutenção isotônica escolhida.');
   if (stageSodiumConcentrationExceeded) reasons.push('Sódio fora da faixa de manutenção isotônica em pelo menos uma etapa após arredondamento: cálculo isolado; revise o fracionamento.');
-  if (!input.clinicalReviewed) reasons.push('Confirmar indicação, idade, volemia, glicemia, eletrólitos e todos os aportes.');
-  if (!input.labelsConfirmed) reasons.push('Conferir apresentações e concentrações nos rótulos dos produtos.');
-  if (!input.accessReviewed) reasons.push('Conferir acesso, preparo, compatibilidade e protocolo institucional.');
-  if (potassiumGoalMeq > 0 && !input.potassiumReviewed) reasons.push('KCl: confirmar K sérico, diurese e função renal antes da prescrição.');
+  // S2: as caixas de conferência são opcionais ("Assumo a responsabilidade pela validação"): registram, não travam.
+  const reviewsRegistered = !!(input.clinicalReviewed && input.labelsConfirmed && input.accessReviewed && (potassiumGoalMeq <= 0 || input.potassiumReviewed));
+  const tetos = new Map();
   if (potassiumGoalMeq > 0) warnings.push('KCl nunca em bolus ou EV direto. Dupla checagem humana independente antes de preparar e administrar.');
   const potassiumGoalMeqL = potassiumGoalMeq / volumeMl * 1000;
   const potassiumGoalMeqKgDay = potassiumGoalMeq / weight * 24 / durationHours;
@@ -330,12 +329,15 @@ export function calculateMaintenance(input = {}) {
   // These are limits of this routine-maintenance workflow, not universal
   // contraindications. Higher requirements need an explicitly specified protocol.
   if (potassiumGoalMeqL > 40 + EPS || final.potassiumMeqL > 40.1) {
+    tetos.set('K acima de 40 mEq/L: cálculo isolado, fora do preparo rotineiro deste módulo; definir acesso e protocolo específico.', [Math.max(potassiumGoalMeqL, final.potassiumMeqL), 40, 'mEq/L']);
     reasons.push('K acima de 40 mEq/L: cálculo isolado, fora do preparo rotineiro deste módulo; definir acesso e protocolo específico.');
   }
   if (potassiumGoalMeqKgDay > 4 + EPS || final.potassiumMeqKgDay > 4.01) {
+    tetos.set('K acima de 4 mEq/kg/dia: cálculo isolado; requer avaliação especializada e protocolo específico.', [Math.max(potassiumGoalMeqKgDay, final.potassiumMeqKgDay), 4, 'mEq/kg/dia']);
     reasons.push('K acima de 4 mEq/kg/dia: cálculo isolado; requer avaliação especializada e protocolo específico.');
   }
   if (potassiumGoalMeqHour > 10 + EPS || final.potassiumMeqHour > 10.01) {
+    tetos.set('K acima de 10 mEq/h: cálculo isolado; fora da manutenção rotineira deste módulo.', [Math.max(potassiumGoalMeqHour, final.potassiumMeqHour), 10, 'mEq/h']);
     reasons.push('K acima de 10 mEq/h: cálculo isolado; fora da manutenção rotineira deste módulo.');
   }
   if (stageKConcentrationExceeded) reasons.push('K acima do limite de 40 mEq/L em pelo menos uma etapa após arredondamento: cálculo isolado; revise o fracionamento.');
@@ -346,6 +348,7 @@ export function calculateMaintenance(input = {}) {
   if (flowMlHour > 100) warnings.push('Vazão de manutenção acima de 100 mL/h: revisar necessidade, limites absolutos e outros aportes.');
   const glucoseGoalPercent = glucoseGoalMg === null ? null : glucoseGoalMg / volumeMl / 10;
   if ((glucoseGoalPercent !== null && glucoseGoalPercent > 12.5 + EPS) || final.glucosePercent > 12.51) {
+    tetos.set('Glicose final acima de 12,5%: cálculo isolado; definir acesso apropriado e protocolo específico antes do preparo.', [Math.max(glucoseGoalPercent ?? 0, final.glucosePercent), 12.5, '%']);
     reasons.push('Glicose final acima de 12,5%: cálculo isolado; definir acesso apropriado e protocolo específico antes do preparo.');
   }
   if (final.potassiumMeqL > 40 + 0.1) warnings.push('K final acima de 40 mEq/L: confirmar acesso, monitorização e limite institucional.');
@@ -355,8 +358,10 @@ export function calculateMaintenance(input = {}) {
   const uniqueReasons = [...new Set(reasons)];
   const mathematical = Math.abs(volumeSum - volumeMl) < 0.005 && Math.abs(stageSum - volumeMl) < 0.005;
   if (!mathematical) return fail(['Falha de fechamento volumétrico. Não utilizar este resultado.']);
+  // S1: todos os motivos viram alertas (só na tela); a cópia só depende do fechamento matemático (acima).
+  const alerts = uniqueReasons.map(t => tetos.has(t) ? alertaTeto(t, ...tetos.get(t)) : { nivel: 'aviso', texto: t });
   return complete({
-    ok: true, errors: [], warnings, eligibility: { eligible: uniqueReasons.length === 0, reasons: uniqueReasons },
+    ok: true, errors: [], warnings, eligibility: { eligible: true, reasons: [], alerts }, reviewsRegistered,
     weight, ageDays, base: baseId, durationHours, basalMlDay, hourly421: hourly421(weight),
     targetMlDay, otherInputsMl, ivMlDay, volumeMl, exactVolumeMl, percentage: targetMlDay / basalMlDay * 100,
     flowMlHour, flowMlHourRounded, deliveredVolumeMl, driftPercent, effectiveGir,
@@ -376,6 +381,11 @@ export function calculateMaintenance(input = {}) {
   });
 }
 
+// Nível do alerta: acima do limite = 'teto'; a partir de 2× = 'critico' (com o múltiplo do máximo).
+function alertaTeto(texto, valor, max, unid) {
+  const mult = valor / max, fmt = (n, d) => Number(n).toLocaleString('pt-BR', { maximumFractionDigits: d });
+  return mult >= 2 ? { nivel: 'critico', texto: 'CRÍTICO: ' + fmt(valor, 2) + ' ' + unid + ' = ' + mult.toLocaleString('pt-BR', { minimumFractionDigits: 1, maximumFractionDigits: 1 }) + '× o máximo (' + fmt(max, 2) + ' ' + unid + '). ' + texto } : { nivel: 'teto', texto };
+}
 export function calculateExpansion(input = {}) {
   if (!input || typeof input !== 'object' || Array.isArray(input)) return fail(['Parâmetros de expansão inválidos.']);
   const errors = [];
@@ -405,22 +415,25 @@ export function calculateExpansion(input = {}) {
   const cumulativeVolumeMl = previousVolumeMl + volumeMl;
   if (![requestedVolumeMl, volumeMl, flowMlHour, flowMlHourRounded, cumulativeVolumeMl].every(finite)) return fail(['Volume ou vazão excedem a precisão numérica. Revise a dose e o tempo do bolus.']);
   if (volumeMl <= 0 || flowMlHourRounded <= 0) return fail(['Bolus ou vazão ficam zero após arredondamento; revise dose, tempo e resolução do equipamento.']);
-  if (protocol === 'generic' && (doseMlKg < 10 || doseMlKg > 20)) reasons.push('Dose fora de 10–20 mL/kg: cálculo isolado, requer protocolo específico.');
+  const doseForaTexto = 'Dose fora de 10–20 mL/kg: cálculo isolado, requer protocolo específico.';
+  if (protocol === 'generic' && (doseMlKg < 10 || doseMlKg > 20)) reasons.push(doseForaTexto);
   if (ageDays === null) reasons.push('Idade não informada; confirmar aplicabilidade do protocolo.');
   else if (ageDays < 28) reasons.push('Neonato: utilizar protocolo próprio de expansão.');
   else if (protocol === 'nice-sepsis' && ageDays >= 16 * 365.25) reasons.push('NICE NG254: esta opção se aplica a menores de 16 anos; escolher o protocolo correspondente à idade.');
   else if (protocol === 'generic' && ageDays > 18 * 365.25) reasons.push('Idade fora do escopo pediátrico.');
   if (protocol === 'nice-sepsis' && minutes >= 10) reasons.push('NICE NG254: administrar este bolus em menos de 10 minutos, conforme avaliação clínica e capacidade do equipamento.');
   if (input.specialCondition) reasons.push('Condição especial: seguir protocolo específico.');
-  if (!input.clinicalReviewed) reasons.push('Confirmar indicação, ambiente de suporte e reavaliação antes da administração.');
+  // S3: a caixa de conferência é opcional; registra, não trava.
+  const reviewsRegistered = !!input.clinicalReviewed;
   if (capApplied) warnings.push('NICE NG254: aplicado limite de 250 mL por bolus; a dose efetiva por kg é menor que 10 mL/kg acima de 25 kg.');
   if (protocol === 'generic' && ageDays !== null && ageDays < 16 * 365.25 && volumeMl > 250) warnings.push('Bolus acima de 250 mL em menor de 16 anos: a opção NICE NG254 para suspeita de sepse usa teto de 250 mL. O modo genérico não aplica esse teto; confirme o protocolo escolhido.');
   if (cumulativeVolumeMl / weight > 60) warnings.push('Volume cumulativo acima de 60 mL/kg: reavaliação hemodinâmica e de sobrecarga é essencial.');
   const deliveredVolumeMl = flowMlHourRounded * minutes / 60;
   const driftPercent = (deliveredVolumeMl - volumeMl) / volumeMl * 100;
   if (Math.abs(driftPercent) > 5) reasons.push('A resolução da bomba em 0,01 mL/h gera desvio superior a 5% no bolus; revisar tempo ou programação.');
+  const alerts = reasons.map(t => t === doseForaTexto && doseMlKg > 20 ? alertaTeto(t, doseMlKg, 20, 'mL/kg') : { nivel: 'aviso', texto: t });
   return complete({
-    ok: true, errors: [], warnings, eligibility: { eligible: reasons.length === 0, reasons },
+    ok: true, errors: [], warnings, eligibility: { eligible: true, reasons: [], alerts }, reviewsRegistered,
     weight, ageDays, protocol, doseMlKg, requestedDoseMlKg, requestedVolumeMl, volumeCapMl, capApplied,
     minutes, volumeMl, flowMlHour, flowMlHourRounded,
     previousVolumeMl, cumulativeVolumeMl, cumulativeMlKg: cumulativeVolumeMl / weight,

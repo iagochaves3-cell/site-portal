@@ -35,3 +35,6 @@
 .context-bar[data-attention="yes"]{border-color:#9f1239;background:#fff1f2;color:#881337}
 .context-bar[data-attention="yes"] #protocol-context{color:#881337;font-weight:750}
 .patient-primary label:has(#patient-plan),.patient-primary label:has(#patient-current-shock){min-width:0}
+/* Alertas de dose: só na tela, nunca na impressão (pedido do médico, 22/12/2026). */
+.alerta-dose{color:#e5484d;font-weight:600;font-size:.9rem;margin:.4rem 0}.alerta-dose p{margin:.15rem 0}.alerta-dose .critico{font-weight:800}
+@media print{.alerta-dose,[data-ivac-alerta]{display:none!important}}

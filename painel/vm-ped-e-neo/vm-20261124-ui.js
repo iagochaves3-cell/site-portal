@@ -1,4 +1,14 @@
 import {catalog, calculate} from './vm-20261124-vent.js?v=20261124-v3';
+// Alertas de dose só na tela: linha "Alertas" do /ivac-aparencia.js (nunca entram em cópia, impressão ou receita).
+const ivacAvisos=(()=>{const ativos=new Map(),pend=new Map();
+ const reg=(A,id,nivel,texto,item)=>A.aviso({id,nivel,texto,item})||(nivel!=='teto'&&nivel!=='critico'&&nivel!=='offlabel'?A.aviso({id,nivel:'teto',texto,item}):null);
+ const aplicar=(chave,lista,item='')=>{const A=globalThis.__ivacAparencia;if(!A?.aviso){if(lista&&lista.length)pend.set(chave,[lista,item]);else pend.delete(chave);return;}
+  for(const id of ativos.get(chave)||[])A.limparAviso?.(id);ativos.delete(chave);const ids=[];
+  (lista||[]).forEach((a,i)=>{const id=reg(A,chave+'#'+i,String(a.nivel||'aviso'),a.texto,item);if(id)ids.push(id);});if(ids.length)ativos.set(chave,ids);};
+ aplicar.limpar=(prefixo='')=>{for(const k of new Set([...ativos.keys(),...pend.keys()]))if(k.startsWith(prefixo))aplicar(k,[]);};
+ globalThis.addEventListener?.('load',()=>{for(const [k,[l,i]] of [...pend])aplicar(k,l,i);pend.clear();});
+ return aplicar;})();
+
 
 let serial = 0;
 const decimal = new Intl.NumberFormat('pt-BR', {maximumSignificantDigits: 10});
@@ -60,6 +70,7 @@ export function mountVentCalculators(host) {
     copy.disabled = true;
     result.hidden = true;
     result.replaceChildren();
+    ivacAvisos('vm-' + uid, []);
     err.textContent = '';
     feedback.textContent = '';
     [...inputs, ...checks].forEach(([,field]) => field.removeAttribute('aria-invalid'));
@@ -91,7 +102,7 @@ export function mountVentCalculators(host) {
     (selected.conditions ?? []).forEach(({id,label}, i) => {
       const input = make('input');
       input.type = 'checkbox';
-      input.required = true;
+      input.required = false;
       input.id = uid + '-condition-' + i;
       input.setAttribute('aria-describedby', err.id);
       const caption = make('label');
@@ -112,14 +123,8 @@ export function mountVentCalculators(host) {
         firstInvalid ??= el;
       }
     }
-    for (const [, el] of checks) {
-      if (!el.checked) {
-        el.setAttribute('aria-invalid','true');
-        firstInvalid ??= el;
-      }
-    }
     if (firstInvalid) {
-      err.textContent = 'Preencha os valores numéricos e confirme as condições aplicáveis.';
+      err.textContent = 'Preencha os valores numéricos.';
       return firstInvalid;
     }
     const values = Object.fromEntries(inputs.map(([id, el]) => [id,el.value.trim()]));
@@ -139,6 +144,9 @@ export function mountVentCalculators(host) {
         lines.push(detail);
       }
     }
+    // Alertas só na tela: fora de clipboardText e da impressão.
+    for (const a of calc.alertas ?? []) { const p = make('p', a.texto); p.className = 'alerta-dose'; p.setAttribute('data-ivac-alerta',''); result.append(p); }
+    ivacAvisos('vm-' + uid, calc.alertas ?? [], selected.title);
     clipboardText = lines.join('\n');
     result.hidden = false;
     copy.disabled = false;

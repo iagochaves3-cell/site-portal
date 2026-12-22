@@ -41,3 +41,6 @@ body,.patient-panel,.drug-card,.guide-card,.equipment-summary,.table-wrap,table,
 @media(max-width:600px){.fluid-stock-controls .field{flex-basis:100%}.fluid-recipe-table th,.fluid-recipe-table td{padding:10px 6px}.fluid-recipe-table{font-size:14px}}
 @media print{.fluid-copy button{display:none}.fluid-total{background:#fff!important}.fluid-recipe-table td{color:#222!important}}
 .fluid-recipe-table tbody th,.fluid-recipe-table tbody td{font-size:16px;letter-spacing:normal;text-transform:none;line-height:1.5}.fluid-recipe-table thead th{font-size:14px;letter-spacing:normal;text-transform:none}
+/* Alertas de dose: só na tela, nunca na impressão nem no bloco de cópia (pedido do médico, 22/12/2026). */
+.alerta-dose{color:#e5484d;font-weight:600;font-size:.85rem;margin:.35rem 0}.alerta-dose p{margin:.15rem 0}.alerta-dose .critico{font-weight:800}
+@media print{.alerta-dose,[data-ivac-alerta]{display:none!important}}

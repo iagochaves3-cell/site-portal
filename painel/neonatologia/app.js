@@ -89,6 +89,16 @@
     if(button.dataset.copy){const a=all.find(x=>x.id===button.dataset.copy);try{await navigator.clipboard.writeText(a.title+'\n\n'+a.text+'\n\nNEONATOLOGIA · edição 03/11/2026\n'+location.href);toast('Texto copiado.');}catch(_){toast('A cópia não está disponível neste navegador. Use a seleção de texto.');}}
   });
   main.addEventListener('change',e=>{if(e.target.id==='inf-unit'){const label=document.querySelector('label[for="inf-concentration"]'),u=e.target.value.split('/')[0];label.textContent='Concentração final ('+u+'/mL)';}});
+// Alertas de dose só na tela: linha "Alertas" do /ivac-aparencia.js (nunca entram em cópia, impressão ou receita).
+  const ivacAvisos=(()=>{const ativos=new Map(),pend=new Map();
+   const reg=(A,id,nivel,texto,item)=>A.aviso({id,nivel,texto,item})||(nivel!=='teto'&&nivel!=='critico'&&nivel!=='offlabel'?A.aviso({id,nivel:'teto',texto,item}):null);
+   const aplicar=(chave,lista,item='')=>{const A=globalThis.__ivacAparencia;if(!A?.aviso){if(lista&&lista.length)pend.set(chave,[lista,item]);else pend.delete(chave);return;}
+    for(const id of ativos.get(chave)||[])A.limparAviso?.(id);ativos.delete(chave);const ids=[];
+    (lista||[]).forEach((a,i)=>{const id=reg(A,chave+'#'+i,String(a.nivel||'aviso'),a.texto,item);if(id)ids.push(id);});if(ids.length)ativos.set(chave,ids);};
+   aplicar.limpar=(prefixo='')=>{for(const k of new Set([...ativos.keys(),...pend.keys()]))if(k.startsWith(prefixo))aplicar(k,[]);};
+   globalThis.addEventListener?.('load',()=>{for(const [k,[l,i]] of [...pend])aplicar(k,l,i);pend.clear();});
+   return aplicar;})();
+  
   main.addEventListener('submit',e=>{
     const form=e.target.closest('form[data-calc]');if(!form)return;e.preventDefault();const p=Object.fromEntries(new FormData(form)),out=form.querySelector('output');out.classList.remove('error');
     try{let r,html='';switch(form.dataset.calc){
@@ -101,8 +111,9 @@
       case'age':r=NeoCalc.age(p.birth,p.reference);html='<strong>'+fmt(r.hours)+' horas</strong>'+r.days+' dias e '+r.extra+' horas completas.<br>'+r.period+'.';break;
       case'bili':r=NeoCalc.bilirubin(p.value,p.unit);html='<strong>'+fmt(r.value)+' '+esc(r.unit)+'</strong>Conversão de unidade; não é um limiar terapêutico.';break;
       default:throw new Error('Calculadora não encontrada.');}
-      out.innerHTML=html;
-    }catch(err){out.classList.add('error');out.textContent=err.message;}
+      const al=r&&r.alertas||[];ivacAvisos('neo-'+form.dataset.calc,al,form.dataset.calc);
+      out.innerHTML=html+al.map(a=>'<span class="alerta-dose" data-ivac-alerta role="note">'+esc(a.texto)+'</span>').join('');
+    }catch(err){ivacAvisos('neo-'+form.dataset.calc,[]);out.classList.add('error');out.textContent=err.message;}
   });
   window.addEventListener('hashchange',()=>route(true));route();
 })();

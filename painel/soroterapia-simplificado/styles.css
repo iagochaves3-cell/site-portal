@@ -186,3 +186,6 @@
     .patient-grid .age-input select { width:86px;max-width:86px;font-size:16px!important; }
   }
 }
+/* Alertas de dose: só na tela, nunca na impressão nem na cópia (pedido do médico, 22/12/2026). */
+.alerta-dose{color:#c4262e;font-weight:600;font-size:.9rem;margin:.5rem 0}.alerta-dose p{margin:.15rem 0}.alerta-dose .critico{font-weight:800}
+@media print{.alerta-dose,[data-ivac-alerta]{display:none!important}}

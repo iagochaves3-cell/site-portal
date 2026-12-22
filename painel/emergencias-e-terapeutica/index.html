@@ -26,6 +26,7 @@
 .calc-output .out{min-width:0;overflow-wrap:anywhere}
 .formula .aviso-et:not([hidden]){display:block;margin-top:.7em;color:var(--accent);font:600 .9rem/1.5 system-ui,sans-serif}
 @media print{.formula .aviso-et:not([hidden]){color:#111}}
+.alerta-dose{color:#e5484d;font-weight:600}@media print{.alerta-dose,[data-ivac-alerta]{display:none!important}}
 </style></head>
 <body>
   <div class="shell">
@@ -81,16 +82,19 @@
       const por = (x,y) => [x[0]*y[1], x[1]*y[0]];
       const fator = (x,n) => [x[0]*BigInt(n), x[1]];
       const arredondar = (x,casas=3) => {
-        const base = 10n ** BigInt(casas);
-        const escalado = x[0] * base;
+        let base = 10n ** BigInt(casas);
+        let escalado = x[0] * base, pequeno = false;
+        // Valor menor que a resolução de exibição: mostrar com mais casas (até 12) e alertar, em vez de esconder.
+        while (escalado < x[1] && casas < 12) { casas++; base *= 10n; escalado = x[0] * base; pequeno = true; }
         // Uma unidade menor que a resolução de exibição não deve parecer zero.
         if (escalado < x[1]) return null;
         const n = (2n*escalado + x[1]) / (2n*x[1]);
         const parte = (n % base).toString().padStart(casas,'0').replace(/0+$/,'');
         const texto = (n / base).toString() + (parte ? ',' + parte : '');
-        return {texto, valor:[n,base], aproximado:escalado !== n*x[1]};
+        return {texto, valor:[n,base], aproximado:escalado !== n*x[1], pequeno};
       };
-      const vazio = (motivo='') => ({saida:['—','—','—'],motivo,aproximado:false});
+      const vazio = (motivo='') => ({saida:['—','—','—'],motivo,aproximado:false,alertas:[]});
+      const ALERTA_PEQUENO = {nivel:'aviso',texto:'Resultado abaixo de 0,001: mostrado com mais casas decimais. Confira as unidades e a precisão do dispositivo.'};
       const insuficiente = () => vazio('Precisão insuficiente para exibir o resultado. Confira os valores, as unidades e o dispositivo.');
       function calcular(tipo, dados) {
         const tamanho = {dose:3,infusion:3,consumption:2}[tipo];
@@ -108,6 +112,7 @@
           if (![...quantidades,duracao,volumes].every(Boolean)) return insuficiente();
           const aproximado = [...quantidades,duracao,volumes].some(v=>v.aproximado);
           return {saida:[quantidades.map(v=>v.texto).join(' / ')+' mL',duracao.texto+' h',volumes.texto],
+            alertas:[...quantidades,duracao,volumes].some(v=>v.pequeno)?[ALERTA_PEQUENO]:[],
             aproximado, motivo:aproximado?'Valores arredondados para conferência. O número de volumes equivalentes não determina o horário das trocas.':''};
         }
         const infusao = tipo === 'infusion';
@@ -128,11 +133,20 @@
         const motivo = mudou ? 'O arredondamento '+(infusao?'da vazão':'do volume')+' altera a dose. A checagem reversa indica '+diferenca+' da dose informada. Confira a precisão do dispositivo.'
           : aproximado ? 'Valores arredondados para conferência. Verifique as unidades e a precisão do dispositivo.' : '';
         return {saida:infusao ? [quantidade.texto+' mL/h',total.texto+' mcg/kg/h',reverso.texto+' mcg/kg/min']
-          : [total.texto+' mg',quantidade.texto+' mL',reverso.texto+' mg/kg'],motivo,aproximado};
+          : [total.texto+' mg',quantidade.texto+' mL',reverso.texto+' mg/kg'],motivo,aproximado,alertas:[total,quantidade].some(v=>v.pequeno)?[ALERTA_PEQUENO]:[]};
       }
       return Object.freeze({calcular,ler});
     })();
     // Fim do núcleo aritmético.
+// Alertas de dose só na tela: linha "Alertas" do /ivac-aparencia.js (nunca entram em cópia, impressão ou receita).
+const ivacAvisos=(()=>{const ativos=new Map(),pend=new Map();
+ const reg=(A,id,nivel,texto,item)=>A.aviso({id,nivel,texto,item})||(nivel!=='teto'&&nivel!=='critico'&&nivel!=='offlabel'?A.aviso({id,nivel:'teto',texto,item}):null);
+ const aplicar=(chave,lista,item='')=>{const A=globalThis.__ivacAparencia;if(!A?.aviso){if(lista&&lista.length)pend.set(chave,[lista,item]);else pend.delete(chave);return;}
+  for(const id of ativos.get(chave)||[])A.limparAviso?.(id);ativos.delete(chave);const ids=[];
+  (lista||[]).forEach((a,i)=>{const id=reg(A,chave+'#'+i,String(a.nivel||'aviso'),a.texto,item);if(id)ids.push(id);});if(ids.length)ativos.set(chave,ids);};
+ aplicar.limpar=(prefixo='')=>{for(const k of new Set([...ativos.keys(),...pend.keys()]))if(k.startsWith(prefixo))aplicar(k,[]);};
+ globalThis.addEventListener?.('load',()=>{for(const [k,[l,i]] of [...pend])aplicar(k,l,i);pend.clear();});
+ return aplicar;})();
     const paineisET = {
       dose:[['dWeight','dDose','dConc'],['oTotal','oVolume','oReverse']],
       infusion:[['iWeight','iDose','iConc'],['oRate','oHourDose','oInfReverse']],
@@ -150,6 +164,12 @@
       const nota = document.getElementById('aviso-'+tipo);
       nota.textContent = resultado.motivo;
       nota.hidden = !resultado.motivo;
+      // Alerta só na tela (fora da impressão e da cópia).
+      let alerta = document.getElementById('alerta-'+tipo);
+      if (!alerta) { alerta = document.createElement('p'); alerta.id = 'alerta-'+tipo; alerta.className = 'alerta-dose'; alerta.setAttribute('data-ivac-alerta',''); alerta.setAttribute('role','note'); nota.after(alerta); }
+      const lista = resultado.alertas || [];
+      alerta.textContent = lista.map(a=>a.texto).join(' '); alerta.hidden = !lista.length;
+      ivacAvisos('et-'+tipo, lista, {dose:'Dose',infusion:'Infusão',consumption:'Consumo'}[tipo]);
     }
     function calcDose(){atualizarET('dose');}
     function calcInf(){atualizarET('infusion');}

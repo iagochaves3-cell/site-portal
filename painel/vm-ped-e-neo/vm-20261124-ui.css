@@ -52,3 +52,6 @@
 .vent-extension { margin-block: 1rem; }
 .vent-extension > summary { cursor: pointer; display: list-item; list-style-position: inside; width: fit-content; max-width: 100%; }
 .vent-extension__host { margin-block-start: .85rem; }
+/* Alertas: só na tela, nunca na impressão nem na cópia (pedido do médico, 22/12/2026). */
+.alerta-dose{color:#e5484d;font-weight:600}
+@media print{.alerta-dose,[data-ivac-alerta]{display:none!important}}

@@ -577,6 +577,7 @@ a.btn-m { display: inline-flex; align-items: center; text-decoration: none; colo
 #t-infusoes-bic details>summary{cursor:pointer}
 @media print{#t-infusoes-bic .bic-sheet-frame{display:none}}
 
+.alerta-dose{color:#e5484d;font-weight:600;font-size:.88em}.alerta-dose.critico{font-weight:800}@media print{.alerta-dose,[data-ivac-alerta]{display:none!important}}
 </style>
 </head>
 <body>
@@ -1845,23 +1846,26 @@ function doseCalc(d, p) {
   var lo = k[0] * p.peso / div, hi = k[k.length - 1] * p.peso / div;
   var teto = max != null ? max : null;
   if (maxDia != null && !erro) teto = teto == null ? maxDia / tomadas : Math.min(teto, maxDia / tomadas);
-  if (min != null && teto != null && min > teto) erro = "Dose mínima incompatível com o teto por tomada.";
+  // E2: dose mínima acima do teto não suspende o cálculo; vira alerta (abaixo).
   if (erro) return { lo: NaN, hi: NaN, cap: false, minAp: false, teto: teto, div: div, tomadas: tomadas, k: k, u: d.u || "mg", max: max, maxDia: maxDia, min: min, erro: erro };
-  var cap = false;
-  if (teto != null) {
-    if (hi > teto) { hi = teto; cap = true; }
-    if (lo > teto) { lo = teto; }
-  }
   var minAp = false;
   if (min != null) { if (lo < min) { lo = min; minAp = true; } if (hi < min) hi = min; }
-  return { lo: lo, hi: hi, cap: cap, minAp: minAp, teto: teto, div: div, tomadas: tomadas, k: k, u: d.u || "mg", max: max, maxDia: maxDia, min: min };
+  // E1: a dose calculada (mg/kg × peso) não é cortada no teto. Acima do teto = alerta;
+  // a partir de 2× o teto = CRÍTICO, com dose/kg e múltiplo do máximo. Só na tela.
+  var cap = teto != null && hi > teto + 1e-9, alerta = null, un = d.u || "mg";
+  if (cap) {
+    var mult = hi / teto;
+    alerta = mult >= 2 ? { nivel: "critico", texto: "CRÍTICO: " + num(hi / p.peso) + " " + un + "/kg/dose = " + nf(mult, 1) + "× o máximo (" + num(teto) + " " + un + " por tomada)" }
+      : { nivel: "teto", texto: "acima do teto: " + num(teto) + " " + un + " por tomada" };
+  }
+  return { lo: lo, hi: hi, cap: cap, alerta: alerta, minAp: minAp, teto: teto, div: div, tomadas: tomadas, k: k, u: un, max: max, maxDia: maxDia, min: min };
 }
 // A apresentação nunca pode arredondar uma dose/volume acima do teto.
 // Preserva o formato habitual; acrescenta casas somente quando necessário.
 function numeroComTeto(v, teto, formatar) {
   var txt = formatar(v);
   function ler(t) { return Number(t.replace(/\s/g, "").replace(",", ".")); }
-  if (teto == null || !isFinite(teto) || !isFinite(v) || ler(txt) <= teto) return txt;
+  if (teto == null || !isFinite(teto) || !isFinite(v) || v > teto || ler(txt) <= teto) return txt;
   var casas = txt.indexOf(",") < 0 ? 0 : txt.split(",")[1].length;
   for (var i = casas + 1; i <= 6; i++) {
     txt = milhar(trim0(nf(Math.min(v, teto), i)));
@@ -1907,7 +1911,8 @@ function gotasTxt(c, conc, gpm) {
   var a = Math.round(c.lo / conc * gpm), b = Math.round(c.hi / conc * gpm);
   if (c.teto != null) {
     var maxGotas = Math.floor(c.teto / conc * gpm);
-    a = Math.min(a, maxGotas); b = Math.min(b, maxGotas);
+    if (c.lo <= c.teto) a = Math.min(a, maxGotas);
+    if (c.hi <= c.teto) b = Math.min(b, maxGotas);
   }
   if (b < 1) return "< 1 gota";
   return (a === b ? String(a) : a + "–" + b) + (b === 1 ? " gota" : " gotas");
@@ -3546,10 +3551,49 @@ function setH(id, h) { var e = $(id); if (e) e.innerHTML = h; }
 var CLASSE_RESULTADO = "calc resultado-calculado";
 function resultado(t) { return { t: String(t) }; }
 function resultadoVisivel(t) { return t !== "" && t !== "—"; }
+// Alertas de dose: só na tela (classe no-print; fora da cópia e da impressão) e na linha "Alertas".
+// Alertas de dose só na tela: linha "Alertas" do /ivac-aparencia.js (nunca entram em cópia, impressão ou receita).
+var ivacAvisos=(()=>{var ativos=new Map(),pend=new Map();
+ var reg=(A,id,nivel,texto,item)=>A.aviso({id,nivel,texto,item})||(nivel!=='teto'&&nivel!=='critico'&&nivel!=='offlabel'?A.aviso({id,nivel:'teto',texto,item}):null);
+ var aplicar=(chave,lista,item='')=>{var A=globalThis.__ivacAparencia;if(!A?.aviso){if(lista&&lista.length)pend.set(chave,[lista,item]);else pend.delete(chave);return;}
+  for(var id of ativos.get(chave)||[])A.limparAviso?.(id);ativos.delete(chave);var ids=[];
+  (lista||[]).forEach((a,i)=>{var id=reg(A,chave+'#'+i,String(a.nivel||'aviso'),a.texto,item);if(id)ids.push(id);});if(ids.length)ativos.set(chave,ids);};
+ aplicar.limpar=(prefixo='')=>{for(var k of new Set([...ativos.keys(),...pend.keys()]))if(k.startsWith(prefixo))aplicar(k,[]);};
+ globalThis.addEventListener?.('load',()=>{for(var [k,[l,i]] of [...pend])aplicar(k,l,i);pend.clear();});
+ return aplicar;})();
+function alertaParte(c) { return c && c.alerta ? { a: c.alerta.texto, nivel: c.alerta.nivel } : ""; }
+function tetoParte(valor, teto, unid) {
+  if (!(valor > teto + 1e-9) || !(P.peso > 0)) return "";
+  var mult = valor / teto;
+  return mult >= 2 ? { a: "CRÍTICO: " + num(valor / P.peso) + " " + unid + "/kg = " + nf(mult, 1) + "× o máximo (" + num(teto) + " " + unid + ")", nivel: "critico" }
+    : { a: "acima do teto: " + num(teto) + " " + unid, nivel: "teto" };
+}
+function avisoParte(texto, nivel) { return texto ? { a: String(texto).replace(/^Somente consulta\.\s*/, ""), nivel: nivel || "aviso" } : ""; }
+var syncAlertasT;
+function syncAlertas() {
+  clearTimeout(syncAlertasT);
+  syncAlertasT = setTimeout(function () {
+    var lista = [], vistos = {};
+    cada(document.querySelectorAll(".alerta-dose[data-texto]"), function (el) {
+      var linha = el.closest ? el.closest("tr") : null, cel = linha ? linha.cells[0] : null, item = cel ? limpa(txtSemAlerta(cel)) : "";
+      var t = el.getAttribute("data-texto"), k = item + "|" + t;
+      if (vistos[k]) return; vistos[k] = 1;
+      lista.push({ nivel: el.getAttribute("data-nivel") || "aviso", texto: (item ? item + ": " : "") + t });
+    });
+    ivacAvisos("eu", lista, "");
+  }, 60);
+}
+function txtSemAlerta(el) {
+  if (!el.querySelector || !el.querySelector(".alerta-dose")) return el.textContent;
+  var c = el.cloneNode(true);
+  cada(c.querySelectorAll(".alerta-dose"), function (n) { n.parentNode.removeChild(n); });
+  return c.textContent;
+}
 function partesHTML(partes, unir) {
   return partes.map(function (p) {
     if (Array.isArray(p)) return partesHTML(p, "");
     if (p === null || typeof p !== "object") return esc(String(p));
+    if (p.a) { syncAlertas(); return ' <span class="no-print alerta-dose' + (p.nivel === "critico" ? " critico" : "") + '" data-ivac-alerta data-nivel="' + esc(p.nivel || "aviso") + '" data-texto="' + esc(p.a) + '">' + esc(p.a) + "</span>"; }
     var h = esc(p.t);
     return resultadoVisivel(p.t) ? '<span class="' + CLASSE_RESULTADO + '">' + h + '</span>' : h;
   }).join(unir || "");
@@ -3602,7 +3646,7 @@ function rotular(tb) {
     for (var j = 0; j < cs.length; j++) cs[j].setAttribute("data-th", ths[j].textContent);
   }
 }
-function corpo(id, html) { var tb = $(id); tb.innerHTML = html; rotular(tb); }
+function corpo(id, html) { var tb = $(id); tb.innerHTML = html; rotular(tb); syncAlertas(); }
 function achar(lista, id) { for (var i = 0; i < lista.length; i++) if (lista[i].id === id || lista[i].n === id) return lista[i]; return null; }
 function ehNeo(p) { return p.idade * 365.25 < 28; }
 function sexoTxt(p) { return p.sexo === "F" ? "feminino" : "masculino"; }
@@ -3638,12 +3682,14 @@ function notaInfusaoPropofol(inf) {
   return inf && inf.n === "Propofol" ? notaPropofol(P, "uti") : "";
 }
 function calcItem(it) {
+  // E3: o propofol é sempre calculado; a nota vira alerta (off label abaixo da faixa da bula).
+  var avisoProp = "";
   if (it.id === "vProp" || it.id === "pProp") {
     var aviso = notaPropofol(P, it.id === "vProp" ? "inducao" : "procedimento");
-    if (aviso) return { kg: "—", dose: "Somente consulta", vol: "—", nota: aviso, dosePartes: ["Somente consulta"], volumePartes: ["—"] };
+    if (aviso) avisoProp = avisoParte(aviso, P.idadeOk === true && P.idadeConfirmada === true && !P.exemplo && Number.isFinite(P.idade) && P.idade < 18 && !incoerencia(P) ? "offlabel" : "aviso");
   }
   var c = doseCalc(it.d, P);
-  var dose = doseTxt(c) + (c.cap ? " (teto)" : "") + (c.minAp ? " (dose mínima)" : "");
+  var dose = doseTxt(c) + (c.minAp ? " (dose mínima)" : "");
   var vol, volumePartes = [];
   if (it.cs) {
     var ps = [];
@@ -3660,7 +3706,7 @@ function calcItem(it) {
     if (c.hi / it.c < 0.2) { var alerta = " (volume pequeno: seringa de 1 mL ou diluir)"; vol += alerta; volumePartes.push(alerta); }
   } else { vol = c.u === "mL" ? doseTxt(c) : "—"; volumePartes.push(resultado(vol)); }
   return { c: c, dose: dose, vol: vol, kg: porKgTxt(it.d, P),
-    dosePartes: [resultado(doseTxt(c)), c.cap ? " (teto)" : "", c.minAp ? " (dose mínima)" : ""], volumePartes: volumePartes };
+    dosePartes: [resultado(doseTxt(c)), c.minAp ? " (dose mínima)" : "", alertaParte(c), avisoProp], volumePartes: volumePartes };
 }
 function resumoPartes(lista, id) {
   var it = achar(lista, id), r = calcItem(it);
@@ -3669,7 +3715,7 @@ function resumoPartes(lista, id) {
 // Dose avulsa: especificação + concentração → "X mg = Y mL".
 function dv(spec, conc, sufixo) {
   var c = doseCalc(spec, P);
-  return [resultado(doseTxt(c)), c.cap ? " (teto)" : "", conc ? [" = ", resultado(volTxt(c, conc))] : "", sufixo ? " " + sufixo : ""];
+  return [resultado(doseTxt(c)), conc ? [" = ", resultado(volTxt(c, conc))] : "", sufixo ? " " + sufixo : "", alertaParte(c)];
 }
 
 function pamPartes(pam) {
@@ -3716,10 +3762,11 @@ function energia() {
     r.c1 = "50–100 J na TSV e no flutter; 100 J na TV com pulso; 120–200 J na fibrilação atrial";
     r.c2 = "Aumentar a cada tentativa, até 200 J bifásico";
   } else {
-    r.d1 = num(Math.min(2 * kg, 200)) + " J (2 J/kg)";
-    r.d2 = num(Math.min(4 * kg, 200)) + " J (4 J/kg); pode subir até " + num(Math.min(10 * kg, 200)) + " J";
-    r.c1 = faixaTxt(Math.min(0.5 * kg, 100), Math.min(kg, 200)) + " J (0,5–1 J/kg)";
-    r.c2 = num(Math.min(2 * kg, 200)) + " J (2 J/kg)";
+    // E7: energia por kg sem corte no teto adulto; o teto vira alerta (energiaPartes).
+    r.d1 = num(2 * kg) + " J (2 J/kg)";
+    r.d2 = num(4 * kg) + " J (4 J/kg); pode subir até " + num(10 * kg) + " J";
+    r.c1 = faixaTxt(0.5 * kg, kg) + " J (0,5–1 J/kg)";
+    r.c2 = num(2 * kg) + " J (2 J/kg)";
   }
   return r;
 }
@@ -3732,10 +3779,11 @@ function energiaPartes(txt, tipo) {
     if (tipo === "c1") return [resultado("50–100 J"), " na TSV e no flutter; ", resultado("100 J"), " na TV com pulso; ", resultado("120–200 J"), " na fibrilação atrial"];
     return ["Aumentar a cada tentativa, até ", resultado("200 J"), " bifásico"];
   }
+  var kg = P.peso, al = tipo === "d1" || tipo === "c2" ? [tetoParte(2 * kg, 200, "J")] : tipo === "d2" ? [tetoParte(4 * kg, 200, "J"), tetoParte(10 * kg, 200, "J")] : [tetoParte(0.5 * kg, 100, "J"), tetoParte(kg, 200, "J")];
   var i = txt.indexOf(" ("), corte = txt.indexOf("; pode subir até ");
-  if (i < 0) return [resultado(txt)];
-  return corte < 0 ? [resultado(txt.slice(0, i)), txt.slice(i)] :
-    [resultado(txt.slice(0, i)), txt.slice(i, corte) + "; pode subir até ", resultado(txt.slice(corte + "; pode subir até ".length))];
+  if (i < 0) return [resultado(txt), al];
+  return corte < 0 ? [resultado(txt.slice(0, i)), txt.slice(i), al] :
+    [resultado(txt.slice(0, i)), txt.slice(i, corte) + "; pode subir até ", resultado(txt.slice(corte + "; pode subir até ".length)), al];
 }
 function cSala() {
   setPartes("sPcr", resumoPartes(CARTA, "adr"));
@@ -3795,12 +3843,12 @@ function infusaoDimensao(inf) {
   return u;
 }
 function infusaoPreparoValido(inf, vol) {
-  return !notaInfusaoPropofol(inf) && !!infusaoDimensao(inf) && Number.isFinite(vol) && vol > 0 &&
+  return !!infusaoDimensao(inf) && Number.isFinite(vol) && vol > 0 &&
     Number.isFinite(inf.q) && inf.q > 0 && Number.isFinite(inf.amp) && inf.amp > 0 &&
     Number.isFinite(inf.q / vol) && inf.q / vol > 0 && inf.q / inf.amp <= vol;
 }
 function porHora(inf, dose) {
-  if (notaInfusaoPropofol(inf) || (inf && inf.n === "Propofol" && dose > 4)) return NaN;
+  // E4/E5: propofol (qualquer idade, inclusive >4 mg/kg/h) e cisatracúrio são calculados; o limite vira alerta.
   var u = infusaoDimensao(inf);
   if (!u || !Number.isFinite(dose) || dose <= 0 || !Number.isFinite(P.peso) || P.peso <= 0) return NaN;
   var x = dose * P.peso, ud = u[1];
@@ -3816,7 +3864,6 @@ function vazao(inf, dose, vol) {
   return Number.isFinite(v) && v > 0 ? v : NaN;
 }
 function concTxt(inf, vol) {
-  if (notaInfusaoPropofol(inf)) return "—";
   var c = inf.q / vol;
   if (inf.uq === "mg" && c < 1) return num(c * 1000) + " mcg/mL";
   return num(c) + " " + inf.uq + "/mL";
@@ -3841,7 +3888,7 @@ var CH_FAIXA = { sep: [10, 20], ana: [10, 20], hipo: [20, 20], card: [5, 10], ne
 function cChoque() {
   var k = $("choqueSel").value, ch = CHOQUES[k], kg = P.peso, fx = CH_FAIXA[k].slice();
   if (ehNeo(P)) { fx[1] = Math.min(fx[1], 10); fx[0] = Math.min(fx[0], fx[1]); }
-  setResultado("chExp", faixaTxt(Math.min(fx[0] * kg, 1000), Math.min(fx[1] * kg, 1000), mlNum) + " mL");
+  setPartes("chExp", [resultado(faixaTxt(fx[0] * kg, fx[1] * kg, mlNum) + " mL"), tetoParte(fx[1] * kg, 1000, "mL")]);
   set("chExpCap", faixaTxt(fx[0], fx[1]) + " mL/kg por alíquota" + (ehNeo(P) ? " (recém-nascido: até 10 mL/kg)" : "") + ", no máximo 1.000 mL por vez. " + ch.ex);
   var lbl, val, cap, lblPartes, capPartes;
   if (!ch.vaso) {
@@ -3851,7 +3898,8 @@ function cChoque() {
     var a = achar(REPERTORIO, "Adrenalina IM (anafilaxia)"), c = doseCalc(a.d, P);
     lbl = "Adrenalina IM, ampola de 1 mg/mL sem diluir";
     val = doseTxt(c) + " = " + volTxt(c, 1);
-    cap = "0,01 mg/kg no vasto lateral da coxa" + (c.cap ? "; teto de 0,5 mg atingido" : "; teto de 0,5 mg") + ". " + ch.vaso.alt;
+    cap = "0,01 mg/kg no vasto lateral da coxa; teto de 0,5 mg. " + ch.vaso.alt;
+    capPartes = [cap, alertaParte(c)];
   } else {
     var vs = ehAdulto(P) && ch.vaso.adulto ? ch.vaso.adulto : ch.vaso;
     var inf = achar(INFUSOES, vs.n), v = vazao(inf, vs.dose, 50);
@@ -3884,7 +3932,7 @@ function cMal() {
   }
   setPartes("mLev", dv({ k: [40, 60], max: 4500 }, 100, "do frasco 100 mg/mL"));
   var fen = doseCalc({ k: 20, max: 1500 }, P), vel = Math.min(P.peso, 50);
-  setPartes("mFen", [resultado(doseTxt(fen)), fen.cap ? " (teto)" : "", " = ", resultado(volTxt(fen, 50)), " da ampola 50 mg/mL, em ", resultado(nf(Math.max(fen.hi / vel, 20), 0) + " min"), " ou mais"]);
+  setPartes("mFen", [resultado(doseTxt(fen)), alertaParte(fen), " = ", resultado(volTxt(fen, 50)), " da ampola 50 mg/mL, em ", resultado(nf(Math.max(fen.hi / vel, 20), 0) + " min"), " ou mais"]);
   setPartes("mVal", [P.idade < 2 ? "Evitar em menores de 2 anos. Se indispensável: " : "", dv({ k: [20, 40], max: 3000 }, 100, "do frasco 100 mg/mL")]);
   setPartes("mFb", dv({ k: [15, 20], max: 1000 }, 100, "da ampola 100 mg/mL"));
   var kg = P.peso;
@@ -3894,12 +3942,12 @@ function cMal() {
 /* ---------- 8. Trauma ---------- */
 function cTrauma() {
   var kg = P.peso;
-  setResultado("trVol", faixaTxt(Math.min(10 * kg, 1000), Math.min(20 * kg, 1000), mlNum) + " mL");
+  setPartes("trVol", [resultado(faixaTxt(10 * kg, 20 * kg, mlNum) + " mL"), tetoParte(20 * kg, 1000, "mL")]);
   setResultado("trTr", 10 * kg >= 300 ? "1–2 unidades" : faixaTxt(10 * kg, 20 * kg, mlNum) + " mL");
-  var at = Math.min(15 * kg, 1000), man = Math.min(2 * kg, 125);
-  setResultado("trTxa", num(at) + " mg");
-  setPartes("trTxaCap", ["Ataque em 10 min: ", resultado(ml(at / 50)), " da ampola 50 mg/mL, diluídos em SF (15 mg/kg, teto de 1 g). Depois ", resultado(num(man) + " mg/h"), " por 8 h (2 mg/kg/h, teto de 125 mg/h)."]);
-  setResultado("trSH", faixaTxt(Math.min(2 * kg, 250), Math.min(5 * kg, 250), mlNum) + " mL");
+  var at = 15 * kg, man = 2 * kg;
+  setPartes("trTxa", [resultado(num(at) + " mg"), tetoParte(at, 1000, "mg")]);
+  setPartes("trTxaCap", ["Ataque em 10 min: ", resultado(ml(at / 50)), " da ampola 50 mg/mL, diluídos em SF (15 mg/kg, teto de 1 g). Depois ", resultado(num(man) + " mg/h"), " por 8 h (2 mg/kg/h, teto de 125 mg/h).", tetoParte(man, 125, "mg/h")]);
+  setPartes("trSH", [resultado(faixaTxt(2 * kg, 5 * kg, mlNum) + " mL"), tetoParte(5 * kg, 250, "mL")]);
   setResultado("trMan", faixaTxt(0.5 * kg, kg) + " g = " + faixaTxt(2.5 * kg, 5 * kg, mlNum) + " mL");
 }
 
@@ -3957,17 +4005,24 @@ function cMetab() {
   setPartes("meTig", ehAdulto(P) ? [resultado("75–100 mL/h"), ", ajustando pela glicemia"] : [resultado(faixaTxt(tig[0] * 0.6 * kg, tig[1] * 0.6 * kg, vazNum) + " mL/h"), " (", resultado(tig[0] + "–" + tig[1] + " mg/kg/min"), ")"]);
   setPartes("meGluc", kg < 25 ? [resultado("0,5 mg"), " (abaixo de 25 kg)"] : [resultado("1 mg"), " (25 kg ou mais)"]);
   setPartes("meCa", resumoPartes(CARTA, "caglu"));
-  var ins = Math.min(0.1 * kg, 10), gl = Math.min(5 * kg, 250);
-  setPartes("meInsK", [resultado(num(ins) + " U"), " de insulina + ", resultado(ml(gl)), " de glicose 10%"]);
+  var ins = 0.1 * kg, gl = 5 * kg;
+  setPartes("meInsK", [resultado(num(ins) + " U"), " de insulina + ", resultado(ml(gl)), " de glicose 10%", tetoParte(ins, 10, "U"), tetoParte(gl, 250, "mL")]);
   setPartes("meSalb", [kg < 25 ? [resultado("2,5 mg"), " = ", resultado("0,5 mL")] : [resultado("5 mg"), " = ", resultado("1 mL")], " da solução 5 mg/mL"]);
-  var k = Math.min(0.5 * kg, 40);
-  setPartes("meK", [resultado(num(k) + " mEq"), " = ", resultado(ml(k / 2.56)), " de KCl 19,1% (ou ", resultado(ml(k / 1.34)), " de KCl 10%), em pelo menos ", resultado(ml(k / 40 * 1000)), " de soro na veia periférica"]);
+  var k = 0.5 * kg;
+  setPartes("meK", [resultado(num(k) + " mEq"), " = ", resultado(ml(k / 2.56)), " de KCl 19,1% (ou ", resultado(ml(k / 1.34)), " de KCl 10%), em pelo menos ", resultado(ml(k / 40 * 1000)), " de soro na veia periférica", tetoParte(k, 40, "mEq")]);
 }
 
 /* ---------- 11. Diluições ---------- */
 // Cisatracúrio contínuo precisa de indicação, população e protocolo validados.
 var NOTA_CIS_INFUSAO = "Cisatracúrio em infusão contínua: somente consulta. A bula do CIS distingue manutenção anestésica pediátrica de UTI adulta. Este módulo não verifica a indicação nem um protocolo de UTIP e não calcula preparo, dose ou vazão. Não use a tabela de vazões da bula para programar a bomba sem conferência independente.";
 function infusaoEmConsulta(inf) { return !!inf && (inf.n === "Cisatracúrio" || !!notaInfusaoPropofol(inf)); }
+// Texto de alerta da infusão "em consulta" (E4): os campos não são mais desativados e a vazão é calculada.
+function alertaInfusao(inf, dose) {
+  var r = [];
+  if (infusaoEmConsulta(inf)) r.push(avisoParte(textoConsultaInfusao(inf).replace(/: somente consulta\./, ".").replace(/ e não calcula preparo, dose ou vazão/, ""), inf.n === "Propofol" && P.idadeOk === true && P.idadeConfirmada === true && !P.exemplo && P.idade < 18 && !incoerencia(P) ? "offlabel" : "aviso"));
+  if (inf && inf.n === "Propofol" && dose > 4 + 1e-9) r.push(dose >= 8 ? { a: "CRÍTICO: " + num(dose) + " mg/kg/h = " + nf(dose / 4, 1) + "× o limite habitual da bula (4 mg/kg/h)", nivel: "critico" } : { a: "acima do teto: 4 mg/kg/h (limite habitual da bula para adulto ventilado na UTI)", nivel: "teto" });
+  return r;
+}
 function textoConsultaInfusao(inf) {
   return inf.n === "Propofol" ? notaInfusaoPropofol(inf) : NOTA_CIS_INFUSAO;
 }
@@ -3989,7 +4044,7 @@ function cDil() {
   }
   corpo("dvRegra", h);
   var inf = infSel(), dose = valorDe("dvDose"), vol = parseFloat($("dvVol").value);
-  var consulta = infusaoEmConsulta(inf), out = $("dvOut").parentNode;
+  var consulta = false, out = $("dvOut").parentNode;
   $("dvDose").disabled = consulta;
   $("dvVol").disabled = consulta;
   $("dvDose").parentNode.hidden = consulta;
@@ -4005,10 +4060,6 @@ function cDil() {
     setResultado("dvOut", "—", false);
     set("dvCap", "Preparo não calculado: confirme o fármaco, as unidades, a concentração de estoque e o volume final, que deve comportar o volume aspirado.");
     out.className = "hero-result crit";
-  } else if (inf.n === "Propofol" && dose > 4) {
-    setResultado("dvOut", "—", false);
-    set("dvCap", "Propofol em adulto ventilado na UTI. A dose informada excede o limite habitual da bula. Sem cálculo automático. Reavalie com a equipe responsável.");
-    out.className = "hero-result crit";
   } else if (!isFinite(dose) || dose <= 0 || !Number.isFinite(vazao(inf, dose, vol))) {
     setResultado("dvOut", "—"); set("dvCap", "Informe peso e dose positivos dentro do intervalo numérico suportado.");
     out.className = "hero-result";
@@ -4019,21 +4070,17 @@ function cDil() {
     if (inf.n === "Propofol") cap += " " + inf.obs;
     if (fora) cap += " ATENÇÃO: dose fora da faixa usual (" + faixaTxt(inf.f[0], inf.f[1]) + " " + inf.un + ").";
     if (v < 0.1) cap += " Vazão abaixo de 0,1 mL/h: usar solução mais diluída ou a regra por peso.";
-    set("dvCap", cap);
-    out.className = fora ? "hero-result crit" : "hero-result";
+    setPartes("dvCap", [cap, alertaInfusao(inf, dose)]);
+    out.className = fora || alertaInfusao(inf, dose).length ? "hero-result crit" : "hero-result";
   }
   h = ""; var g = "";
   for (i = 0; i < INFUSOES.length; i++) {
     var f = INFUSOES[i];
     if (f.n === "Propofol" && $("dvDrug").options) {
-      var opt = $("dvDrug").options[i], rotulo = f.n + (infusaoEmConsulta(f) ? " (somente consulta)" : "");
+      var opt = $("dvDrug").options[i], rotulo = f.n;
       if (opt && opt.textContent !== rotulo) opt.textContent = rotulo;
     }
     if (f.t !== g) { g = f.t; h += tr([{ t: g, span: 7 }], "grp"); }
-    if (infusaoEmConsulta(f)) {
-      h += tr([f.n, "—", "—", "—", "—", "—", textoConsultaInfusao(f)]);
-      continue;
-    }
     if (!infusaoPreparoValido(f, 50) || !infusaoPreparoValido(f, 100)) {
       h += tr([f.n, "—", "—", "—", "—", "—", "Preparo não calculado: unidades ou volume incompatíveis"]);
       continue;
@@ -4041,7 +4088,7 @@ function cDil() {
     h += tr([f.n, num(f.q) + " " + f.uq + " em 50 mL (" + concTxt(f, 50) + ")", preparoTxt(f, 50) + "; " + f.dil,
       faixaTxt(f.f[0], f.f[1]) + " " + f.un,
       K(faixaTxt(vazao(f, f.f[0], 50), vazao(f, f.f[1], 50), vazNum) + " mL/h"),
-      K(faixaTxt(vazao(f, f.f[0], 100), vazao(f, f.f[1], 100), vazNum) + " mL/h"), f.obs]);
+      K(faixaTxt(vazao(f, f.f[0], 100), vazao(f, f.f[1], 100), vazNum) + " mL/h"), infusaoEmConsulta(f) ? T([f.obs, alertaInfusao(f, NaN)]) : f.obs]);
   }
   corpo("dvTable", h);
 }
@@ -4070,7 +4117,7 @@ function calcRep(m, visual) {
       gts.push(gotas + frasco);
     }
   }
-  var condicao = (m.d.per === "dia" ? " por dose" : "") + (c.cap ? " (teto)" : "") + (c.minAp ? " (dose mínima)" : "");
+  var condicao = (m.d.per === "dia" ? " por dose" : "") + (c.minAp ? " (dose mínima)" : "");
   var r = { kg: porKgTxt(m.d, P), dose: doseTxt(c) + condicao,
     vol: vols.length ? vols.join("; ") : "—", gotas: gts.length ? gts.join("; ") : "—", teto: tetoTxt(c), bloq: false };
   if (m.notaApresentacao) {
@@ -4078,7 +4125,7 @@ function calcRep(m, visual) {
     volumePartes.push(volumePartes.length ? " — " : "", m.notaApresentacao);
   }
   if (visual) {
-    r.dosePartes = [resultado(doseTxt(c)), condicao];
+    r.dosePartes = [resultado(doseTxt(c)), condicao, alertaParte(c)];
     r.volumePartes = volumePartes.length ? volumePartes : ["—"];
     r.gotasPartes = gotasPartes.length ? gotasPartes : ["—"];
   }
@@ -4118,8 +4165,7 @@ function atbDose(d) {
     t += " por dose";
     if (c.div > 1) t += " (" + qtdTxt(c.lo * c.div, c.hi * c.div, c.u) + "/dia)";
   } else t += " por dose";
-  if (c.cap) t += ", no teto";
-  return { kg: porKgTxt(d, P), dose: t, teto: tetoTxt(c) };
+  return { kg: porKgTxt(d, P), dose: t, teto: tetoTxt(c), alerta: alertaParte(c) };
 }
 function cAtb() {
   var s = SINDROMES[$("atbSind").value], h = "";
@@ -4142,14 +4188,14 @@ function cAtb() {
           continue;
         }
         var a = atbDose(c.d);
-        partes.push(resultado(a.dose));
+        partes.push(resultado(a.dose), a.alerta);
         ks.push(curto + " " + a.kg); ds.push(curto + ": " + a.dose); ts.push(curto + ": " + a.teto);
       }
       nome = ns.join(" "); kg = ks.join("; "); dose = ds.join("; ");
       teto = ts.join("; ");
       if (!/\d/.test(teto)) teto = "—";
     } else {
-      var b = atbDose(l.d); nome = l.n; kg = b.kg; dose = b.dose; teto = b.teto;
+      var b = atbDose(l.d); nome = l.n; kg = b.kg; dose = b.dose; teto = b.teto; if (b.alerta) partesDose = [resultado(b.dose), b.alerta];
     }
     var cuidadoVia = /\bceftriaxona\b/i.test(nome) ? " Ceftriaxona reconstituída com lidocaína é somente IM, nunca EV. Consulte a bula do produto para preparo." : "";
     h += tr([l.l, nome, kg, partesDose ? T(partesDose) : K(dose), teto, l.int, l.via, l.dur, l.renal, l.esp + cuidadoVia]);
@@ -4160,7 +4206,7 @@ function cAtb() {
 /* ---------- 15. Soroterapia ---------- */
 function cSoro() {
   var kg = P.peso, neo = ehNeo(P);
-  setResultado("soExp", ml(Math.min((neo ? 10 : 20) * kg, 1000)));
+  setPartes("soExp", [resultado(ml((neo ? 10 : 20) * kg)), tetoParte((neo ? 10 : 20) * kg, 1000, "mL")]);
   var d = holliday(kg), bruto = kg <= 10 ? 100 * kg : (kg <= 20 ? 1000 + 50 * (kg - 10) : 1500 + 20 * (kg - 20));
   setResultado("soMan", mlh(d / 24));
   setPartes("soManCap", [resultado(num(d) + " mL/dia"), " por Holliday-Segar" + (bruto > 2400 ? " (teto de 2.400 mL/dia)" : "") + ". ", resultado(gotasMacro(d / 24)), " em macrogotas; ", resultado(gotasMicro(d / 24)), "." + (neo ? " No recém-nascido, usar a taxa hídrica por dia de vida: 60–80 mL/kg/dia no 1º dia, subindo 10–20 mL/kg/dia até 150." : "")]);
@@ -4218,7 +4264,7 @@ function cCorr() {
   var h = "";
   function linha(ion, spec, sol, conc, como, kgTxt) {
     var c = doseCalc(spec, P);
-    h += tr([ion, kgTxt || porKgTxt(spec, P), K(doseTxt(c) + (c.cap ? " (teto)" : "")), sol, K(conc ? volTxt(c, conc) : doseTxt(c)), como]);
+    h += tr([ion, kgTxt || porKgTxt(spec, P), c.alerta ? T([resultado(doseTxt(c)), alertaParte(c)]) : K(doseTxt(c)), sol, K(conc ? volTxt(c, conc) : doseTxt(c)), como]);
   }
   var s3 = doseCalc({ k: [3, 5], max: 150, u: "mL" }, P);
   h += tr(["Sódio (hiponatremia com sintomas graves)", "3–5 mL/kg", K(faixaTxt(s3.lo * 0.513, s3.hi * 0.513) + " mEq"), "NaCl 3% (0,513 mEq/mL)", K(doseTxt(s3)), "Em 10–20 min; pode repetir até 2 vezes, para subir 4–6 mEq/L"]);
@@ -4504,6 +4550,7 @@ var CALCS = [["Painel", cPainel], ["Estabilização", cEstab], ["Sala vermelha",
 window.__erros = [];
 function recalc() {
   var falhas = [];
+  syncAlertas();
   for (var i = 0; i < CALCS.length; i++) {
     try { CALCS[i][1](); } catch (e) { falhas.push(CALCS[i][0]); window.__erros.push(CALCS[i][0] + ": " + (e && e.message)); if (window.console) console.error(CALCS[i][0], e); }
   }
@@ -4628,17 +4675,17 @@ function limpa(s) { return String(s).replace(/\s+/g, " ").replace(/^ | $/g, "");
 function bloco(el, out) {
   if (el.nodeType !== 1) return;
   var cl = " " + (el.getAttribute("class") || "") + " ", tag = el.tagName;
-  if (cl.indexOf(" no-print ") >= 0 || cl.indexOf(" pn ") >= 0 || cl.indexOf(" so-leitor ") >= 0 || el.hasAttribute("hidden") || tag === "BUTTON" || tag === "IMG" || tag === "SCRIPT") return;
+  if (cl.indexOf(" no-print ") >= 0 || cl.indexOf(" alerta-dose ") >= 0 || cl.indexOf(" pn ") >= 0 || cl.indexOf(" so-leitor ") >= 0 || el.hasAttribute("hidden") || tag === "BUTTON" || tag === "IMG" || tag === "SCRIPT") return;
   var i;
   if (tag === "H1") { out.push(limpa(el.textContent)); return; }
   if (tag === "H3" || tag === "H4") { out.push(""); out.push(limpa(el.textContent)); return; }
   if (tag === "TABLE") {
-    cada(el.rows, function (r) { var c = []; cada(r.cells, function (x) { c.push(limpa(x.textContent)); }); out.push(c.join(" | ")); });
+    cada(el.rows, function (r) { var c = []; cada(r.cells, function (x) { c.push(limpa(txtSemAlerta(x))); }); out.push(c.join(" | ")); });
     return;
   }
-  if (cl.indexOf(" kv ") >= 0) { out.push(limpa(el.children[0].textContent) + ": " + limpa(el.children[el.children.length - 1].textContent)); return; }
+  if (cl.indexOf(" kv ") >= 0) { out.push(limpa(txtSemAlerta(el.children[0])) + ": " + limpa(txtSemAlerta(el.children[el.children.length - 1]))); return; }
   if (cl.indexOf(" hero-result ") >= 0) {
-    var p = []; cada(el.children, function (c) { var t = limpa(c.textContent); if (t) p.push(t); });
+    var p = []; cada(el.children, function (c) { var t = limpa(txtSemAlerta(c)); if (t) p.push(t); });
     out.push(p[0] + ": " + p.slice(1).join(". ")); return;
   }
   if (cl.indexOf(" copybox ") >= 0) { out.push(el.textContent); return; }
@@ -4655,10 +4702,10 @@ function bloco(el, out) {
     out.push("Marcados: " + (m.length ? m.join("; ") : "nenhum")); return;
   }
   if (tag === "TEXTAREA") { out.push(el.value); return; }
-  if (tag === "LI") { out.push("- " + limpa(el.textContent)); return; }
-  if (tag === "DT") { out.push(limpa(el.textContent) + ": " + (el.nextElementSibling ? limpa(el.nextElementSibling.textContent) : "")); return; }
+  if (tag === "LI") { out.push("- " + limpa(txtSemAlerta(el))); return; }
+  if (tag === "DT") { out.push(limpa(txtSemAlerta(el)) + ": " + (el.nextElementSibling ? limpa(txtSemAlerta(el.nextElementSibling)) : "")); return; }
   if (tag === "DD") return;
-  if (tag === "P") { var t2 = limpa(el.textContent); if (t2 && t2 !== "—") out.push(t2); return; }
+  if (tag === "P") { var t2 = limpa(txtSemAlerta(el)); if (t2 && t2 !== "—") out.push(t2); return; }
   for (i = 0; i < el.children.length; i++) bloco(el.children[i], out);
 }
 function textoDaAba(id) {

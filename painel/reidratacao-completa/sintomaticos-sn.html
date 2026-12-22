@@ -38,6 +38,7 @@ h1{font-size:clamp(28px,4.6vw,44px);line-height:1.03;margin:7px 0 8px}.lead{max-
 .blocked{color:#8a2c2c;font-weight:850}.fixed{color:var(--danger);font-weight:950}
 footer{border-top:1px solid var(--line);padding:18px 0 30px;color:var(--muted);font-size:11px}
 @media(max-width:760px){.grid{grid-template-columns:1fr}.med[open]{grid-column:auto}.controls,.controls.three,.patient-fields{grid-template-columns:1fr}.med summary{font-size:15px}.admin{font-size:18px}}
+.alerta-dose{color:#e5484d;font-weight:600;font-size:.9rem;margin:.35rem 0}.alerta-dose p{margin:.15rem 0}.alerta-dose .critico{font-weight:800}@media print{.alerta-dose,[data-ivac-alerta]{display:none!important}}
 </style>
 <meta name="disable-service-worker" content="true">
 <meta name="disable-service-worker" content="true">
@@ -158,6 +159,20 @@ function cardHtml(m){
 
 $('#cards').innerHTML=MEDS.map(cardHtml).join('');
 
+// Alertas de dose só na tela: linha "Alertas" do /ivac-aparencia.js (nunca entram em cópia, impressão ou receita).
+const ivacAvisos=(()=>{const ativos=new Map(),pend=new Map();
+ const reg=(A,id,nivel,texto,item)=>A.aviso({id,nivel,texto,item})||(nivel!=='teto'&&nivel!=='critico'&&nivel!=='offlabel'?A.aviso({id,nivel:'teto',texto,item}):null);
+ const aplicar=(chave,lista,item='')=>{const A=globalThis.__ivacAparencia;if(!A?.aviso){if(lista&&lista.length)pend.set(chave,[lista,item]);else pend.delete(chave);return;}
+  for(const id of ativos.get(chave)||[])A.limparAviso?.(id);ativos.delete(chave);const ids=[];
+  (lista||[]).forEach((a,i)=>{const id=reg(A,chave+'#'+i,String(a.nivel||'aviso'),a.texto,item);if(id)ids.push(id);});if(ids.length)ativos.set(chave,ids);};
+ aplicar.limpar=(prefixo='')=>{for(const k of new Set([...ativos.keys(),...pend.keys()]))if(k.startsWith(prefixo))aplicar(k,[]);};
+ globalThis.addEventListener?.('load',()=>{for(const [k,[l,i]] of [...pend])aplicar(k,l,i);pend.clear();});
+ return aplicar;})();
+// R6: alertas do card (só na tela; fora da impressão) e na linha "Alertas".
+function setAlert(card,list){let el=card.querySelector('.alerta-dose');
+ if(!el){el=document.createElement('div');el.className='alerta-dose';el.setAttribute('data-ivac-alerta','');el.setAttribute('role','note');card.querySelector('.result').insertBefore(el,card.querySelector('.note'));}
+ el.replaceChildren(...list.map(a=>{const p=document.createElement('p');p.textContent=a.texto;if(a.nivel==='critico')p.className='critico';return p;}));el.hidden=!list.length;
+ ivacAvisos('sn-'+card.dataset.med,list,card.querySelector('summary span')?.textContent||'');}
 function setNote(card,text){
  const el=card.querySelector('.note'); if(text){el.hidden=false;el.textContent=text;}else{el.hidden=true;el.textContent='';}
 }
@@ -205,25 +220,27 @@ function renderDipBula(card,w,kind){
  setNote(card,'');
 }
 
-function renderCard(card,m,w,age){
+function renderCard(card,m,w,age){const al=[];renderCardCore(card,m,w,age,(texto,nivel='aviso')=>al.push({nivel,texto}));setAlert(card,al);}
+function renderCardCore(card,m,w,age,warn){
  const p=currentP(card,m),mgEl=card.querySelector('.mg'),admin=card.querySelector('.admin'),formula=card.querySelector('.formula'),max=card.querySelector('.max');
  admin.innerHTML='';formula.textContent='';max.textContent='';setNote(card,'');
  if(!Number.isFinite(w)||w<=0){clearResult(card);return;}
  if(age!==null&&(!Number.isFinite(age)||age<0)){clearResult(card,'Idade inválida.');return;}
- if(m.id==='dip'&&(age===null||age<3||w<5)){clearResult(card,age===null?'Informe a idade para dipirona.':'Dipirona contraindicada abaixo de 3 meses ou 5 kg.');return;}
+ if(m.id==='dip'&&(age===null||age<3||w<5))warn(age===null?'Idade não informada para dipirona.':'Dipirona contraindicada abaixo de 3 meses ou 5 kg.');
 
  if(p.mode==='dipSolution'){renderDipBula(card,w,'solution');return;}
  if(p.mode==='dipDrops'){renderDipBula(card,w,'drops');return;}
 
  if(p.mode==='dipSupp'){
-   if(age===null){clearResult(card,'Informe a idade para esta apresentação.');return;}
-   if(age>=48&&age<180&&w>16){mgEl.textContent='Bula pediátrica: 4–14 anos e >16 kg';admin.innerHTML=red('1 supositório de 300 mg por dose');formula.textContent='Apresentação fixa; até 4 administrações/dia conforme bula.';}
-   else{clearResult(card,'Fora dos critérios pediátricos desta apresentação.');setNote(card,'Supositório 300 mg: indicado na bula para 4–14 anos e peso >16 kg.');}
+   if(age===null)warn('Idade não informada para esta apresentação.');
+   else if(!(age>=48&&age<180&&w>16))warn('Fora dos critérios pediátricos desta apresentação. Supositório 300 mg: indicado na bula para 4–14 anos e peso >16 kg.');
+   mgEl.textContent='Bula pediátrica: 4–14 anos e >16 kg';admin.innerHTML=red('1 supositório de 300 mg por dose');formula.textContent='Apresentação fixa; até 4 administrações/dia conforme bula.';
    return;
  }
 
  if(p.mode==='ageBlocked'){
-   if(age!==null&&age>=p.minAge){mgEl.textContent='Apresentação etária habilitada, sem cálculo pediátrico por peso.';admin.textContent='Consultar posologia fixa da apresentação.';}else{clearResult(card,'Cálculo ponderal bloqueado para esta apresentação.');}
+   if(!(age!==null&&age>=p.minAge))warn(age===null?'Idade não informada para esta apresentação.':'Abaixo da idade indicada para esta apresentação.');
+   mgEl.textContent='Apresentação etária habilitada, sem cálculo pediátrico por peso.';admin.textContent='Consultar posologia fixa da apresentação.';
    setNote(card,p.note);return;
  }
 
@@ -232,7 +249,7 @@ function renderCard(card,m,w,age){
    setNote(card,'Não transferir o teto de Ibuvix gotas para outra apresentação. Confirmar produto, idade, indicação e dose máxima específica.');return;
  }
  if(p.mode==='dipInjection'){
-   if(p.route==='EV'&&(age<12||w<9)){clearResult(card,'Via EV contraindicada abaixo de 1 ano ou 9 kg.');setNote(card,'Entre 3–11 meses, somente IM conforme bula; selecionar a via correta.');return;}
+   if(p.route==='EV'&&(age<12||w<9))warn('Via EV contraindicada abaixo de 1 ano ou 9 kg. Entre 3–11 meses, somente IM conforme bula.');
    const row=[[5,8,.1,.2],[9,15,.2,.5],[16,23,.3,.8],[24,30,.4,1],[31,45,.5,1.5],[46,53,.8,1.8]].find(r=>w>=r[0]&&w<=r[1]);
    if(!row){clearResult(card,'Peso fora de faixa pediátrica explicitamente tabelada nesta bula.');setNote(card,'Não arredondar o peso para enquadrar em uma faixa. Validar a prescrição, inclusive adolescentes/adultos.');return;}
    mgEl.textContent='Faixa por administração '+p.route+': '+fmt(row[2]*500)+'–'+fmt(row[3]*500)+' mg';
@@ -242,20 +259,20 @@ function renderCard(card,m,w,age){
    setNote(card,p.route==='EV'?'Administrar muito lentamente (não exceder 1 mL/min), paciente deitado, com supervisão e monitorização de pressão arterial; risco de hipotensão/anafilaxia.':'Uso intramuscular por profissional habilitado; não extrapolar esta faixa para EV em lactentes.');return;
  }
  if(p.mode==='weight'||p.mode==='weightAge'||p.mode==='weightDropsAge'){
-   if(p.minAge!==undefined&&(age===null||age<p.minAge)){clearResult(card,age===null?'Informe a idade para esta apresentação.':'Apresentação contraindicada abaixo da idade mínima.');setNote(card,'Idade mínima desta apresentação: '+p.minAge+' meses.');return;}
+   if(p.minAge!==undefined&&(age===null||age<p.minAge))warn((age===null?'Idade não informada para esta apresentação.':'Apresentação contraindicada abaixo da idade mínima.')+' Idade mínima desta apresentação: '+p.minAge+' meses.');
    const d=Number(card.querySelector('.dose').value),raw=w*d,mg=m.id==='ibu'?Math.min(raw,200):raw;mgEl.textContent=fmt(d,2)+' mg/kg × '+fmt(w,3)+' kg = '+fmt(raw,3)+' mg calculados; dose por tomada '+fmt(mg,3)+' mg'+(mg<raw?' (limitada ao teto de 200 mg)':'');
-   if(m.id==='para'&&mg>1000){clearResult(card,'Cálculo ponderal acima de 1 g: não extrapolar a posologia pediátrica.');setNote(card,'Peso elevado exige protocolo e apresentação validados; este módulo não autoriza a dose ponderal calculada.');return;}
+   if(m.id==='para'&&mg>1000)warn(mg>=2000?'CRÍTICO: '+fmt(mg/w,2)+' mg/kg/dose = '+(mg/1000).toLocaleString('pt-BR',{minimumFractionDigits:1,maximumFractionDigits:1})+'× o máximo (1.000 mg por tomada)':'Acima do teto: 1.000 mg por tomada (calculado '+fmt(mg,1)+' mg). Peso elevado exige protocolo e apresentação validados.',mg>=2000?'critico':'teto');
    if(p.mode==='weightDropsAge')calcDrops(card,mg,p.conc,p.dpm);else calcLiquid(card,mg,p.conc);
    if(p.interval)formula.textContent+=' • tomada única; sem repetição automática.';
    if(p.maxMgKgDay)max.textContent='Máximo: '+fmt(p.maxMgKgDay,0)+' mg/kg/dia = '+fmt(w*p.maxMgKgDay,1)+' mg/dia.';
    if(p.maxAbsDaily)max.textContent='Máximo absoluto: '+fmt(p.maxAbsDaily,0)+' mg/dia.';
    if(m.id==='ibu'){
-     if(age>=144){clearResult(card,'Regime de gotas pediátricas: usar posologia específica para ≥12 anos.');return;}
+     if(age>=144)warn('Regime de gotas pediátricas: usar posologia específica para ≥12 anos.');
      max.textContent='Ibuvix: limite por tomada 200 mg; resultado limitado quando necessário. Repetição: 6–8 h, até 4 doses; máximo 800 mg/24 h (e 40 mg/kg/dia), não uma dose única.';
      setNote(card,'Não usar em suspeita de dengue; avaliar desidratação/risco renal e evitar associação com outros anti-inflamatórios. Gotas fracionárias são equivalência matemática, não arredondar para cima.');
    }
    if(m.id==='para'){
-     if(age===null||age>=144){clearResult(card,age===null?'Informe a idade para a suspensão pediátrica.':'Suspensão pediátrica: posologia para menores de 12 anos; validar apresentação para adolescentes.');return;}
+     if(age===null||age>=144)warn(age===null?'Idade não informada para a suspensão pediátrica.':'Suspensão pediátrica: posologia para menores de 12 anos; validar apresentação para adolescentes.');
      max.textContent='Limite por tomada: 15 mg/kg. Repetição (não autorizada aqui): 4–6 h, até 5 doses/24 h; máximo '+fmt(Math.min(w*75,4000),1)+' mg/24 h somando todas as vias.';
      setNote(card,'Abaixo de 2 anos ou 11 kg: avaliação médica antes do uso. Não associar outro produto com paracetamol; doença hepática exige avaliação.');
    }
@@ -263,8 +280,8 @@ function renderCard(card,m,w,age){
  }
 
  if(p.mode==='paraDrops'){
-   if(age===null){clearResult(card,'Informe a idade para paracetamol gotas.');return;}
-   if(age>=144){clearResult(card,'O regime pediátrico de gotas deste módulo é para menores de 12 anos.');return;}
+   if(age===null)warn('Idade não informada para paracetamol gotas.');
+   if(age>=144)warn('O regime pediátrico de gotas deste módulo é para menores de 12 anos.');
    if(age<24||w<11)setNote(card,'Para crianças <2 anos ou <11 kg, a bula orienta avaliação médica.');
    const drops=Math.min(w,35),mlLow=drops/16,mlHigh=drops/14,mgLow=mlLow*200,mgHigh=mlHigh*200;
    mgEl.textContent='Bula TYLENOL: 1 gota/kg por dose, máximo 35 gotas';
@@ -275,8 +292,8 @@ function renderCard(card,m,w,age){
  }
 
  if(p.mode==='paraIV'){
-   if(age===null){clearResult(card,'Informe a idade para esta apresentação EV.');return;}
-   if(age<=144||w<=33){clearResult(card,'Bolsa de 100 mL: cálculo restrito à bula para >12 anos e >33 kg.');setNote(card,'Não extrapolar esta apresentação para lactentes ou crianças menores. Outras apresentações/protocolos precisam de validação própria.');return;}
+   if(age===null)warn('Idade não informada para esta apresentação EV.');
+   if((age!==null&&age<=144)||w<=33)warn('Bolsa de 100 mL: bula para >12 anos e >33 kg. Não extrapolar esta apresentação para lactentes ou crianças menores.');
    const mg=w<=50?w*15:1000,dayMax=w<=50?Math.min(w*60,3000):4000;
    mgEl.textContent='Limite por administração: '+fmt(mg,2)+' mg'+(w<=50?' (15 mg/kg)':' (1 g)');
    calcLiquid(card,mg,10);
@@ -296,8 +313,8 @@ function renderCard(card,m,w,age){
  }
 
  if(p.mode==='cetoDrops'){
-   if(age===null){clearResult(card,'Informe a idade para cetoprofeno gotas.');return;}
-   if(age<=12){clearResult(card,'Esta bula orienta uso pediátrico acima de 1 ano.');return;}
+   if(age===null)warn('Idade não informada para cetoprofeno gotas.');
+   else if(age<=12)warn('Esta bula orienta uso pediátrico acima de 1 ano.');
    if(age>=144&&age<216){clearResult(card,'Faixa de 12–17 anos: posologia não automatizada nesta bula.');setNote(card,'A bula distingue crianças 7–11 anos de adultos, sem definir a transição. Validar prescrição e produto; não prolongar 1 mg/kg automaticamente.');return;}
    const mg=age>=216?50:age>=84?25:w;
    mgEl.textContent='Dose da bula por administração: '+fmt(mg,2)+' mg'+(age<84?' (1 mg/kg)':' (dose fixa)');
@@ -311,14 +328,14 @@ function renderCard(card,m,w,age){
    if(p.mode==='ondaDrops'){clearResult(card,'Concentração mantida, sem cálculo de gotas até validar produto e gotejador.');setNote(card,'Não existe fator universal de 20 gotas/mL para ondansetrona. Confirmar bula específica; usar apresentação validada.');return;}
    const ind=card.querySelector('.indication').value;
    let doseMg=null;
-   if(age===null||age<6){clearResult(card,age===null?'Informe a idade para esta indicação.':'Esquema não calculado abaixo de 6 meses.');return;}
+   if(age===null||age<6)warn(age===null?'Idade não informada para esta indicação.':'Abaixo de 6 meses: fora da faixa do esquema (bula a partir de 6 meses).');
    if(ind==='gea'){
-     if(!p.oral){clearResult(card,'Gastroenterite: somente via oral neste esquema.');return;}
+     if(!p.oral)warn('Gastroenterite: somente via oral neste esquema.');
      doseMg=Math.min(w*0.15,8);
      mgEl.textContent='GEA: dose oral única 0,15 mg/kg, limitada a 8 mg = '+fmt(doseMg,3)+' mg';
      max.textContent='Não repetir. CPS: ≥6 meses, vômitos com desidratação leve/moderada ou falha da reidratação oral; iniciar SRO 15–30 minutos depois. Não usar rotineiramente quando diarreia moderada/grave predomina.';
    }else{
-     if(p.oral){clearResult(card,'Este regime de quimioterapia é EV; não converter para VO.');return;}
+     if(p.oral)warn('Este regime de quimioterapia é EV; não converter para VO.');
      doseMg=Math.min(w*0.15,16);
      mgEl.textContent='Quimioterapia: dose EV inicial 0,15 mg/kg, limitada a 16 mg = '+fmt(doseMg,3)+' mg';
      max.textContent='Bula FDA, ≥6 meses: diluir e infundir em 15 minutos, 30 minutos antes da quimioterapia. O esquema completo é especializado; doses posteriores de 4 e 8 h NÃO são autorizadas por este cálculo.';
@@ -340,12 +357,17 @@ function renderCard(card,m,w,age){
 
 function renderAll(){
  const w=getW(),age=getAge();
- const problem=(!Number.isFinite(w)||age===null)?'Informe o peso em kg e a idade em anos para conferir os dados.':
-   typeof Hydration==='undefined'||typeof Hydration.patientWeightIssue!=='function'?'Conferência indisponível. Atualize a página antes de calcular.':
-   Hydration.patientWeightIssue(w,age);
+ // R1: só peso ausente/inválido impede o cálculo; idade ausente e peso fora da faixa para a idade viram alerta.
+ const engine=typeof Hydration!=='undefined'&&typeof Hydration.patientWeightIssue==='function';
+ const problem=!Number.isFinite(w)?'Informe o peso em kg e a idade em anos para conferir os dados.':
+   !engine?'Conferência indisponível. Atualize a página antes de calcular.':
+   (Hydration.patientInputError?Hydration.patientInputError(w,age):'');
+ const soft=problem?'':age===null?'Idade não informada: confira a idade para cada apresentação.':Hydration.patientWeightIssue(w,age);
  $('#status').textContent=problem||'Cálculos ativos para '+fmt(w,3)+' kg • '+fmt(age,3)+' meses.';
+ {let el=document.getElementById('status-alerta');if(!el){el=document.createElement('div');el.id='status-alerta';el.className='alerta-dose';el.setAttribute('data-ivac-alerta','');el.setAttribute('role','note');$('#status').after(el);}
+  el.textContent=soft||'';el.hidden=!soft;ivacAvisos('sn-paciente',soft?[{nivel:'aviso',texto:soft}]:[],'Paciente');}
  document.querySelectorAll('.med').forEach(card=>{
-  if(problem){clearResult(card,problem);setNote(card,'');return;}
+  if(problem){clearResult(card,problem);setNote(card,'');setAlert(card,[]);return;}
   const m=MEDS.find(x=>x.id===card.dataset.med);renderCard(card,m,w,age);
  });
 }

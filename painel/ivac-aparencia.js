@@ -569,7 +569,7 @@ a{color:#000!important;text-decoration:none!important}a[href]::after{content:non
        - <span data-ivac-validacao ... data-ivac-risco="teto|critico" data-ivac-risco-texto="..."></span>
        - qualquer elemento com data-ivac-aviso="teto|critico|offlabel" (+ data-ivac-aviso-texto, data-ivac-item)
        - __ivacAparencia.aviso({id, nivel, texto, item}) e __ivacAparencia.limparAviso(id) */
-  const NIVEIS = { critico: { rotulo: "CRÍTICO", cor: "#b00020", ordem: 0 }, teto: { rotulo: "ACIMA DO MÁXIMO", cor: "#8a4b00", ordem: 1 }, offlabel: { rotulo: "off label", cor: "#b00020", ordem: 2 } };
+  const NIVEIS = { critico: { rotulo: "CRÍTICO", cor: "#b00020", ordem: 0 }, teto: { rotulo: "ACIMA DO MÁXIMO", cor: "#8a4b00", ordem: 1 }, aviso: { rotulo: "ATENÇÃO", cor: "#8a4b00", ordem: 1 }, offlabel: { rotulo: "off label", cor: "#b00020", ordem: 2 } };
   const avisos = new Map();
   let janela = null, janelaAberta = false, seqAviso = 0;
   function nomeDoItem(el) {

@@ -23,3 +23,6 @@
 @media(max-width:760px){#consulta{padding:18px}#consulta .consulta-form{grid-template-columns:1fr}#consulta .consulta-shortcuts{max-height:220px;overflow:auto}#consulta .consulta-shortcuts button{width:100%}}
 
 .copy-ready-block{margin-top:18px;min-width:0}.copy-ready-block pre{white-space:pre-wrap;overflow-wrap:anywhere;font:inherit;line-height:1.55;border:1px solid var(--line);border-radius:8px;background:var(--paper);padding:14px;max-width:100%}.copy-ready-block [role="status"]{display:block;margin-top:8px;color:var(--muted);font-size:12px}
+/* Alertas: só na tela, nunca na impressão (pedido do médico, 22/12/2026). */
+.alerta-dose{color:#e5484d;font-weight:600}
+@media print{.alerta-dose,[data-ivac-alerta]{display:none!important}}

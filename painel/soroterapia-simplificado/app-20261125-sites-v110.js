@@ -38,6 +38,17 @@ function emptyResult(title, description) {
 function errorResult(errors) {
   return '<div class="error-result" role="alert"><h3>Revise os valores informados</h3>' + errors.map(e => '<p>' + esc(e) + '</p>').join('') + '</div>';
 }
+// Alertas de dose só na tela: linha "Alertas" do /ivac-aparencia.js (nunca entram em cópia, impressão ou receita).
+const ivacAvisos=(()=>{const ativos=new Map(),pend=new Map();
+ const reg=(A,id,nivel,texto,item)=>A.aviso({id,nivel,texto,item})||(nivel!=='teto'&&nivel!=='critico'&&nivel!=='offlabel'?A.aviso({id,nivel:'teto',texto,item}):null);
+ const aplicar=(chave,lista,item='')=>{const A=globalThis.__ivacAparencia;if(!A?.aviso){if(lista&&lista.length)pend.set(chave,[lista,item]);else pend.delete(chave);return;}
+  for(const id of ativos.get(chave)||[])A.limparAviso?.(id);ativos.delete(chave);const ids=[];
+  (lista||[]).forEach((a,i)=>{const id=reg(A,chave+'#'+i,String(a.nivel||'aviso'),a.texto,item);if(id)ids.push(id);});if(ids.length)ativos.set(chave,ids);};
+ aplicar.limpar=(prefixo='')=>{for(const k of new Set([...ativos.keys(),...pend.keys()]))if(k.startsWith(prefixo))aplicar(k,[]);};
+ globalThis.addEventListener?.('load',()=>{for(const [k,[l,i]] of [...pend])aplicar(k,l,i);pend.clear();});
+ return aplicar;})();
+// Alertas (S1–S3): bloco só na tela (fora da cópia e da impressão) + linha "Alertas".
+function alertBlock(key, list, item) { ivacAvisos(key, list || [], item); return list && list.length ? '<div class="alerta-dose" data-ivac-alerta role="note">' + list.map(a => '<p' + (a.nivel === 'critico' ? ' class="critico"' : '') + '>' + esc(a.texto) + '</p>').join('') + '</div>' : ''; }
 function notices(warnings) {
   return warnings?.length ? '<div class="warning-list">' + warnings.map(w => '<p>' + esc(w) + '</p>').join('') + '</div>' : '';
 }
@@ -101,7 +112,7 @@ function maintenanceCalculation(r) {
   return 'CÁLCULO DE SOROTERAPIA — apoio à decisão\nPeso: ' + f(r.weight) + ' kg; ' + ageText('m') + '.\nHolliday–Segar: ' + f(r.basalMlDay) + ' mL/24 h. Meta escolhida: ' + f(r.targetMlDay) + ' mL/24 h (' + f(r.percentage) + '%).\nOutros aportes: ' + f(r.otherInputsMl) + ' mL/24 h. Residual IV: ' + f(r.ivMlDay) + ' mL/24 h. Vazão média de referência: ' + f(r.flowMlHourRounded) + ' mL/h. Soma de vazão × tempo das etapas programadas: ' + f(maintenanceProgrammedVolume(r), 3) + ' mL.\n' + componentLine(r.components) + '.\nNa ' + f(r.final.sodiumMeqL) + ' mEq/L; K ' + f(r.final.potassiumMeqL) + ' mEq/L; Cl ' + f(r.final.chlorideMeqL) + ' mEq/L; glicose ' + f(r.final.glucosePercent, 3) + '%; TIG média nas etapas programadas ' + f(maintenanceProgrammedGir(r), 3) + ' mg/kg/min.\nK: ' + f(r.final.potassiumMeqKgDay, 3) + ' mEq/kg/dia e ' + f(r.final.potassiumMeqKgHour, 4) + ' mEq/kg/h.\n' + (r.eligibility.eligible ? 'Revisões clínicas e de preparo declaradas pelo profissional; realizar dupla checagem humana antes da administração.' : 'Cálculo isolado. Conferências necessárias: ' + r.eligibility.reasons.join(' ')) + (r.warnings.length ? '\nObservações: ' + r.warnings.join(' ') : '');
 }
 function renderMaintenance() {
-  syncMaintenanceFields();
+  syncMaintenanceFields(); ivacAvisos('soro-m', []);
   if (!$('m-weight').value.trim()) {
     maintenanceResult = null;
     $('maintenance-result').innerHTML = emptyResult('Comece pelo peso', 'Informe os dados ao lado. O preparo e a velocidade de infusão aparecem aqui, sem usar um paciente de exemplo.');
@@ -114,13 +125,13 @@ function renderMaintenance() {
   const rx = eligible ? maintenancePrescription(r) : '';
   const componentsEquation = r.components.map(c => f(c.volumeMl)).join(' + ') + ' = ' + f(r.volumeMl) + ' mL';
   const stageContent = r.stages.length > 1 ? '<details class="result-details" id="stage-details"><summary>' + r.stages.length + ' etapas · ver preparo de cada bolsa</summary>' + r.stages.map(s => '<div class="stage-card"><h4>Etapa ' + s.index + ' · ' + f(s.volumeMl) + ' mL / ' + f(s.durationHours, 3) + ' h</h4><p>' + esc(componentLine(s.components)) + '.</p><p>BIC: ' + f(s.flowMlHourRounded) + ' mL/h. Na ' + f(s.final.sodiumMeqL, 3) + ' mEq/L; K ' + f(s.final.potassiumMeqL, 3) + ' mEq/L (' + f(s.potassiumMeqHourProgrammed, 5) + ' mEq/h na vazão programada)' + (s.final.potassiumMeqL > 40.1 || s.potassiumMeqHourProgrammed > 10.01 ? ' · acima da trava de rotina do módulo' : '') + '; glicose ' + f(s.final.glucosePercent, 3) + '%; TIG ' + f(s.effectiveGir, 3) + ' mg/kg/min.</p></div>').join('') + '<p>A última etapa absorve as diferenças de arredondamento. Conferir cada bolsa e o volume programado.</p></details>' : '';
-  const statusText = eligible ? 'Cálculo e fechamento conferidos. Revisões clínicas e de preparo registradas pelo profissional.' : 'Cálculo disponível. Para gerar a prescrição: ' + r.eligibility.reasons.join(' ');
+  const statusText = eligible ? 'Cálculo e fechamento conferidos.' + (r.reviewsRegistered ? ' Revisões clínicas e de preparo registradas pelo profissional.' : '') : 'Cálculo disponível. Para gerar a prescrição: ' + r.eligibility.reasons.join(' ');
   $('maintenance-result').innerHTML = (exampleActive ? '<div class="example-flag">EXEMPLO DEMONSTRATIVO · não representa um paciente avaliado.</div>' : '') +
     '<article class="result-card"><div class="result-hero"><div class="result-topline"><span>RESULTADO / MANUTENÇÃO</span><span class="result-status">CÁLCULO MATEMÁTICO</span></div><div class="metric-main"><span class="value" id="m-rate-value">' + f(r.flowMlHourRounded) + '</span><span class="unit">mL/h</span></div><p class="metric-caption">' + (r.stages.length > 1 ? 'Velocidade média de referência; conferir BIC de cada etapa' : 'Velocidade para bomba de infusão contínua') + '</p><div class="hero-grid"><div><span>VOLUME IV / 24 H</span><div>' + f(r.ivMlDay) + ' <small>mL</small></div></div><div><span>META HÍDRICA / BASAL</span><div>' + f(r.percentage) + '<small>% de ' + f(r.basalMlDay) + ' mL</small></div></div></div></div>' +
     '<div class="result-body"><h3>Composição em 24 horas<span>' + f(r.weight) + ' kg · ' + esc(ageText('m')) + '</span></h3>' + compositionTable(r.components, r.volumeMl) +
     '<div class="metrics-grid">' + metric('SÓDIO FINAL', r.final.sodiumMeqL, 'mEq/L', r.final.sodiumMeqL < 130.5 || r.final.sodiumMeqL > 154.5) + metric('POTÁSSIO FINAL', r.final.potassiumMeqL, 'mEq/L', r.final.potassiumMeqL > 40.1) + metric(r.stages.length > 1 ? 'TIG MÉDIA DAS ETAPAS' : 'TIG EFETIVA', maintenanceProgrammedGir(r), 'mg/kg/min', false, 3) + '</div>' +
     '<p class="result-note">Glicose final: ' + f(r.final.glucosePercent, 3) + '% · Cl: ' + f(r.final.chlorideMeqL) + ' mEq/L. O sódio e a glicose já presentes na base estão incluídos. Volume dos aditivos descontado da base.</p>' +
-    notices(r.warnings) + '<div class="status-line' + (eligible ? '' : ' pending') + '">' + esc(statusText) + '</div>' + stageContent +
+    notices(r.warnings) + alertBlock('soro-m', r.eligibility.alerts, 'Manutenção') + '<div class="status-line' + (eligible ? '' : ' pending') + '">' + esc(statusText) + '</div>' + stageContent +
     '<details class="result-details"><summary>Cálculo aberto e checagem reversa</summary><p>Basal: ' + f(r.basalMlDay) + ' mL/24 h → meta ' + f(r.targetMlDay) + ' mL − outros aportes ' + f(r.otherInputsMl) + ' mL = ' + f(r.ivMlDay) + ' mL/24 h.<br>' + f(r.volumeMl) + ' ÷ 24 = ' + f(r.flowMlHour, 5) + ' mL/h.<br>Componentes: ' + componentsEquation + '.</p><div class="reverse-grid"><div>Na total<span>' + f(r.final.sodiumMeq, 3) + ' mEq</span></div><div>Na por peso<span>' + f(r.final.sodiumMeqKgDay, 3) + ' mEq/kg/dia</span></div><div>K total<span>' + f(r.final.potassiumMeq, 3) + ' mEq</span></div><div>K por peso<span>' + f(r.final.potassiumMeqKgDay, 3) + ' mEq/kg/dia</span></div><div>Velocidade de K<span>' + f(r.final.potassiumMeqKgHour, 4) + ' mEq/kg/h</span></div><div>Glicose total<span>' + f(r.final.glucoseGrams, 3) + ' g</span></div></div><p>TIG = ' + f(r.final.glucoseMgMl, 4) + ' mg/mL × ' + f(r.flowMlHourRounded) + ' mL/h ÷ (' + f(r.weight) + ' kg × 60) = ' + f(r.effectiveGir ?? r.final.gir, 4) + ' mg/kg/min (conferência pela vazão média global). ' + (r.stages.length > 1 ? 'A TIG individual considera a composição e a vazão próprias de cada bolsa; sua média temporal é ' + f(maintenanceProgrammedGir(r), 4) + ' mg/kg/min. ' : '') + '<br>Regra 4–2–1 aproximada: ' + f(r.hourly421) + ' mL/h. Ela não substitui o volume diário dividido por 24.</p><p>' + (r.stages.length > 1 ? 'Soma de vazão arredondada × duração de cada etapa: ' + f(maintenanceProgrammedVolume(r), 3) + ' mL (diferença ' + f(maintenanceProgrammedVolume(r) - r.volumeMl, 3) + ' mL). A vazão média global × 24 resulta em ' + f(r.deliveredVolumeMl, 3) + ' mL e não representa a soma das programações individuais.' : 'Bomba arredondada: ' + f(r.flowMlHourRounded) + ' × 24 = ' + f(r.deliveredVolumeMl, 3) + ' mL (diferença ' + f(r.deliveredVolumeMl - r.volumeMl, 3) + ' mL).') + ' Programar também o volume a infundir e ajustar à resolução do equipamento.</p><p>Consumo no fluxo exato: 6 h = ' + f(r.ivMlDay / 4) + ' mL; 12 h = ' + f(r.ivMlDay / 2) + ' mL. Equipo de 20 gotas/mL: ' + f(r.dropsMin) + ' gotas/min; de 60 microgotas/mL: ' + f(r.microdropsMinAt60) + ' microgotas/min. Gotejamento é conferência aproximada; priorizar BIC para eletrólitos.</p></details>' +
     (rx ? '<details class="result-details" open><summary>Prescrição para copiar</summary><div class="prescription-text" id="maintenance-prescription">' + esc(rx) + '</div></details>' : '') +
     '<div class="button-row"><button type="button" class="primary-button" id="copy-prescription" ' + (eligible ? '' : 'disabled') + '>Copiar prescrição</button><button type="button" class="secondary-button" id="copy-calculation">Copiar cálculo</button></div></div></article>';
@@ -148,6 +159,7 @@ function expansionPrescription(r) {
   return $('e-fluid').value + ' ' + f(r.volumeMl) + ' mL (' + expansionDoseText(r) + '), EV em ' + preciseTime(r.minutes) + ' minutos. Se administrado em BIC, ajustar a ' + f(r.flowMlHourRounded) + ' mL/h e programar volume a infundir de ' + f(r.volumeMl) + ' mL. Reavaliar perfusão e sinais de sobrecarga após este bolus, antes de qualquer nova expansão.';
 }
 function renderExpansion() {
+  ivacAvisos('soro-e', []);
   $('e-custom-wrap').hidden = $('e-dose').value !== 'custom';
   if (!$('e-weight').value.trim() || !$('e-time').value.trim()) {
     expansionResult = null;
@@ -160,7 +172,7 @@ function renderExpansion() {
     ? 'Menor valor entre ' + f(r.weight) + ' kg × 10 mL/kg e 250 mL · NICE NG254'
     : f(r.weight) + ' kg × ' + f(r.doseMlKg) + ' mL/kg';
   const status = r.eligibility.eligible
-    ? 'Indicação e condições de administração registradas pelo profissional.' + (r.protocol === 'nice-sepsis' ? ' Aplicado o protocolo NICE NG254 para suspeita de sepse em menores de 16 anos.' : '')
+    ? (r.reviewsRegistered ? 'Indicação e condições de administração registradas pelo profissional.' : 'Cálculo conferido.') + (r.protocol === 'nice-sepsis' ? ' Aplicado o protocolo NICE NG254 para suspeita de sepse em menores de 16 anos.' : '')
     : r.eligibility.reasons.join(' ');
   $('expansion-result').innerHTML =
     '<article class="result-card"><div class="result-hero"><div class="result-topline"><span>RESULTADO / EXPANSÃO</span><span>DOSE ÚNICA</span></div>' +
@@ -170,7 +182,7 @@ function renderExpansion() {
     '<div class="result-body"><h3>Acumulado após este bolus</h3><div class="metrics-grid">' +
     metric('VOLUME ACUMULADO', r.cumulativeVolumeMl, 'mL') + metric('POR PESO', r.cumulativeMlKg, 'mL/kg', r.cumulativeMlKg >= 40) + metric('JÁ ADMINISTRADO', r.previousVolumeMl, 'mL') +
     '</div><p class="result-note">Referências matemáticas contextuais: 40 mL/kg = ' + f(r.reference40Ml) + ' mL; 60 mL/kg = ' + f(r.reference60Ml) + ' mL. Não constituem meta ou indicação de administrar esses volumes.</p>' +
-    notices(r.warnings) + '<div class="status-line' + (r.eligibility.eligible ? '' : ' pending') + '">' + esc(status) + '</div>' +
+    notices(r.warnings) + alertBlock('soro-e', r.eligibility.alerts, 'Expansão') + '<div class="status-line' + (r.eligibility.eligible ? '' : ' pending') + '">' + esc(status) + '</div>' +
     '<p class="result-note">' + f(r.volumeMl) + ' × 60 ÷ ' + preciseTime(r.minutes) + ' = ' + f(r.flowMlHourRounded) + ' mL/h. Checagem reversa: ' + f(r.volumeMl) + ' ÷ ' + f(r.weight) + ' = ' + f(r.reverseDoseMlKg, 3) + ' mL/kg efetivamente administrados. Bomba arredondada × tempo = ' + f(r.deliveredVolumeMl, 3) + ' mL. Confirmar capacidade e resolução do equipamento.</p>' +
     (r.eligibility.eligible ? '<div class="prescription-text">' + esc(expansionPrescription(r)) + '</div>' : '') +
     '<div class="button-row"><button type="button" class="primary-button" id="copy-expansion" ' + (r.eligibility.eligible ? '' : 'disabled') + '>Copiar administração</button><button type="button" class="secondary-button" id="copy-expansion-calculation">Copiar cálculo</button></div></div></article>';

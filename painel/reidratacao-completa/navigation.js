@@ -109,7 +109,7 @@
     const weightWarning=weight&&parsedAge?.valid&&window.Hydration?.patientWeightIssue?.(Number(weight.replace(',','.')),parsedAge.ageMonths);
     const notice = shock ? 'Suspeita de choque: estabilizar e reavaliar agora. Não aguardar preenchimento ou exames.'
       : alarm ? 'Sinal de alarme: avaliação imediata antes de prosseguir.'
-      : special ? 'Condição especial: avaliar protocolo próprio; não usar esquema geral automaticamente.' : weightWarning ? 'Confira o peso em kg e a idade. Cálculos do paciente suspensos.' : '';
+      : special ? 'Condição especial: avaliar protocolo próprio; não usar esquema geral automaticamente.' : weightWarning ? 'Confira o peso em kg e a idade.' : '';
     document.getElementById('context-bar').setAttribute('data-attention', notice ? 'yes' : 'no');
     document.getElementById('protocol-context').textContent = notice || (weight && age
       ? (plan.value ? plan.options[plan.selectedIndex].text : 'Escolha o protocolo conforme avaliação clínica.')

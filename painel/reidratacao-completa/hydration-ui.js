@@ -8,6 +8,19 @@ const sanitary=(context,stockNa)=>window.HydrationSanitary?window.HydrationSanit
 function stageLines(metrics){return metrics.stages.map(z=>z.label+': '+f(z.volume)+' mL ('+f(z.mlKg)+' mL/kg) em '+f(z.hours)+' h → '+f(z.rate)+' mL/h ('+f(z.mlKgH)+' mL/kg/h). Acumulado: '+f(z.cumulativeVolume)+' mL em '+f(z.cumulativeHours)+' h.');}
 function dripLines(metrics){return metrics.stages.filter(z=>z.drops.length).map(z=>z.label+' · equipo conforme rótulo: '+z.drops.map(d=>(d.factor===60?'60 microgotas/mL':d.factor+' gotas/mL')+' ≈ '+(d.rounded===0&&d.perMin>0?'menos de 1':f(d.rounded,0))+(d.factor===60?' microgotas/min':' gotas/min')).join('; ')+'.');}
 const rx=(label,rows,note='')=>'<div class="rx-title">'+label+'</div>'+rows.map(x=>'<strong>'+x+'</strong>').join('')+(note?'<small>'+note+'</small>':'');
+// Alertas de dose só na tela: linha "Alertas" do /ivac-aparencia.js (nunca entram em cópia, impressão ou receita).
+const ivacAvisos=(()=>{const ativos=new Map(),pend=new Map();
+ const reg=(A,id,nivel,texto,item)=>A.aviso({id,nivel,texto,item})||(nivel!=='teto'&&nivel!=='critico'&&nivel!=='offlabel'?A.aviso({id,nivel:'teto',texto,item}):null);
+ const aplicar=(chave,lista,item='')=>{const A=globalThis.__ivacAparencia;if(!A?.aviso){if(lista&&lista.length)pend.set(chave,[lista,item]);else pend.delete(chave);return;}
+  for(const id of ativos.get(chave)||[])A.limparAviso?.(id);ativos.delete(chave);const ids=[];
+  (lista||[]).forEach((a,i)=>{const id=reg(A,chave+'#'+i,String(a.nivel||'aviso'),a.texto,item);if(id)ids.push(id);});if(ids.length)ativos.set(chave,ids);};
+ aplicar.limpar=(prefixo='')=>{for(const k of new Set([...ativos.keys(),...pend.keys()]))if(k.startsWith(prefixo))aplicar(k,[]);};
+ globalThis.addEventListener?.('load',()=>{for(const [k,[l,i]] of [...pend])aplicar(k,l,i);pend.clear();});
+ return aplicar;})();
+function showAlerts(list){list=list||[];let box=document.getElementById('patient-alertas');const st=$('status');
+ if(!box&&st){box=document.createElement('div');box.id='patient-alertas';box.className='alerta-dose';box.setAttribute('data-ivac-alerta','');box.setAttribute('role','note');st.after(box);}
+ if(box){box.replaceChildren(...list.map(a=>{const p=document.createElement('p');p.textContent=a.texto;if(a.nivel==='critico')p.className='critico';return p;}));box.hidden=!list.length;}
+ ivacAvisos('hid',list,'Reidratação');}
 const slots={};
 let lastState={valid:false,pump:null};
 function updateState(x,r){
@@ -37,7 +50,7 @@ function inputs(){const age=Hydration.parseAge($('age').value,$('age-unit').valu
  values.initialIndication=Object.hasOwn(Hydration.initialPlans,values.plan);values.invalidFields=[...document.querySelectorAll('#patient-data input[inputmode="decimal"]')].filter(e=>e.id!=='patient-age'&&e.value.trim()!==''&&n(e.id.replace('patient-',''))===null).map(e=>e.closest('label').textContent.trim());if($('age').value.trim()&&!age.valid)values.invalidFields.push(age.error);return values;}
 
 function renderCReference(x,r){
- const valid=!Hydration.patientWeightIssue(x.weight,x.ageMonths)&&Hydration.withinImciAge(x.ageMonths);
+ const valid=!(Hydration.patientInputError?Hydration.patientInputError(x.weight,x.ageMonths):Hydration.patientWeightIssue(x.weight,x.ageMonths))&&Hydration.withinImciAge(x.ageMonths);
  for(const id of ['oms-c-total-infant','oms-c-total-child']){const e=document.getElementById(id);if(e)e.textContent=valid?' · '+f(100*x.weight)+' mL nominais':'';}
  if(!valid){slots.c.innerHTML=rx('OMS C — CÁLCULO DE REFERÊNCIA',[(x.currentShock==='yes'?'Choque: estabilização imediata; não aguardar preenchimento. ':'')+(Number.isFinite(x.ageMonths)&&!Hydration.withinImciAge(x.ageMonths)?'Fora da faixa dos planos OMS/IMCI deste módulo. Avaliar individualmente.':'Informe peso válido e idade entre 2 e 59 meses para calcular os volumes nominais.')],'A tabela é uma referência estática. Neonatos exigem protocolo próprio.')+'<details class="rx-pending"><summary>Informações complementares</summary>Indicação: diarreia com desidratação grave; confirmar perfusão e líquidos prévios antes de prescrever.</details>';return;}
  const firstHours=x.ageMonths<12?1:0.5,secondHours=x.ageMonths<12?5:2.5;
@@ -89,9 +102,10 @@ function render(){const x=inputs();const assessment=Hydration.assess(Hydration.p
  document.getElementById('assessment-result').innerHTML=rx('CLASSIFICAÇÃO E PRÓXIMO PASSO',evalLines,'O parecer médico tem prioridade, mas sinais discordantes devem ser conciliados. Sinais ausentes não foram presumidos. Fontes complementares: OMS e RCH, listadas abaixo.');
 
  if(x.priorWeight!==null&&x.priorWeight<x.weight){r={valid:false,reason:'Peso anterior menor que o atual: rever pesos e balanço antes de estimar déficit.'};}
- if(x.deficitPct!==null&&x.deficitPct>20){r={valid:false,reason:'Déficit residual estimado >20%: conferir dado e avaliação especializada antes de calcular.'};}
+ // R2: déficit >20% não invalida mais o cálculo; o motor devolve o alerta.
  if($('other').value.trim()!==''&&x.other===null){r={valid:false,reason:'Informe outros aportes em mL/h com valor válido (zero se ausentes).'};}
  for(const k of ['prior','deficit','hours','sodium','loss','loss-hours','bag']){if($(k).value.trim()!==''&&n(k)===null)r={valid:false,reason:'Há um valor inválido nos campos complementares. Corrija para atualizar os resultados.'};}
+ showAlerts(r.valid?r.alerts:[]);
  if(!r.valid){const urgent=x.currentShock==='yes'?'Choque atual: estabilização e reavaliação imediatas. Não aguardar correção dos campos ou exames.':assessment.redFlags?'Sinal de alarme: avaliação imediata. Não aguardar correção dos campos.':null;$('plan-summary').innerHTML=rx('RESULTADO DO PACIENTE',[...(urgent?[urgent]:[]),r.reason],'Nenhum volume liberado para programação.');$('status').textContent=r.reason;Object.values(slots).forEach(e=>e.innerHTML='<span class="rx-empty">'+r.reason+'</span>');if(urgent){
  const references=r.weightReview&&x.currentShock==='yes'&&x.special==='no'&&x.renal!=='abnormal'
   ?[...(x.ageMonths<60&&x.cause==='ge'?['NICE CG84']:[]),...(x.ageMonths<192?['NICE NG29']:[]),'RCH']:[];
@@ -268,7 +282,7 @@ function applyProtocolView(x,r,a){
 }
 
 function syncSN(x){const frame=document.querySelector('#sintomaticos-sn iframe');if(!frame||!frame.contentDocument)return;const doc=frame.contentDocument,w=doc.getElementById('weight'),a=doc.getElementById('ageYears');if(w&&a){
- const valid=!Hydration.patientWeightIssue(x.weight,x.ageMonths);
+ const valid=!(Hydration.patientInputError?Hydration.patientInputError(x.weight,x.ageMonths):Hydration.patientWeightIssue(x.weight,x.ageMonths));
  w.value=valid?x.weight:'';a.value=valid?x.ageMonths/12:'';w.dispatchEvent(new Event('input',{bubbles:true}));a.dispatchEvent(new Event('input',{bubbles:true}));}}
 const ngExtensionInputs=new Set(['patient-weight','patient-age','patient-age-unit','patient-ng-rate','patient-ng-limit']);
 document.querySelectorAll('#patient-data input,#patient-data select').forEach(e=>{

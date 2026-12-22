@@ -13,6 +13,17 @@ const tabs=['tm','td','tw'];
 let mode='tm',catalog,meta, meds=new Map(), diagnoses=new Map(), indicationById=new Map(), currents=[], selections=new Map(), selectionMode='tm';
 let pageAt=0, gridToken=0, gridFiltered=null;
 const cache=new Map();
+// Alertas de dose só na tela: linha "Alertas" do /ivac-aparencia.js (nunca entram em cópia, impressão ou receita).
+const ivacAvisos=(()=>{const ativos=new Map(),pend=new Map();
+ const reg=(A,id,nivel,texto,item)=>A.aviso({id,nivel,texto,item})||(nivel!=='teto'&&nivel!=='critico'&&nivel!=='offlabel'?A.aviso({id,nivel:'teto',texto,item}):null);
+ const aplicar=(chave,lista,item='')=>{const A=globalThis.__ivacAparencia;if(!A?.aviso){if(lista&&lista.length)pend.set(chave,[lista,item]);else pend.delete(chave);return;}
+  for(const id of ativos.get(chave)||[])A.limparAviso?.(id);ativos.delete(chave);const ids=[];
+  (lista||[]).forEach((a,i)=>{const id=reg(A,chave+'#'+i,String(a.nivel||'aviso'),a.texto,item);if(id)ids.push(id);});if(ids.length)ativos.set(chave,ids);};
+ aplicar.limpar=(prefixo='')=>{for(const k of new Set([...ativos.keys(),...pend.keys()]))if(k.startsWith(prefixo))aplicar(k,[]);};
+ globalThis.addEventListener?.('load',()=>{for(const [k,[l,i]] of [...pend])aplicar(k,l,i);pend.clear();});
+ return aplicar;})();
+// Mostra os alertas ao lado do resultado (só na tela) e na linha "Alertas".
+const showAlerts=(box,key,list,item)=>{box.replaceChildren();for(const a of list||[])add(box,'p',a.texto,{class:'alerta-dose'+(a.nivel==='critico'?' critico':'')});box.hidden=!(list&&list.length);ivacAvisos(key,list||[],item);};
 const printRef=src=>src?src[0]+' · linha '+src[1]+' · '+src[2]:'';
 const resultChoices=(box,ind,m,role,origin)=>{
  const id=ind?.id||'', conf=registered[id];
@@ -41,13 +52,15 @@ const resultChoices=(box,ind,m,role,origin)=>{
    option=field(row,'Gravidade já avaliada?',el('select','',{'aria-label':'Gravidade da otite'}));
    option.append(createOption('','Selecione'),createOption('no','Sem critérios de gravidade'),createOption('yes','Quadro grave'));
  }
- if(conf) {
+ if(conf||clinical) {
    measure=field(row,'Volume que será medido (mL)',el('input','',{inputmode:'decimal',placeholder:'Confirme o volume na seringa oral',maxlength:'12','aria-label':'Volume conferido para '+m.name}));
  }
  const detail=add(view,'div');
  const outcome=add(view,'p','',{class:'resultline','aria-live':'polite'});
  const explanation=add(view,'p','',{class:'caption'});
- const review=add(view,'label','',{class:'check'});const check=add(review,'input','',{type:'checkbox'});review.append(document.createTextNode('Conferi indicação, frasco, medida e precauções da ficha.'));
+ const alertBox=add(view,'div','',{class:'alerta-dose-box','data-ivac-alerta':'',role:'note'});alertBox.hidden=true;
+ const alertKey='poso-item-'+m.id+'-'+id;
+ const review=add(view,'label','',{class:'check'});const check=add(review,'input','',{type:'checkbox'});review.append(document.createTextNode('Assumo a responsabilidade pela validação: conferi indicação, frasco, medida e precauções da ficha.'));
  const apply=add(view,'button','Adicionar ao resumo',{type:'button',class:'button primary'});
  let result, lastPres;
  function repaint(){
@@ -55,7 +68,7 @@ const resultChoices=(box,ind,m,role,origin)=>{
    const inputs=patient($('weight').value,$('ageYears').value,$('ageMonths').value);
    if(lastPres!==p?.id){check.checked=false;lastPres=p?.id;}
    tracker.textContent=p?printRef(p.source):'';
-   if(clinical)result=calculate(id,p?.id,inputs);
+   if(clinical)result=calculate(id,p?.id,inputs,{measure:measure?.value});
    else if(!id)result={why:'Escolha uma indicação da planilha.'};
    else if(!p)result={why:'Selecione a apresentação para conferir a posologia.'};
    else result=calculate(id,p.id,inputs,{severe:option?.value,measure:measure?.value});
@@ -64,9 +77,10 @@ const resultChoices=(box,ind,m,role,origin)=>{
    detail.textContent=result.why===unsupportedScheme?'Cálculo indisponível para esta apresentação.':result.why||'Conferência com os limites da planilha.';
    detail.className=ok?'muted':'notice warn';
    outcome.textContent=ok?`${fmt(result.mg,4)} mg = ${fmt(result.vol,6)} mL por administração`:'';
-   explanation.textContent=ok?`${result.interval?`Intervalo ${result.interval} h · `:'Dose única · '}${result.duration?`Duração: ${result.duration} · `:''}Faixa deste cálculo: ${fmt(result.low,4)} a ${fmt(result.high,4)} mg/dose · teto de cálculo: ${fmt(result.day,4)} mg/24 h.${result.actual!=null?` Dose conferida pelo volume: ${fmt(result.actual,4)} mg (${fmt(result.effectiveDay,4)} mg em até ${result.times} dose(s)).`:measure?.value?' O volume digitado não corresponde à faixa ou não é representável com até duas casas decimais.':''}${conf.rule==='oma'&&!result.duration?' Confirme a gravidade para completar a duração.':''}${!result.home?' Uso em avaliação assistencial; não vira instrução domiciliar.':''}`:'';
-   review.hidden=!ok||!result.home;apply.hidden=!ok||!result.home;apply.disabled=!result.copy||!check.checked;
-   if(measure?.parentNode)measure.parentNode.hidden=!ok||!result.home;
+   explanation.textContent=ok?`${result.interval?`Intervalo ${result.interval} h · `:'Dose única · '}${result.duration?`Duração: ${result.duration} · `:''}Faixa deste cálculo: ${fmt(result.low,4)} a ${fmt(result.high,4)} mg/dose · teto de cálculo: ${fmt(result.day,4)} mg/24 h.${result.actual!=null?` Dose conferida pelo volume: ${fmt(result.actual,4)} mg (${fmt(result.effectiveDay,4)} mg em até ${result.times} dose(s)).`:measure?.value?' O volume digitado não corresponde à faixa ou não é representável com até duas casas decimais.':''}${conf?.rule==='oma'&&!result.duration?' Confirme a gravidade para completar a duração.':''}`:'';
+   showAlerts(alertBox,alertKey,ok?result.alerts:[],m.name);
+   review.hidden=!ok;apply.hidden=!ok;apply.disabled=!result.copy;
+   if(measure?.parentNode)measure.parentNode.hidden=!ok;
  }
  review.hidden=true;apply.hidden=true;
  function invalidate(){check.checked=false; if(selections.delete(m.id))renderSummary();repaint()}
@@ -74,11 +88,8 @@ const resultChoices=(box,ind,m,role,origin)=>{
  option?.addEventListener('change',invalidate);measure?.addEventListener('input',invalidate);
  check.addEventListener('change',repaint);
  apply.addEventListener('click',()=>{
-   if(!result?.copy||!check.checked)return;
+   if(!result?.copy)return;
    const p=m.present.find(x=>x.id===pres.value);
-   if(result.asNeeded&&[...selections.values()].some(x=>x.mid!==m.id&&x.asNeeded)){
-     status.textContent='Mantenha uma opção para febre ou dor neste resumo; retire a anterior antes de trocar.';return;
-   }
    const value=family(m.name,p.text,result);if(!value)return;
    selections.set(m.id,{mid:m.id,name:m.name,text:value,asNeeded:result.asNeeded});
    status.textContent='Item adicionado ao resumo.';renderSummary();
@@ -99,7 +110,7 @@ function selectList(id,search,values,description,label){
  s.replaceChildren(f);if(shown.some(x=>x.id===old))s.value=old;
 }
 function makeMed(){
- currents=[];medBody.replaceChildren();
+ currents=[];medBody.replaceChildren();ivacAvisos.limpar('poso-item-');
  const m=meds.get($('med').value);if(!m)return;
  const box=add(medBody,'div','',{class:'subpanel'});
  if(!m.ind.length){notice(box,'O catálogo traz este princípio ativo, mas a aba Base não tem uma indicação estruturada vinculada. Consulte a planilha original.');}
@@ -107,11 +118,11 @@ function makeMed(){
  for(const i of [...m.ind].sort(sort))control.append(createOption(i.id,i.name+(registered[i.id]?' · cálculo conferido':'')));
  control.disabled=!m.ind.length;
  const output=add(box,'div');
- const re=()=>{currents=[];output.replaceChildren();if(selections.delete(m.id))renderSummary();resultChoices(output,m.ind.find(x=>x.id===control.value),m,null,m.origin)};
+ const re=()=>{currents=[];output.replaceChildren();ivacAvisos.limpar('poso-item-');if(selections.delete(m.id))renderSummary();resultChoices(output,m.ind.find(x=>x.id===control.value),m,null,m.origin)};
  control.addEventListener('change',re);re();
 }
 function makeDx(){
- currents=[];dxBody.replaceChildren();
+ currents=[];dxBody.replaceChildren();ivacAvisos.limpar('poso-item-');
  const d=diagnoses.get($('dx').value);if(!d)return;
  const panel=add(dxBody,'div','',{class:'subpanel'});
  add(panel,'h3',d.name);
@@ -160,6 +171,12 @@ function renderSummary(){
  for(const a of selections.values()){
   let x=add(list,'div','',{class:'row-selected'});add(x,'span',a.name);const b=add(x,'button','Retirar',{type:'button','aria-label':'Retirar '+a.name});b.addEventListener('click',()=>{selections.delete(a.mid);renderSummary()});
  }
+ // P8: duas opções para febre ou dor no resumo viram alerta de duplicidade (só na tela).
+ const dup=[...selections.values()].filter(x=>x.asNeeded);
+ const dupList=dup.length>1?[{nivel:'aviso',texto:'Duplicidade: mais de uma opção para febre ou dor neste resumo ('+dup.map(x=>x.name).join(', ')+').'}]:[];
+ ivacAvisos('poso-resumo',dupList,'Resumo');
+ let dupBox=$('dupAlert');if(!dupBox){dupBox=el('p','',{id:'dupAlert',class:'alerta-dose','data-ivac-alerta':'',role:'note'});list.after(dupBox);}
+ dupBox.textContent=dupList[0]?.texto||'';dupBox.hidden=!dupList.length;
  const notes=$('ownCare').value.trim();
  $('plain').value=[d&&!d.classificacao&&(selections.size||notes)?'Diagnóstico: '+d.name:'',...[...selections.values()].map(x=>x.text),notes?'Orientações em casa e sinais de alerta\n'+notes:''].filter(Boolean).join('\n\n');
  $('copy').disabled=!$('plain').value;
