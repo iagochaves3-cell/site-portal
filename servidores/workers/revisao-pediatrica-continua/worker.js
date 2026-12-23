@@ -4809,8 +4809,23 @@ async function context() {
   if (!env2.DB) throw new ApiError(503, "O armazenamento do painel ainda não está disponível.");
   return { db: env2.DB, user };
 }
+var DONO_DO_ACERVO = "proprietario";
+async function leituraSemSessao(request) {
+  if (!env2.DB) throw new ApiError(503, "O armazenamento do painel ainda não está disponível.");
+  const url2 = new URL(request.url);
+  if (url2.searchParams.get("history") === "1") {
+    const topicId = url2.searchParams.get("topicId");
+    if (!topicId || !/^[A-Za-z0-9_-]{1,100}$/.test(topicId)) throw new ApiError(400, "Informe um identificador de tema válido.");
+    const rawCursor = url2.searchParams.get("cursor");
+    const cursor = rawCursor === null ? void 0 : Number(rawCursor);
+    if (cursor !== void 0 && (!Number.isSafeInteger(cursor) || cursor <= 0)) throw new ApiError(400, "Cursor de histórico inválido.");
+    return reply(await getHistory(env2.DB, DONO_DO_ACERVO, topicId, cursor));
+  }
+  return reply({ topics: await getTopics(env2.DB, DONO_DO_ACERVO), user: null, persistent: false, readOnly: true });
+}
 async function GET(request) {
   try {
+    if (!await getChatGPTUser()) return await leituraSemSessao(request);
     const { db, user } = await context();
     const url2 = new URL(request.url);
     if (url2.searchParams.get("history") === "1") {
