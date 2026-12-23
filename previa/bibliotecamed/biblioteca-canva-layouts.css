@@ -120,3 +120,11 @@
  html[data-ivac-fundo="clin-textura"] main>section>h2[data-ivac-tipo="titulo"]{color:var(--clin-forte)!important}
  html[data-ivac-fundo="clin-textura"] main>section>h2[data-ivac-tipo="titulo"]::before{content:"";width:1.1em;height:.36em;border-radius:99px;background:var(--ivac-destaque)}
 }
+/* 23/12 17h07 "profissionais e encorpados": editorial e onda ganham blocos cheios (nada fino ou vazio) */
+@media screen {
+ html[data-ivac-fundo="clin-editorial"] [data-ivac-superficie="opaca"]{border-radius:6px!important;border:1px solid color-mix(in srgb,var(--ivac-linha) 80%,transparent)!important;border-top:4px solid var(--ivac-texto)!important;box-shadow:0 14px 34px -18px color-mix(in srgb,var(--ivac-texto) 30%,transparent)!important}
+ html[data-ivac-fundo="clin-editorial"] body>header[data-ivac-superficie="opaca"]{background:var(--clin-leve)!important;border:0!important;border-top:8px solid var(--ivac-texto)!important;border-bottom:2px solid var(--ivac-texto)!important;box-shadow:none!important}
+ html[data-ivac-fundo="clin-onda"] body>header[data-ivac-superficie="opaca"]{background:var(--clin-claro)!important;border:0!important;border-radius:28px!important;box-shadow:0 14px 34px -16px color-mix(in srgb,var(--ivac-texto) 26%,transparent)!important;padding:clamp(22px,3vw,40px)!important}
+ html[data-ivac-fundo^="clin-"] main>section[data-ivac-superficie="opaca"]{min-height:0}
+ html[data-ivac-fundo^="clin-"] body{gap:clamp(16px,1.8vw,26px)!important}
+}
