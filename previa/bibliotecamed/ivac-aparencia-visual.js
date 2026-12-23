@@ -6,19 +6,16 @@
   "use strict";
   if (window.__ivacAparencia) return;
   const VERSAO = 2;
-  const MODELOS = [ // Piloto 23/12/2026: só referências médicas/saúde e apresentações profissionais do catálogo Canva vigente (42) + 4 designs da conta do titular. O catálogo completo segue no Drive (aditivo).
+  const MODELOS = [ // Piloto 23/12/2026: só referências médicas/saúde e apresentações profissionais do catálogo Canva vigente (36) + 4 designs da conta do titular. O catálogo completo segue no Drive (aditivo).
     ["canva-EAG3y_Q6AEY", "Blue Modern Healthcare Technology Presentation", "Canva · saúde", "e7ecf3fbfcfd161f2d404e641e4c8fffffffb9bfc7", "10151c192029ebedefb3bbc67da9e8111111474b51", 9, 0, 70, 14, 1, 0, 0, 0, 0],
     ["canva-EAHPa2NaLoU", "Pink Red Modern Medical Care Presentation", "Canva · saúde", "f9f3f6fefdfd2d16166440408c2121ffffffccc2c5", "1c1015291920efebebc6b3b3e2838311111151474a", 2, 1, 70, 16, 1, 0, 0, 0, 0],
-    ["canva-EAHFsGqVuzg", "White Black and Blue Modern Medical Healthcare Presentation", "Canva · saúde", "e7ecf3fbfcfd161f2d404e641e4c8fffffffb9bfc7", "10151c192029ebedefb3bbc67da9e8111111474b51", 2, 1, 70, 18, 1, 0, 0, 0, 0],
-    ["canva-EAHSr2ma8Y4", "White Blue Minimalist Modern Pharmacy Project Presentation", "Canva · saúde", "e7ecf3fbfcfd161f2d404e641e4c8fffffffb9bfc7", "10151c192029ebedefb3bbc67da9e8111111474b51", 2, 1, 70, 14, 1, 0, 0, 0, 0],
-    ["canva-EAHIOoGmhYs", "Blue and White Modern Health and Wellness Presentation", "Canva · saúde", "e7ecf3fbfcfd161f2d404e641e4c8fffffffb9bfc7", "10151c192029ebedefb3bbc67da9e8111111474b51", 2, 1, 70, 16, 1, 0, 0, 0, 0],
-    ["canva-EAG-Ya27mZM", "Green and White Modern Medical Clinical Care Presentation", "Canva · saúde", "e7f3eefbfdfc162d234064541c7a50ffffffb9c7c1", "101c16192922ebefedb3c6be82e3b811111147514c", 2, 1, 70, 18, 1, 0, 0, 0, 0],
-    ["canva-EAHBtxKWoTI", "Blue and Red Medical Healthcare Presentation", "Canva · saúde", "e7ecf3fbfcfd161f2d404e641e4c8fffffffb9bfc7", "10151c192029ebedefb3bbc67da9e8111111474b51", 2, 1, 70, 14, 1, 0, 0, 0, 0],
-    ["canva-EAHA0MX1AGs", "White Green and Black Modern Medical Healthcare Presentation", "Canva · saúde", "e7f3eefbfdfc162d234064541c7a50ffffffb9c7c1", "101c16192922ebefedb3c6be82e3b811111147514c", 2, 1, 70, 16, 1, 0, 0, 0, 0],
-    ["canva-EAHJ6sDn53Q", "Red Yellow Clean Professional Kidneys Responsibility Presentation", "Canva · saúde", "f3f0e7fdfcfb2d2716645b4081681bffffffc7c4b9", "1c1910292519efeeebc6c2b3e8cf7d111111514e47", 2, 1, 70, 18, 1, 0, 0, 0, 0],
-    ["canva-EAG0lKykxds", "White Playful cartoon Pediatric Project Presentation", "Canva · saúde", "ebedeffbfcfc1c212648515b3e566fffffffbdc0c3", "1316181d2125ebedefb3bcc698b1cd111111494c4e", 2, 1, 70, 14, 3, 0, 0, 0, 0],
-    ["canva-EAG_sUsS6B0", "Pink and Blue Illustrated Healthcare Presentation", "Canva · saúde", "e7ecf3fbfcfd161f2d404e641e4c8fffffffb9bfc7", "10151c192029ebedefb3bbc67da9e8111111474b51", 2, 1, 70, 16, 1, 0, 0, 0, 0],
-    ["canva-EAG8OPUL_pc", "Purple and White Modern Medical Healthcare Presentation", "Canva · saúde", "ebe7f3fbfbfd1e162d4d40644b2d81ffffffbeb9c7", "14101c1f1929edebefbab3c6a88ed71111114a4751", 2, 1, 70, 18, 1, 0, 0, 0, 0],
+    ["canva-EAHSr2ma8Y4", "White Blue Minimalist Modern Pharmacy Project Presentation", "Canva · saúde", "e7ecf3fbfcfd161f2d404e641e4c8fffffffb9bfc7", "10151c192029ebedefb3bbc67da9e8111111474b51", 2, 1, 70, 18, 1, 0, 0, 0, 0],
+    ["canva-EAHIOoGmhYs", "Blue and White Modern Health and Wellness Presentation", "Canva · saúde", "e7ecf3fbfcfd161f2d404e641e4c8fffffffb9bfc7", "10151c192029ebedefb3bbc67da9e8111111474b51", 2, 1, 70, 14, 1, 0, 0, 0, 0],
+    ["canva-EAG-Ya27mZM", "Green and White Modern Medical Clinical Care Presentation", "Canva · saúde", "e7f3eefbfdfc162d234064541c7a50ffffffb9c7c1", "101c16192922ebefedb3c6be82e3b811111147514c", 2, 1, 70, 16, 1, 0, 0, 0, 0],
+    ["canva-EAHBtxKWoTI", "Blue and Red Medical Healthcare Presentation", "Canva · saúde", "e7ecf3fbfcfd161f2d404e641e4c8fffffffb9bfc7", "10151c192029ebedefb3bbc67da9e8111111474b51", 2, 1, 70, 18, 1, 0, 0, 0, 0],
+    ["canva-EAHJ6sDn53Q", "Red Yellow Clean Professional Kidneys Responsibility Presentation", "Canva · saúde", "f3f0e7fdfcfb2d2716645b4081681bffffffc7c4b9", "1c1910292519efeeebc6c2b3e8cf7d111111514e47", 2, 1, 70, 14, 1, 0, 0, 0, 0],
+    ["canva-EAG0lKykxds", "White Playful cartoon Pediatric Project Presentation", "Canva · saúde", "ebedeffbfcfc1c212648515b3e566fffffffbdc0c3", "1316181d2125ebedefb3bcc698b1cd111111494c4e", 2, 1, 70, 16, 3, 0, 0, 0, 0],
+    ["canva-EAG_sUsS6B0", "Pink and Blue Illustrated Healthcare Presentation", "Canva · saúde", "e7ecf3fbfcfd161f2d404e641e4c8fffffffb9bfc7", "10151c192029ebedefb3bbc67da9e8111111474b51", 2, 1, 70, 18, 1, 0, 0, 0, 0],
     ["canva-EAHOh7QcD6Q", "Blue and White Simple Illustrated Diabetes Prevention and Care Presentation", "Canva · saúde", "e7ecf3fbfcfd161f2d404e641e4c8fffffffb9bfc7", "10151c192029ebedefb3bbc67da9e8111111474b51", 2, 1, 70, 14, 1, 0, 0, 0, 0],
     ["canva-EAHZFrTctfU", "Light Green Blue and White Modern Pharmacy Pharmacology Presentation", "Canva · saúde", "e7ecf3fbfcfd161f2d404e641e4c8fffffffb9bfc7", "10151c192029ebedefb3bbc67da9e8111111474b51", 2, 1, 70, 16, 1, 0, 0, 0, 0],
     ["canva-EAHGzvU35Pg", "Pink and Red Medical Illustrated Project Presentation", "Canva · saúde", "f9f3f6fefdfd2d16166440408c2121ffffffccc2c5", "1c1015291920efebebc6b3b3e2838311111151474a", 2, 1, 70, 18, 1, 0, 0, 0, 0],
@@ -27,14 +24,11 @@
     ["canva-EAG0Elu351A", "Blue and White Simple Physical Therapy Presentation", "Canva · saúde", "e7ecf3fbfcfd161f2d404e641e4c8fffffffb9bfc7", "10151c192029ebedefb3bbc67da9e8111111474b51", 2, 1, 70, 18, 1, 0, 0, 0, 0],
     ["canva-EAG1TeLjzNM", "Green and Blue Illustrated Microbiology Presentation", "Canva · saúde", "e7ecf3fbfcfd161f2d404e641e4c8fffffffb9bfc7", "10151c192029ebedefb3bbc67da9e8111111474b51", 2, 1, 70, 14, 1, 0, 0, 0, 0],
     ["canva-EAHFnrhUlbs", "Red and Pink Illustrated Human Anatomy Presentation", "Canva · saúde", "f3e7ecfdfbfc2d16166440408c2121ffffffc7b9bd", "1c1014291920efebebc6b3b3e2838311111151474a", 2, 1, 70, 16, 1, 0, 0, 0, 0],
-    ["canva-EAGpC0Bne6Y", "Blue and Gray Modern Medical Presentation", "Canva · saúde", "e7ecf3fbfcfd161f2d404e641e4c8fffffffb9bfc7", "10151c192029ebedefb3bbc67da9e8111111474b51", 2, 1, 70, 18, 1, 0, 0, 0, 0],
-    ["canva-EAGEF6qCAQM", "Blue Illustrative Innovation in Medicine Presentation", "Canva · saúde", "e7ecf3fbfcfd161f2d404e641e4c8fffffffb9bfc7", "10151c192029ebedefb3bbc67da9e8111111474b51", 9, 0, 70, 14, 1, 0, 0, 0, 0],
-    ["canva-EAHLwuT-Le4", "Blue White Modern Medical Healthcare Presentation", "Canva · saúde", "e7ecf3fbfcfd161f2d404e641e4c8fffffffb9bfc7", "10151c192029ebedefb3bbc67da9e8111111474b51", 2, 1, 70, 16, 1, 0, 0, 0, 0],
-    ["canva-EAHQWti_TKY", "Grey Blue Modern Minimalist Medical Case Report Presentation", "Canva · saúde", "e7ecf3fbfcfd161f2d404e641e4c8fffffffb9bfc7", "10151c192029ebedefb3bbc67da9e8111111474b51", 12, 13, 70, 18, 5, 0, 0, 0, 0],
-    ["canva-EAHNX5Zday4", "Navy White Modern Professional Clinical Case Presentation", "Canva · saúde", "e7ebf3fbfbfd161d2d404b64274486ffffffb9bec7", "10131c191e29ebecefb3b9c689a2dc111111474951", 12, 13, 70, 14, 5, 0, 0, 0, 0],
-    ["canva-EAHNzhgR3xQ", "Blue Orange Gradient Modern Medical Case Review Presentation", "Canva · saúde", "f3ece7fdfcfb2d1e16644d408f491effffffc7bfb9", "1c1410291f19efedebc6bab3e8a67d111111514a47", 12, 13, 70, 16, 5, 0, 0, 0, 0],
-    ["canva-EAG1quLtr8c", "Pink and Blue Playful Modren Pediatrics Project Presentation", "Canva · saúde", "e7ecf3fbfcfd161f2d404e641e4c8fffffffb9bfc7", "10151c192029ebedefb3bbc67da9e8111111474b51", 2, 1, 70, 18, 3, 0, 0, 0, 0],
-    ["canva-EAHBjzYCDb4", "White and Pink Modern Medical Healthcare Presentation", "Canva · saúde", "f3e7ecfdfbfc2d161f64404e8f1f4bffffffc7b9bf", "1c1014291920efebedc6b3bbe481a811111151474a", 2, 1, 70, 14, 1, 0, 0, 0, 0],
+    ["canva-EAGEF6qCAQM", "Blue Illustrative Innovation in Medicine Presentation", "Canva · saúde", "e7ecf3fbfcfd161f2d404e641e4c8fffffffb9bfc7", "10151c192029ebedefb3bbc67da9e8111111474b51", 9, 0, 70, 18, 1, 0, 0, 0, 0],
+    ["canva-EAHQWti_TKY", "Grey Blue Modern Minimalist Medical Case Report Presentation", "Canva · saúde", "e7ecf3fbfcfd161f2d404e641e4c8fffffffb9bfc7", "10151c192029ebedefb3bbc67da9e8111111474b51", 12, 13, 70, 14, 5, 0, 0, 0, 0],
+    ["canva-EAHNX5Zday4", "Navy White Modern Professional Clinical Case Presentation", "Canva · saúde", "e7ebf3fbfbfd161d2d404b64274486ffffffb9bec7", "10131c191e29ebecefb3b9c689a2dc111111474951", 12, 13, 70, 16, 5, 0, 0, 0, 0],
+    ["canva-EAHNzhgR3xQ", "Blue Orange Gradient Modern Medical Case Review Presentation", "Canva · saúde", "f3ece7fdfcfb2d1e16644d408f491effffffc7bfb9", "1c1410291f19efedebc6bab3e8a67d111111514a47", 12, 13, 70, 18, 5, 0, 0, 0, 0],
+    ["canva-EAG1quLtr8c", "Pink and Blue Playful Modren Pediatrics Project Presentation", "Canva · saúde", "e7ecf3fbfcfd161f2d404e641e4c8fffffffb9bfc7", "10151c192029ebedefb3bbc67da9e8111111474b51", 2, 1, 70, 14, 3, 0, 0, 0, 0],
     ["canva-EAG73U7UHDc", "Blue and White Modern Business Proposal Presentation", "Canva · apresentação profissional", "e7ecf3fbfcfd161f2d404e641e4c8fffffffb9bfc7", "10151c192029ebedefb3bbc67da9e8111111474b51", 4, 1, 70, 16, 5, 0, 0, 0, 0],
     ["canva-EAGumw_v_CU", "Blue and Beige Simple Project Proposal Presentation", "Canva · apresentação profissional", "e7ecf3fbfcfd161f2d404e641e4c8fffffffb9bfc7", "10151c192029ebedefb3bbc67da9e8111111474b51", 4, 1, 70, 18, 5, 0, 0, 0, 0],
     ["canva-EAG2HqgKuIM", "Dark Blue Gradient Modern Professional Presentation", "Canva · apresentação profissional", "e7ebf3fbfbfd161d2d404c6423468affffffb9bec7", "10141c191f29ebecefb3bac685a4e0111111474a51", 4, 1, 70, 14, 5, 0, 0, 0, 0],
@@ -115,7 +109,7 @@
   /* ---------- estado salvo no navegador ---------- */
   let estado = { v:VERSAO, design:null, baralho:[], tema:null, personal:null, modo:"auto", estilo:"solido", vidro:0, ajustes:null };
   try { const s = JSON.parse(localStorage.getItem(CHAVE)||"null"); if (s && s.v===VERSAO) estado = Object.assign(estado, s); } catch {}
-  const CICLO_GALERIA = "canva-piloto-medico-46-v1";
+  const CICLO_GALERIA = "canva-piloto-medico-40-v1";
   function normalizaEstado() {
     if (estado.design && !byId.has(estado.design)) estado.design = null;
     if (estado.cicloGaleria !== CICLO_GALERIA || !Array.isArray(estado.baralho) || estado.baralho.some(id=>!byId.has(id)) || new Set(estado.baralho).size !== estado.baralho.length) estado.baralho = [];
