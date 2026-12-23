@@ -237,8 +237,7 @@ function format(raw,id,options={}){
  if(!raw.trim()&&!(t.kind==='coletivo'&&options.manual?.trim()))throw Error('Cole um trecho do prontuário antes de gerar.');
  let data=parse(raw);
  const clean=(v)=>v?.split('\n').filter(l=>((options.includeCid&&t.kind!=='coletivo'&&t.kind!=='restrito')||!cidLine.test(l))&&(t.kind==='assistencial'||!piiLine.test(l))).join('\n').trim();
- let report=[t.label.toLocaleUpperCase('pt-BR'),'MINUTA PARA REVISÃO PROFISSIONAL'];
- if(t.limit)report.push(t.limit);
+ let report=[t.label.replace(/\s*\(minuta\)\s*$/i,'').toLocaleUpperCase('pt-BR')];
  const supplied={};const allowed=new Set(t.sections);
  const fallback=t.kind==='assistencial'&&Object.keys(data).every(k=>['sourceNote','patient','age','birth','encounter','cpf','cid'].includes(k));
  if(t.kind!=='coletivo'){
@@ -258,7 +257,6 @@ function format(raw,id,options={}){
  if(t.kind==='assistencial'&&(options.includeUnclassified||fallback)){const v=clean(data.sourceNote);if(v){report.push('Trecho não classificado (conferir pertinência)\n'+v);supplied.sourceNote=true}}
  if(options.manual?.trim()){report.push(F.manual[0]+'\n'+options.manual.trim());supplied.manual=true;}
  const missing=[...(t.kind==='coletivo'?[]:!supplied.patient?[F.patient[0]]:[]),...t.required.filter(k=>!supplied[k]).map(k=>F[k][0])];
- if(missing.length)report.push('A CONFERIR ANTES DA EMISSÃO\n'+missing.map(k=>'• '+k).join('\n'));
  report.push('Local e data de emissão: ____________________\nMédico(a), CRM/UF e, se aplicável, RQE: ____________________\nContato e endereço profissional: ____________________\nAssinatura do profissional: ____________________');
  return {text:report.join('\n\n'),missing,recognized:Object.keys(supplied).length,unclassified:!!data.sourceNote&&!supplied.sourceNote,kind:t.kind};
 }
@@ -408,8 +406,8 @@ function formatChronological(raw,id,options={}){
  const isNarrative=mode==='resumido'||mode==='livre';
  const who=(k)=>source.find(e=>e.key===k)?.text.split('\n').find(l=>!hiddenId.test(l)&&!cidLine.test(l)&&!blankValue(l))?.trim();
  const isDocument=kind!=='coletivo';
- const parts=[t.label.toLocaleUpperCase('pt-BR'),'MINUTA PARA REVISÃO PROFISSIONAL'];
- if(t.limit)parts.push(t.limit);
+ const parts=[t.label.replace(/\s*\(minuta\)\s*$/i,'').toLocaleUpperCase('pt-BR')];
+ // Template notes and review lists stay on screen (hint/note), never in the document.
  if(isDocument){
   const identity=['Paciente: '+(who('patient')||'____________________'),'CPF do paciente (quando houver): '+(options.includeCpf&&kind!=='restrito'&&who('cpf') ? who('cpf').replace(/[^0-9.\- ]/g,'').trim()||'____________________':'____________________')];
   if(kind==='assistencial'&&who('age'))identity.push('Idade registrada: '+who('age'));
@@ -453,7 +451,7 @@ function formatChronological(raw,id,options={}){
    ?'Vincular data, hora, autoria, CRM/UF e assinatura a cada avaliação sem data.'
    :g.rows.some(e=>e.key==='author')
     ?'Conferir vínculo da autoria, CRM/UF e assinatura com a avaliação.'
-    :'Autor da avaliação, CRM/UF e assinatura a conferir: ____________________.';
+    :'Autor da avaliação, CRM/UF e assinatura: ____________________.';
   if(isNarrative){
    const lead=g.undated?'Também constam registros sem data explícita na fonte:':'Em '+g.label+':';
    const rows=g.rows.map(textLine);
@@ -476,7 +474,6 @@ function formatChronological(raw,id,options={}){
  }
  if(who('patient'))supplied.add('patient');
  const missing=[...(isDocument&&!supplied.has('patient')?['Identificação do paciente']:[]),...t.required.filter(k=>!supplied.has(k)).map(topicLabel)];
- if(missing.length)parts.push((isNarrative?'Antes da emissão, conferir: ':'A CONFERIR ANTES DA EMISSÃO\n')+missing.join(isNarrative?'; ':';\n')+'.');
  // Optional gaps are never filled with clinical assertions, nor required for export.
  // These are a separate, conditional review of only the chosen document's purpose.
  const sharedChecks={
@@ -493,7 +490,6 @@ function formatChronological(raw,id,options={}){
  };
  const check=(profileChecks[id]||sharedChecks[t.group]||[]).filter(k=>allowed.has(k)&&!supplied.has(k)&&!t.required.includes(k));
  const review=mode!=='resumido'&&kind!=='restrito'&&kind!=='coletivo'?check.slice(0,5).map(k=>attentionLabels[k]||topicLabel(k)): [];
- if(review.length)parts.push((isNarrative?'Se pertinentes à finalidade e efetivamente documentados, confira também: ':'CONFERÊNCIA COMPLEMENTAR, SE PERTINENTE À FINALIDADE\n')+review.join(isNarrative?'; ':';\n')+'.');
  if(internal)parts.push('Prontuário interno: registre data, hora, identificação, CRM/UF e assinatura no sistema institucional.');
  else if(isDocument)parts.push('Local e data de emissão: ____________________\nNome do(a) médico(a): ____________________\nCRM/UF: ____________________ · RQE (se houver): ____________________\nContato profissional (telefone ou e-mail): ____________________\nEndereço profissional: ____________________\nAssinatura do(a) médico(a): ____________________');
  return {text:parts.join('\n\n'),missing,review,recognized:supplied.size,unclassified,kind,omitted,dated:dated.length,undated:nondated.length};
