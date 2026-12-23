@@ -41,7 +41,7 @@ function invalidate(clear=false){
  if(clear){out.value='';out.disabled=true;status('Sem minuta');}
  else if(out.value){out.disabled=true;status('Desatualizada');msg('A entrada mudou. Gere uma nova minuta antes de copiar ou imprimir.',true);}
 }
-function material(){const s=ReportFiles.clean(out.value);return /^MINUTA PARA REVISÃO PROFISSIONAL$/m.test(s)?s:'MINUTA PARA REVISÃO PROFISSIONAL\n\n'+s;}
+function material(){return ReportFiles.clean(out.value);}
 function canUse(){return current&&rev.checked&&!!out.value.trim();}
 function clearCase(focus=true){src.value='';manual.value='';raw.checked=cid.checked=cpf.checked=false;invalidate(true);msg('O documento aparecerá aqui. Você poderá editar, copiar ou imprimir.');if(focus)src.focus();}
 for(const node of [src,manual])node.addEventListener('input',()=>invalidate());
@@ -56,7 +56,7 @@ el('generate').addEventListener('click',()=>{
  try{
  const t=readActive();const r=Report.formatChronological(src.value,t.id,{format:format.value,includeCid:cid.checked,includeCpf:cpf.checked,includeUnclassified:raw.checked,manual:manual.value});
  out.value=ReportFiles.clean(r.text);current=true;out.disabled=false;rev.disabled=false;rev.checked=false;status('Minuta');buttons();
- const issues=[];if(r.omitted)issues.push('No formato resumido, '+r.omitted+' trecho(s) complementares não foram incluídos.');if(r.undated)issues.push('Os registros sem data explícita aparecem separados, na ordem do texto original.');if(r.missing.length)issues.push(r.missing.length+' campo(s) a conferir, indicados no final do texto.');if(r.unclassified)issues.push('O trecho não classificado não entrou na minuta. Revise o original ou acrescente o que for necessário.');if(r.kind==='externo'||r.kind==='restrito')issues.push('Confirme quais informações podem ser entregues ao destinatário.');
+ const issues=[];if(r.omitted)issues.push('No formato resumido, '+r.omitted+' trecho(s) complementares não foram incluídos.');if(r.undated)issues.push('Os registros sem data explícita aparecem separados, na ordem do texto original.');if(r.missing.length)issues.push('Antes de emitir, confira: '+r.missing.join('; ')+'.');if(r.review&&r.review.length)issues.push('Se pertinente à finalidade e documentado, confira também: '+r.review.join('; ')+'.');if(r.unclassified)issues.push('O trecho não classificado não entrou na minuta. Revise o original ou acrescente o que for necessário.');if(r.kind==='externo'||r.kind==='restrito')issues.push('Confirme quais informações podem ser entregues ao destinatário.');
  msg(issues.length?issues.join(' '):'Minuta organizada. Confira os achados, a finalidade e o destinatário.',issues.length>0);out.focus();
  }catch(e){invalidate(true);msg(e.message,true);src.focus();}
 });

@@ -711,8 +711,9 @@ export function createSummary(state = {}) {
   locomotor.push(detailClause('o evento foi descrito como',state.locomotorEvent),selected(state.locomotorSymptoms).length?`foram relatados ${listText(selected(state.locomotorSymptoms))}`:'',detailClause('a dor e sua repercussão funcional foram descritas como',state.locomotorPainHistory),detailClause('nos antecedentes osteoarticulares, constam',state.locomotorPreviousHistory));
   if(locomotor.filter(Boolean).length) history.push(fluidFlow('',locomotor.filter(Boolean)));
 
-  if(clean(state.otherSymptoms)) history.push(directReport(state.otherSymptoms));
-  else if(Object.hasOwn(state,'otherSymptoms') || state.otherSymptomsStatus==='nao') history.push('Sem outros relatos ou queixas clínicas.');
+  // Campo vazio ou pulado não vira negativa: só registra "sem outros relatos" quando o médico negou.
+  if(clean(state.otherSymptoms) && !denies(state.otherSymptoms)) history.push(directReport(state.otherSymptoms));
+  else if(denies(state.otherSymptoms) || state.otherSymptomsStatus==='nao') history.push('Sem outros relatos ou queixas clínicas.');
   else if(state.otherSymptomsStatus==='sim') history.push('Foram referidos outros sintomas.');
   if (clean(state.intake)) history.push(`Sobre hidratação e eliminações, ${sentence(lowerFirst(state.intake))}`);
   const examination = createPhysicalExam(state);
