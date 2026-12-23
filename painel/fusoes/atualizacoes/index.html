@@ -1,0 +1,18 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="painel-sem-aparencia" content="1"><title>Atualizações • Painel Pediátrico</title><style>*{box-sizing:border-box}html,body{margin:0;height:100%}body{display:flex;flex-direction:column;background:#f4efe7;color:#1d1a16;font:15px/1.45 "Inter",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+@media (prefers-color-scheme:dark){body{background:#15130f;color:#efe9df}.abas button,.ext a{background:#221f1a!important;color:#efe9df!important;border-color:#3a342b!important}}
+header{padding:10px 14px 8px;border-bottom:1px solid rgba(0,0,0,.12)}.l1{display:flex;align-items:center;gap:10px;justify-content:space-between}
+h1{margin:0;font-size:clamp(18px,4vw,24px);letter-spacing:-.4px}.sub{margin:2px 0 8px;opacity:.7;font-size:13px}
+a.voltar,a.cheia{font-size:12px;text-decoration:none;padding:6px 10px;border-radius:999px;border:1px solid rgba(0,0,0,.15);color:inherit;opacity:.8;white-space:nowrap}
+.abas{display:flex;gap:6px;overflow-x:auto;padding-bottom:4px;scrollbar-width:thin}.abas button{flex:0 0 auto;border:1px solid #d9cfc0;background:#fffaf3;color:#1d1a16;border-radius:999px;padding:7px 12px;font:600 13px/1 inherit;cursor:pointer}
+.abas button[aria-selected="true"]{background:#8a5a2b!important;color:#fff!important;border-color:#8a5a2b!important}
+.ext{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px;font-size:12px}.ext span{opacity:.65}.ext a{border:1px dashed #cdbfab;border-radius:999px;padding:4px 9px;text-decoration:none;color:inherit;background:#fffaf3}
+iframe{flex:1;width:100%;border:0;background:#fff}</style></head><body>
+<header><div class="l1"><h1>Atualizações</h1><a class="cheia" id="cheia" href="#" target="_top">Abrir só esta ferramenta ↗</a></div>
+<p class="sub">4 ferramentas de estudo e atualização reunidas em um só site. Cada uma funciona inteira aqui dentro, sem nada retirado.</p>
+<nav class="abas" role="tablist" aria-label="Ferramentas"><button role="tab" type="button" data-s="catalogo-pediatrico" aria-selected="false">Atualizações em Pediatria</button><button role="tab" type="button" data-s="briefings-diarios" aria-selected="false">Briefings Diários</button><button role="tab" type="button" data-s="estudo-continuado" aria-selected="false">Estudo Continuado</button><button role="tab" type="button" data-s="revisao-pediatrica-continua" aria-selected="false">Revisão Pediátrica Contínua</button></nav>
+</header>
+<iframe id="quadro" title="Ferramenta selecionada" src="about:blank"></iframe>
+<script>(function(){var bs=[].slice.call(document.querySelectorAll('.abas button')),q=document.getElementById('quadro'),c=document.getElementById('cheia');
+function abre(s){bs.forEach(function(b){b.setAttribute('aria-selected',String(b.dataset.s===s))});q.src='/'+s+'/';c.href='/'+s+'/';if(location.hash!=='#'+s)history.replaceState(null,'','#'+s)}
+bs.forEach(function(b){b.addEventListener('click',function(){abre(b.dataset.s)})});
+var h=location.hash.slice(1);abre(bs.some(function(b){return b.dataset.s===h})?h:bs[0].dataset.s)})();</script></body></html>
