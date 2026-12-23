@@ -1,0 +1,75 @@
+/* Acervo visual decorativo independente do tema. Somente opt-in por desenho.
+   Nunca aplicar texturas diretamente a textos/controles clínicos.
+   data-ivac-fundo muda exclusivamente por Novo design; Novo tema / Claro/Escuro
+   podem alterar os tokens cromáticos já existentes, não data-ivac-fundo.
+   Todos os elementos de conteúdo devem ter data-ivac-superficie="opaca".
+   Sem :has(), scripts, recursos de internet ou alterações de estrutura. */
+@media screen {
+  html[data-ivac-fundo] { --ivac-fundo-img: none; --ivac-fundo-base:var(--ivac-bg,#e8e8e2); }
+  /* Fallback sem pintura decorativa se color-mix não estiver disponível. */
+  html[data-ivac-fundo] body { background-color: var(--ivac-fundo-base); }
+  @supports (color:color-mix(in srgb,white,transparent)) {
+    html[data-ivac-fundo] body {
+      background-color: var(--ivac-fundo-base);
+      background-image: linear-gradient(color-mix(in srgb,var(--ivac-fundo-base) 84%,transparent),color-mix(in srgb,var(--ivac-fundo-base) 84%,transparent)),var(--ivac-fundo-img) !important;
+      background-position: center center;
+      background-repeat: no-repeat;
+      background-size: cover;
+    }
+  }
+  html[data-ivac-fundo] [data-ivac-superficie="opaca"] {
+    background-color:var(--ivac-superficie,#fff) !important;
+    background-image:none !important;
+    color:var(--ivac-texto,#14202b) !important;
+    opacity:1;
+  }
+  html[data-ivac-fundo="arquitetura-grid"] { --ivac-fundo-img: url("assets/01-arquitetura-grid.svg"); }
+  html[data-ivac-fundo="resort-editorial"] { --ivac-fundo-img: url("assets/02-resort-editorial.svg"); }
+  html[data-ivac-fundo="performance-gradient"] { --ivac-fundo-img: url("assets/03-performance-gradient.svg"); }
+  html[data-ivac-fundo="contabilidade-noir"] { --ivac-fundo-img: url("assets/04-contabilidade-noir.svg"); }
+  html[data-ivac-fundo="portfolio-noir"] { --ivac-fundo-img: url("assets/05-portfolio-noir.svg"); }
+  html[data-ivac-fundo="atelier-creme"] { --ivac-fundo-img: url("assets/06-atelier-creme.svg"); }
+  html[data-ivac-fundo="editorial-fotografico"] { --ivac-fundo-img: url("assets/07-editorial-fotografico.svg"); }
+  html[data-ivac-fundo="tech-console"] { --ivac-fundo-img: url("assets/08-tech-console.svg"); }
+  html[data-ivac-fundo="luxo-botanico"] { --ivac-fundo-img: url("assets/09-luxo-botanico.svg"); }
+  html[data-ivac-fundo="branding-monocromatico"] { --ivac-fundo-img: url("assets/10-branding-monocromatico.svg"); }
+  html[data-ivac-fundo="galeria-assimetrica"] { --ivac-fundo-img: url("assets/11-galeria-assimetrica.svg"); }
+  html[data-ivac-fundo="caqui-modular"] { --ivac-fundo-img: url("assets/12-caqui-modular.svg"); }
+  html[data-ivac-fundo="equilibrio-suave"] { --ivac-fundo-img: url("assets/13-equilibrio-suave.svg"); }
+  html[data-ivac-fundo="mentoria-indice"] { --ivac-fundo-img: url("assets/14-mentoria-indice.svg"); }
+  html[data-ivac-fundo="estudio-arquitetura"] { --ivac-fundo-img: url("assets/15-estudio-arquitetura.svg"); }
+  html[data-ivac-fundo="marketing-bento"] { --ivac-fundo-img: url("assets/16-marketing-bento.svg"); }
+  html[data-ivac-fundo="academia-power"] { --ivac-fundo-img: url("assets/17-academia-power.svg"); }
+  html[data-ivac-fundo="elegancia-rose"] { --ivac-fundo-img: url("assets/18-elegancia-rose.svg"); }
+  html[data-ivac-fundo="comunicacao-friendly"] { --ivac-fundo-img: url("assets/19-comunicacao-friendly.svg"); }
+  html[data-ivac-fundo="marfim-tipografico"] { --ivac-fundo-img: url("assets/20-marfim-tipografico.svg"); }
+  html[data-ivac-fundo="portfolio-contrastado"] { --ivac-fundo-img: url("assets/21-portfolio-contrastado.svg"); }
+  html[data-ivac-fundo="ilustracao-swiss"] { --ivac-fundo-img: url("assets/22-ilustracao-swiss.svg"); }
+  html[data-ivac-fundo="tech-varejo"] { --ivac-fundo-img: url("assets/23-tech-varejo.svg"); }
+  html[data-ivac-fundo="boutique-verde"] { --ivac-fundo-img: url("assets/24-boutique-verde.svg"); }
+  html[data-ivac-fundo="profissional-bold"] { --ivac-fundo-img: url("assets/25-profissional-bold.svg"); }
+  html[data-ivac-fundo="arte-azul-marfim"] { --ivac-fundo-img: url("assets/26-arte-azul-marfim.svg"); }
+  html[data-ivac-fundo="menu-gastronomia"] { --ivac-fundo-img: url("assets/27-menu-gastronomia.svg"); }
+  html[data-ivac-fundo="marmore-mineral"] { --ivac-fundo-img: url("assets/28-marmore-mineral.svg"); }
+  html[data-ivac-fundo="linho-natural"] { --ivac-fundo-img: url("assets/29-linho-natural.svg"); }
+  html[data-ivac-fundo="pediatria-estetoscopio"] { --ivac-fundo-img: url("assets/30-pediatria-estetoscopio.svg"); }
+  html[data-ivac-fundo="pediatria-brinquedos"] { --ivac-fundo-img: url("assets/31-pediatria-brinquedos.svg"); }
+  html[data-ivac-fundo="pediatria-celeste"] { --ivac-fundo-img: url("assets/32-pediatria-celeste.svg"); }
+  html[data-ivac-fundo="clinica-simbolos"] { --ivac-fundo-img: url("assets/33-clinica-simbolos.svg"); }
+  html[data-ivac-fundo="malha-tecnologica"] { --ivac-fundo-img: url("assets/34-malha-tecnologica.svg"); }
+  html[data-ivac-fundo="madeira-artesanal"] { --ivac-fundo-img: url("assets/35-madeira-artesanal.svg"); }
+  html[data-ivac-fundo="escultura-abstrata"] { --ivac-fundo-img: url("assets/36-escultura-abstrata.svg"); }
+  html[data-ivac-fundo="aquarela-verde"] { --ivac-fundo-img: url("assets/37-aquarela-verde.svg"); }
+  html[data-ivac-fundo="vidro-futurista"] { --ivac-fundo-img: url("assets/38-vidro-futurista.svg"); }
+  html[data-ivac-fundo="pediatria-baloes"] { --ivac-fundo-img: url("assets/39-pediatria-baloes.svg"); }
+  html[data-ivac-fundo="ardosia-editorial"] { --ivac-fundo-img: url("assets/40-ardosia-editorial.svg"); }
+  html[data-ivac-fundo="moldura-floral"] { --ivac-fundo-img: url("assets/41-moldura-floral.svg"); }
+  html[data-ivac-fundo="convite-serifa"] { --ivac-fundo-img: url("assets/42-convite-serifa.svg"); }
+  html[data-ivac-fundo="moda-editorial"] { --ivac-fundo-img: url("assets/43-moda-editorial.svg"); }
+  html[data-ivac-fundo="interior-arquitetonico"] { --ivac-fundo-img: url("assets/44-interior-arquitetonico.svg"); }
+  html[data-ivac-fundo="portal-tecnologico"] { --ivac-fundo-img: url("assets/45-portal-tecnologico.svg"); }
+  html[data-ivac-fundo="pediatria-arco-iris"] { --ivac-fundo-img: url("assets/46-pediatria-arco-iris.svg"); }
+  html[data-ivac-fundo="colagem-vellum"] { --ivac-fundo-img: url("assets/47-colagem-vellum.svg"); }
+  html[data-ivac-fundo="pediatria-barquinhos"] { --ivac-fundo-img: url("assets/48-pediatria-barquinhos.svg"); }
+}
+@media print{html[data-ivac-fundo] body{background-image:none!important}}
