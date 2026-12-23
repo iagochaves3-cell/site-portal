@@ -78,9 +78,9 @@
   }
 
   function therapyCard(t, w, am) {
-    var h = '';
+    var h = '', vistos = {};
     t.sources.forEach(function (s) {
-      var d = s.data || {}; var r;
+      var d = s.data || {}; var r; var chave = s.site + JSON.stringify(d); if (vistos[chave]) return; vistos[chave] = 1;
       if (s.site === 'PRESCRIÇÃO INTEGRAL') r = calcPI(d, w, am); else if (/Doses e C/.test(s.site)) r = calcED(d, w); else r = calcPF(d, w);
       var pres = Array.isArray(d.presentations) ? d.presentations.map(function (p) { return esc(p.label || ''); }).filter(Boolean) : [];
       var fontes = Array.isArray(d.sources) ? d.sources.map(function (u) { return typeof u === 'string' ? link(u) : link(u.url, u.title); }) : [];
