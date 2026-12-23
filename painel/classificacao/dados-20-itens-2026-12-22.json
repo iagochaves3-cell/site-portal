@@ -1,0 +1,605 @@
+{
+  "atualizado": "2026-12-22",
+  "legenda": {
+    "A": "Recomendação forte com evidência de alta qualidade (ou grau A declarado na fonte; ex.: GRADE 1A, SIGN A)",
+    "B": "Evidência de qualidade moderada (ou grau B declarado; ex.: AAP Grade B, IDSA forte/moderada, AES Level B)",
+    "C": "Recomendação fraca, evidência baixa/muito baixa ou consenso de especialistas (graus C/D)",
+    "sem grau declarado": "A fonte não declara grau; nenhum grau foi atribuído",
+    "off_label": "Julgado pela bula brasileira para indicação, idade e via",
+    "literatura_internacional": "'sim' quando a base principal é diretriz ou estudo internacional, sem fonte brasileira (SBP, MS, Anvisa, SES-MG, PBH) que recomende o uso",
+    "protocolo_local": "'sim' quando aparece nas regras R01–R138 do médico, nas planilhas do Drive (protocolo institucional; Folha ABRAMEDE 2022) ou na regra declarada de dexametasona no crupe",
+    "grau_original": "Texto do grau como está na fonte; quando há mais de uma fonte com grau, todas são citadas"
+  },
+  "itens": [
+    {
+      "n": 1,
+      "medicamento": "Paracetamol",
+      "indicacao": "Febre/dor",
+      "recomendacao": "sem grau declarado",
+      "grau_original": "SBP 2021 recomenda 10–15 mg/kg/dose (máx. 75 mg/kg/dia), sem grau ou nível de evidência para antitérmicos",
+      "off_label": "não",
+      "off_label_motivo": "",
+      "literatura_internacional": "não",
+      "protocolo_local": "sim",
+      "protocolo_local_onde": "Regras R01–R138, R30 (avaliar dipirona, paracetamol e ibuprofeno quando pertinentes; não associar AINEs indiscriminadamente); protocolo institucional (xlsx), seção 9: febre 'se necessário' com dose e volume fixos (sem citar fármaco)",
+      "fontes": [
+        {
+          "titulo": "SBP — Manejo da Febre Aguda (DC Pediatria Ambulatorial e Infectologia)",
+          "url": "https://www.sbp.com.br/fileadmin/user_upload/23229e-DC_Manejo_da_febre_aguda_SITE.pdf",
+          "ano": "2021"
+        },
+        {
+          "titulo": "Bula paracetamol gotas 200 mg/mL (Medley) — texto reproduzido por dr.consulta",
+          "url": "https://drconsulta.com/conteudo/paracetamol-gotas-medley-bula/",
+          "ano": "2019"
+        }
+      ],
+      "nota": "Bula: abaixo de 11 kg ou 2 anos, consultar o médico; SBP: único antitérmico recomendado em menores de 1 mês."
+    },
+    {
+      "n": 2,
+      "medicamento": "Dipirona",
+      "indicacao": "Febre/dor",
+      "recomendacao": "sem grau declarado",
+      "grau_original": "SBP 2021: 10–12 mg/kg/dose, sem grau ou nível de evidência",
+      "off_label": "não",
+      "off_label_motivo": "",
+      "literatura_internacional": "não",
+      "protocolo_local": "sim",
+      "protocolo_local_onde": "Regras R01–R138, R30 (avaliar dipirona, paracetamol e ibuprofeno quando pertinentes; não associar AINEs indiscriminadamente)",
+      "fontes": [
+        {
+          "titulo": "SBP — Manejo da Febre Aguda (DC Pediatria Ambulatorial e Infectologia)",
+          "url": "https://www.sbp.com.br/fileadmin/user_upload/23229e-DC_Manejo_da_febre_aguda_SITE.pdf",
+          "ano": "2021"
+        },
+        {
+          "titulo": "Bula Novalgina gotas (dipirona 500 mg/mL; Sanofi/Opella) — texto reproduzido por Drogaria Araujo",
+          "url": "https://www.araujo.com.br/bula/Novalgina-Gotas-20ml-Dipirona",
+          "ano": "s/d"
+        }
+      ],
+      "nota": "Bula: contraindicada em menores de 3 meses ou com menos de 5 kg."
+    },
+    {
+      "n": 3,
+      "medicamento": "Ibuprofeno",
+      "indicacao": "Febre/dor",
+      "recomendacao": "sem grau declarado",
+      "grau_original": "SBP 2021: 5–10 mg/kg/dose, sem grau ou nível de evidência",
+      "off_label": "não",
+      "off_label_motivo": "",
+      "literatura_internacional": "não",
+      "protocolo_local": "sim",
+      "protocolo_local_onde": "Regras R01–R138, R30 (avaliar dipirona, paracetamol e ibuprofeno quando pertinentes; não associar AINEs indiscriminadamente)",
+      "fontes": [
+        {
+          "titulo": "SBP — Manejo da Febre Aguda (DC Pediatria Ambulatorial e Infectologia)",
+          "url": "https://www.sbp.com.br/fileadmin/user_upload/23229e-DC_Manejo_da_febre_aguda_SITE.pdf",
+          "ano": "2021"
+        },
+        {
+          "titulo": "Bula Alivium gotas 50 mg/mL (ibuprofeno; Cosmed/Brainfarma) — texto reproduzido por Drogaria Araujo",
+          "url": "https://www.araujo.com.br/bula/Alivium-50mg/ml-Gotas-com-30ml",
+          "ano": "s/d"
+        }
+      ],
+      "nota": "Bula: contraindicado em menores de 6 meses; SBP não recomenda alternar ou associar antitérmicos."
+    },
+    {
+      "n": 4,
+      "medicamento": "Ondansetrona",
+      "indicacao": "Vômitos na gastroenterite aguda",
+      "recomendacao": "C",
+      "grau_original": "ESPGHAN/ESPID 2014: (II, B) — recomendação forte, evidência de baixa qualidade ('may be effective'; aguarda liberação de segurança)",
+      "off_label": "sim",
+      "off_label_motivo": "Gastroenterite não consta na bula brasileira (indicações: náusea/vômito por quimio/radioterapia ≥6 meses e pós-operatório ≥1 mês)",
+      "literatura_internacional": "não",
+      "protocolo_local": "sim",
+      "protocolo_local_onde": "Regras R01–R138, R30 e R32 (avaliar ondansetrona no módulo gastroenterite)",
+      "fontes": [
+        {
+          "titulo": "Ministério da Saúde — Manejo do paciente com diarreia (cartaz), cópia no Portal de Boas Práticas IFF/Fiocruz",
+          "url": "https://portaldeboaspraticas.iff.fiocruz.br/wp-content/uploads/2026/07/manejo-do-paciente-com-diarreia-avaliacao-do-estado-do-paciente.pdf",
+          "ano": "s/d"
+        },
+        {
+          "titulo": "ESPGHAN/ESPID — Evidence-based guidelines for the management of acute gastroenteritis in children in Europe: update 2014 (JPGN 2014;59:132-52)",
+          "url": "https://scispace.com/pdf/european-society-for-pediatric-gastroenterology-hepatology-5bjcwher3v.pdf",
+          "ano": "2014"
+        },
+        {
+          "titulo": "Canadian Paediatric Society — Emergency department use of oral ondansetron for acute gastroenteritis-related vomiting (reafirmado em 2026)",
+          "url": "https://cps.ca/documents/position/oral-ondansetron",
+          "ano": "2018"
+        },
+        {
+          "titulo": "Bula profissional cloridrato de ondansetrona (Fresenius Kabi Brasil)",
+          "url": "https://fresenius-kabi.com/br/documents/2.Bula_Profissional_de_sa%C3%BAde_cl.ondansetrona.pdf",
+          "ano": "s/d"
+        }
+      ],
+      "nota": "MS (Plano B, vômitos persistentes): 2 mg 6 m–2 a, 4 mg 2–10 a; CPS: dose única 0,15 mg/kg (máx. 8 mg) a partir de 6 meses."
+    },
+    {
+      "n": 5,
+      "medicamento": "Dexametasona",
+      "indicacao": "Crupe (laringotraqueobronquite)",
+      "recomendacao": "sem grau declarado",
+      "grau_original": "SBP 2017: 0,15 mg/kg (leve) a 0,6 mg/kg (grave), dose única VO/parenteral, sem grau; Cochrane 2023 avalia certeza da evidência por desfecho, não emite grau de recomendação",
+      "off_label": "sim",
+      "off_label_motivo": "Crupe/laringite não consta entre as indicações da bula (Decadron, Aché)",
+      "literatura_internacional": "não",
+      "protocolo_local": "sim",
+      "protocolo_local_onde": "Regra declarada pelo médico: 0,6 mg/kg no crupe, teto 10 mg em pediatria (12 mg adulto); R22 lista dexametasona no módulo tosse",
+      "fontes": [
+        {
+          "titulo": "SBP — Crupe Viral e Bacteriano (Guia Prático de Conduta nº 1, DC de Emergências)",
+          "url": "https://www.sbp.com.br/fileadmin/user_upload/2017/01/Emergncia-Crupe-Viral-e-Bacteriano.pdf",
+          "ano": "2017"
+        },
+        {
+          "titulo": "Cochrane — Glucocorticoids for croup in children (Aregbesola et al., CD001955.pub5)",
+          "url": "https://doi.org/10.1002/14651858.CD001955.pub5",
+          "ano": "2023"
+        },
+        {
+          "titulo": "Bula Decadron (dexametasona; Aché) — texto reproduzido por bulas.med.br",
+          "url": "https://www.bulas.med.br/p/bulas-de-medicamentos/bula/1406400/decadron-comprimido.htm",
+          "ano": "s/d"
+        }
+      ],
+      "nota": "SBP 0,15–0,6 mg/kg × regra local 0,6 mg/kg (teto 10 mg) × Cochrane 2023: 0,15 mg/kg pode ser tão eficaz quanto 0,6 mg/kg."
+    },
+    {
+      "n": 6,
+      "medicamento": "Prednisolona",
+      "indicacao": "Crise de asma",
+      "recomendacao": "A",
+      "grau_original": "PBH 2020: 'PREDNISOLONA na primeira hora: VO 1–2 mg/kg (1A)' (GRADE 1A); SIGN 158: grau A (corticoide oral precoce); SBP 2025: 1–2 mg/kg/dia por 3–5 dias, sem grau",
+      "off_label": "não",
+      "off_label_motivo": "",
+      "literatura_internacional": "não",
+      "protocolo_local": "sim",
+      "protocolo_local_onde": "Regras R22–R23 (prednisolona no módulo tosse, que diferencia broncoespasmo); módulo broncoespasmo R91–R100 cita só salbutamol",
+      "fontes": [
+        {
+          "titulo": "SMSA Belo Horizonte — Protocolo Colaborativo: Manejo da Exacerbação Asmática na Infância (2 a 12 anos)",
+          "url": "https://prefeitura.pbh.gov.br/sites/default/files/estrutura-de-governo/saude/2026/11-3-26_smsa_prtcl_manejo_asma-2020.pdf",
+          "ano": "2020"
+        },
+        {
+          "titulo": "SBP — Uso de corticosteroides sistêmicos em doenças alérgicas em Pediatria (Documento Científico nº 220, DC de Alergia)",
+          "url": "https://www.sbp.com.br/fileadmin/user_upload/24860b-DC_-_Uso_Corticosteroides_Sistemicos_em_DcsAlergicas_em_Pediatria.pdf",
+          "ano": "2025"
+        },
+        {
+          "titulo": "SIGN 158 / BTS — British guideline on the management of asthma, Quick Reference Guide (revisão 2019)",
+          "url": "https://www.sign.ac.uk/media/1383/qrg158.pdf",
+          "ano": "2019"
+        },
+        {
+          "titulo": "Bula profissional prednisolona solução oral (Eurofarma)",
+          "url": "https://eurofarma.com.br/produtos/bulas/healthcare/pt/bula-prednisolona-solucao.pdf",
+          "ano": "s/d"
+        }
+      ],
+      "nota": "PBH: máx. 60 mg/dia; SIGN: dose fixa por idade (10 mg <2 a; 20 mg 2–5 a; 30–40 mg >5 a)."
+    },
+    {
+      "n": 7,
+      "medicamento": "Salbutamol inalatório",
+      "indicacao": "Crise de asma/sibilância",
+      "recomendacao": "A",
+      "grau_original": "PBH 2020: spray com espaçador de 20/20 min, GRADE 1A; SIGN 158: grau A (β2 inalatório 1ª linha; pMDI + espaçador)",
+      "off_label": "não",
+      "off_label_motivo": "",
+      "literatura_internacional": "não",
+      "protocolo_local": "sim",
+      "protocolo_local_onde": "Regras R91–R100 (módulo broncoespasmo: salbutamol 100 mcg/jato, esquema personalizado R93; não usar de rotina na bronquiolite, R91)",
+      "fontes": [
+        {
+          "titulo": "SMSA Belo Horizonte — Protocolo Colaborativo: Manejo da Exacerbação Asmática na Infância (2 a 12 anos)",
+          "url": "https://prefeitura.pbh.gov.br/sites/default/files/estrutura-de-governo/saude/2026/11-3-26_smsa_prtcl_manejo_asma-2020.pdf",
+          "ano": "2020"
+        },
+        {
+          "titulo": "SIGN 158 / BTS — British guideline on the management of asthma, Quick Reference Guide (revisão 2019)",
+          "url": "https://www.sign.ac.uk/media/1383/qrg158.pdf",
+          "ano": "2019"
+        },
+        {
+          "titulo": "Bula Aerolin spray (salbutamol 100 mcg/jato; GSK Brasil)",
+          "url": "https://br.gsk.com/media/5wtj4ekh/aerolin-spray.pdf",
+          "ano": "s/d"
+        }
+      ],
+      "nota": ""
+    },
+    {
+      "n": 8,
+      "medicamento": "Brometo de ipratrópio",
+      "indicacao": "Crise de asma moderada a grave",
+      "recomendacao": "A",
+      "grau_original": "PBH 2020: 'já no primeiro atendimento com cada dose do β2-agonista (GRADE 1 A)' no texto e 2A no fluxograma; SIGN 158: grau A",
+      "off_label": "não",
+      "off_label_motivo": "",
+      "literatura_internacional": "não",
+      "protocolo_local": "não",
+      "protocolo_local_onde": "Não consta nas regras R01–R138 nem nas planilhas (protocolo institucional; Folha ABRAMEDE 2022)",
+      "fontes": [
+        {
+          "titulo": "SMSA Belo Horizonte — Protocolo Colaborativo: Manejo da Exacerbação Asmática na Infância (2 a 12 anos)",
+          "url": "https://prefeitura.pbh.gov.br/sites/default/files/estrutura-de-governo/saude/2026/11-3-26_smsa_prtcl_manejo_asma-2020.pdf",
+          "ano": "2020"
+        },
+        {
+          "titulo": "SIGN 158 / BTS — British guideline on the management of asthma, Quick Reference Guide (revisão 2019)",
+          "url": "https://www.sign.ac.uk/media/1383/qrg158.pdf",
+          "ano": "2019"
+        },
+        {
+          "titulo": "Bula profissional Atrovent (brometo de ipratrópio; Boehringer Ingelheim) — texto reproduzido por bulas.med.br",
+          "url": "https://www.bulas.med.br/bula/atrovent-profissional",
+          "ano": "s/d"
+        }
+      ],
+      "nota": "PBH: 1A no texto × 2A no fluxograma (mesmo documento); usar só nas primeiras 2–3 h."
+    },
+    {
+      "n": 9,
+      "medicamento": "Sulfato de magnésio EV",
+      "indicacao": "Crise de asma grave",
+      "recomendacao": "A",
+      "grau_original": "PBH 2020: GRADE 1A em maiores de 5 anos e 2D em menores de 5 anos (25–75 mg/kg, máx. 2 g, EV em 20–30 min); SIGN 158: grau B (EV 40 mg/kg)",
+      "off_label": "sim",
+      "off_label_motivo": "Asma não consta na bula (indicações: hipomagnesemia e convulsões por uremia, eclâmpsia e tétano)",
+      "literatura_internacional": "não",
+      "protocolo_local": "não",
+      "protocolo_local_onde": "Não consta nas regras R01–R138 nem nas planilhas (protocolo institucional; Folha ABRAMEDE 2022)",
+      "fontes": [
+        {
+          "titulo": "SMSA Belo Horizonte — Protocolo Colaborativo: Manejo da Exacerbação Asmática na Infância (2 a 12 anos)",
+          "url": "https://prefeitura.pbh.gov.br/sites/default/files/estrutura-de-governo/saude/2026/11-3-26_smsa_prtcl_manejo_asma-2020.pdf",
+          "ano": "2020"
+        },
+        {
+          "titulo": "SIGN 158 / BTS — British guideline on the management of asthma, Quick Reference Guide (revisão 2019)",
+          "url": "https://www.sign.ac.uk/media/1383/qrg158.pdf",
+          "ano": "2019"
+        },
+        {
+          "titulo": "Bula sulfato de magnésio 50% injetável (Casula & Vasconcelos) — texto reproduzido por bulas.med.br",
+          "url": "https://www.bulas.med.br/p/bulas-de-medicamentos/bula/1356963/sulfato-de-magnesio-50.htm",
+          "ano": "s/d"
+        }
+      ],
+      "nota": "Menores de 5 anos: PBH 2D (equivale a C); SIGN grau B para EV em crianças."
+    },
+    {
+      "n": 10,
+      "medicamento": "Amoxicilina",
+      "indicacao": "Otite média aguda",
+      "recomendacao": "B",
+      "grau_original": "AAP 2013, KAS 4A: Evidence Quality Grade B, Strength: Recommendation",
+      "off_label": "não",
+      "off_label_motivo": "",
+      "literatura_internacional": "não",
+      "protocolo_local": "sim",
+      "protocolo_local_onde": "Regras R106 e R113 (amoxicilina 80–90 mg/kg/dia em 2 tomadas como 1ª linha quando indicada)",
+      "fontes": [
+        {
+          "titulo": "SMSA Belo Horizonte — D.R.A. Protocolo: Doenças Respiratórias Agudas",
+          "url": "https://www.medicina.ufmg.br/inct/wp-content/uploads/sites/30/2015/02/Protocolo-doenca-respiratoria-aguda-PBH-2015-04-10-2016.pdf",
+          "ano": "2015"
+        },
+        {
+          "titulo": "AAP — The diagnosis and management of acute otitis media (Lieberthal et al., Pediatrics 2013;131:e964)",
+          "url": "https://www.aepap.org/sites/default/files/oma_aap_2013.pdf",
+          "ano": "2013"
+        },
+        {
+          "titulo": "Bula Amoxil suspensão oral (amoxicilina; GSK Brasil)",
+          "url": "https://br.gsk.com/media/lgkkugnq/amoxil-suspens%C3%A3o-oral-10-2025.pdf",
+          "ano": "2025"
+        }
+      ],
+      "nota": "PBH 2015: amoxicilina 1ª opção sem dose por peso na seção; regra local e bula (seção de eficácia) citam 80–90 mg/kg/dia."
+    },
+    {
+      "n": 11,
+      "medicamento": "Amoxicilina",
+      "indicacao": "Pneumonia adquirida na comunidade",
+      "recomendacao": "B",
+      "grau_original": "IDSA/PIDS 2011, recomendação 42: forte, evidência de qualidade moderada",
+      "off_label": "não",
+      "off_label_motivo": "",
+      "literatura_internacional": "não",
+      "protocolo_local": "não",
+      "protocolo_local_onde": "Não consta como indicação nas regras (R91 cita pneumonia só para componente obstrutivo); planilhas sem item",
+      "fontes": [
+        {
+          "titulo": "SMSA Belo Horizonte — D.R.A. Protocolo: Doenças Respiratórias Agudas",
+          "url": "https://www.medicina.ufmg.br/inct/wp-content/uploads/sites/30/2015/02/Protocolo-doenca-respiratoria-aguda-PBH-2015-04-10-2016.pdf",
+          "ano": "2015"
+        },
+        {
+          "titulo": "IDSA/PIDS — Management of CAP in infants and children older than 3 months (Bradley et al., Clin Infect Dis 2011)",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3202323",
+          "ano": "2011"
+        },
+        {
+          "titulo": "Bula Amoxil suspensão oral (amoxicilina; GSK Brasil)",
+          "url": "https://br.gsk.com/media/lgkkugnq/amoxil-suspens%C3%A3o-oral-10-2025.pdf",
+          "ano": "2025"
+        }
+      ],
+      "nota": "PBH 2015: 50 mg/kg/dia em 2 tomadas na pneumonia não grave."
+    },
+    {
+      "n": 12,
+      "medicamento": "Amoxicilina + clavulanato",
+      "indicacao": "OMA com falha ou rinossinusite bacteriana",
+      "recomendacao": "B",
+      "grau_original": "IDSA 2012 (rinossinusite, crianças): preferida à amoxicilina isolada — forte, moderada; alta dose — fraca, moderada. AAP 2013 (OMA), KAS 4B: Grade C, Recommendation; KAS 4C: Grade B",
+      "off_label": "não",
+      "off_label_motivo": "",
+      "literatura_internacional": "não",
+      "protocolo_local": "sim",
+      "protocolo_local_onde": "Regras R104 (não escalonar automaticamente) e R113 (não excluir clavulanato com indicação específica)",
+      "fontes": [
+        {
+          "titulo": "SMSA Belo Horizonte — D.R.A. Protocolo: Doenças Respiratórias Agudas",
+          "url": "https://www.medicina.ufmg.br/inct/wp-content/uploads/sites/30/2015/02/Protocolo-doenca-respiratoria-aguda-PBH-2015-04-10-2016.pdf",
+          "ano": "2015"
+        },
+        {
+          "titulo": "AAP — The diagnosis and management of acute otitis media (Lieberthal et al., Pediatrics 2013;131:e964)",
+          "url": "https://www.aepap.org/sites/default/files/oma_aap_2013.pdf",
+          "ano": "2013"
+        },
+        {
+          "titulo": "IDSA — Acute bacterial rhinosinusitis in children and adults (Chow et al., 2012), resumo AAFP (Am Fam Physician 2013)",
+          "url": "https://www.aafp.org/pubs/afp/issues/2013/0315/p445.html",
+          "ano": "2013"
+        },
+        {
+          "titulo": "Bula Clavulin suspensão oral (amoxicilina + clavulanato; GSK Brasil)",
+          "url": "https://br.gsk.com/media/j5kbfuk2/clavulin-suspens%C3%A3o-oral.pdf",
+          "ano": "s/d"
+        },
+        {
+          "titulo": "Bula Clavulin ES suspensão oral (amoxicilina + clavulanato 14:1; GSK Brasil)",
+          "url": "https://br.gsk.com/media/6268/clavulin-es-suspensão-oral.pdf",
+          "ano": "s/d"
+        }
+      ],
+      "nota": "OMA grau C (AAP) × rinossinusite B (IDSA); alta dose 90 mg/kg/dia na sinusite excede a bula do Clavulin (até 60 mg/kg/dia); Clavulin ES (90/6,4) só tem indicação em OMA."
+    },
+    {
+      "n": 13,
+      "medicamento": "Azitromicina",
+      "indicacao": "Coqueluche",
+      "recomendacao": "sem grau declarado",
+      "grau_original": "SBP/SBIm 2025 (esquemas do MS): 1ª escolha, <6 meses 10 mg/kg/dia por 5 dias; sem grau",
+      "off_label": "sim",
+      "off_label_motivo": "Coqueluche não consta nas indicações da bula; B. pertussis só aparece na lista de microrganismos sensíveis",
+      "literatura_internacional": "não",
+      "protocolo_local": "não",
+      "protocolo_local_onde": "Não consta; R102/R110 restringem macrolídeos empíricos só em OMA, sinusite e faringoamigdalite",
+      "fontes": [
+        {
+          "titulo": "SBP/SBIm — Coqueluche: Atualização (Nota Técnica nº 190; esquemas DPNI/SVSA/MS)",
+          "url": "https://www.sbp.com.br/fileadmin/user_upload/sbp/2025/fevereiro/13/24798c-NT_Coqueluche_-_Atualizacao_OK.pdf",
+          "ano": "2025"
+        },
+        {
+          "titulo": "Bula profissional azitromicina suspensão oral (Eurofarma)",
+          "url": "https://eurofarma.com.br/product/leaflet/healthcare/en/bula-azitromicina-suspensao-oral.pdf",
+          "ano": "s/d"
+        }
+      ],
+      "nota": ""
+    },
+    {
+      "n": 14,
+      "medicamento": "Cefalexina",
+      "indicacao": "Impetigo/celulite",
+      "recomendacao": "A",
+      "grau_original": "IDSA 2014: impetigo/ectima VO por 7 dias com agente ativo contra S. aureus (cefalexina preferida se sensível) — forte, alta; celulite não purulenta com agente antiestreptocócico — forte, moderada",
+      "off_label": "não",
+      "off_label_motivo": "",
+      "literatura_internacional": "sim",
+      "protocolo_local": "não",
+      "protocolo_local_onde": "Não consta; R108 cita cefalexina apenas na alergia à penicilina (faringite)",
+      "fontes": [
+        {
+          "titulo": "IDSA — Practice guidelines for skin and soft tissue infections: 2014 update (Stevens et al., Clin Infect Dis 2014)",
+          "url": "https://spice.unc.edu/wp-content/uploads/2023/05/Infectious-Disease-Society-of-America-2014-Skin-and-Soft-Tissue-recommendations.pdf",
+          "ano": "2014"
+        },
+        {
+          "titulo": "Bula profissional cefalexina suspensão oral (Eurofarma)",
+          "url": "https://eurofarma.com.br/produtos/bulas/healthcare/pt/bula-produtoscefalexina-suspensao-oral.pdf",
+          "ano": "s/d"
+        }
+      ],
+      "nota": "Impetigo: forte/alta (A) × celulite: forte/moderada (B); lesões poucas no impetigo: tópico (mupirocina) é a recomendação."
+    },
+    {
+      "n": 15,
+      "medicamento": "Penicilina G benzatina",
+      "indicacao": "Faringoamigdalite estreptocócica",
+      "recomendacao": "A",
+      "grau_original": "IDSA 2012, recomendação 8 (penicilina ou amoxicilina): forte, alta; Tabela 2 inclui benzatina IM com forte, alta",
+      "off_label": "não",
+      "off_label_motivo": "",
+      "literatura_internacional": "não",
+      "protocolo_local": "sim",
+      "protocolo_local_onde": "Regra R107 (priorizar amoxicilina oral ou benzilpenicilina benzatina IM; confirmada pelo protocolo histórico da PBH)",
+      "fontes": [
+        {
+          "titulo": "SMSA Belo Horizonte — D.R.A. Protocolo: Doenças Respiratórias Agudas",
+          "url": "https://www.medicina.ufmg.br/inct/wp-content/uploads/sites/30/2015/02/Protocolo-doenca-respiratoria-aguda-PBH-2015-04-10-2016.pdf",
+          "ano": "2015"
+        },
+        {
+          "titulo": "IDSA — Clinical practice guideline for group A streptococcal pharyngitis: 2012 update (Shulman et al.)",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7108032/",
+          "ano": "2012"
+        },
+        {
+          "titulo": "Bula Benzetacil (benzilpenicilina benzatina; Eurofarma)",
+          "url": "https://eurofarma.com.br/produtos/bulas/healthcare/pt/bula-benzetacil.pdf",
+          "ano": "s/d"
+        }
+      ],
+      "nota": "Corte de peso: PBH <20 kg 600.000 U × IDSA e bula <27 kg 600.000 U."
+    },
+    {
+      "n": 16,
+      "medicamento": "Sais de reidratação oral",
+      "indicacao": "Desidratação por diarreia",
+      "recomendacao": "B",
+      "grau_original": "ESPGHAN/ESPID 2014: SRO de osmolaridade reduzida como 1ª linha — (I, A), forte, evidência moderada; MS: Planos A/B sem grau",
+      "off_label": "não",
+      "off_label_motivo": "",
+      "literatura_internacional": "não",
+      "protocolo_local": "sim",
+      "protocolo_local_onde": "Regra R34 (priorizar sais de reidratação oral) e R35",
+      "fontes": [
+        {
+          "titulo": "Ministério da Saúde — Manejo do paciente com diarreia (cartaz), cópia no Portal de Boas Práticas IFF/Fiocruz",
+          "url": "https://portaldeboaspraticas.iff.fiocruz.br/wp-content/uploads/2026/07/manejo-do-paciente-com-diarreia-avaliacao-do-estado-do-paciente.pdf",
+          "ano": "s/d"
+        },
+        {
+          "titulo": "ESPGHAN/ESPID — Evidence-based guidelines for the management of acute gastroenteritis in children in Europe: update 2014 (JPGN 2014;59:132-52)",
+          "url": "https://scispace.com/pdf/european-society-for-pediatric-gastroenterology-hepatology-5bjcwher3v.pdf",
+          "ano": "2014"
+        },
+        {
+          "titulo": "Bula sais para reidratação oral — texto reproduzido por dr.consulta (fabricante não identificado na página)",
+          "url": "https://drconsulta.com/conteudo/sais-para-reidratacao-oral-bula/",
+          "ano": "s/d"
+        }
+      ],
+      "nota": ""
+    },
+    {
+      "n": 17,
+      "medicamento": "Zinco",
+      "indicacao": "Diarreia aguda",
+      "recomendacao": "B",
+      "grau_original": "ESPGHAN/ESPID 2014: (I, A), forte, evidência moderada — benefício em maiores de 6 meses em países em desenvolvimento; MS: 10 mg/dia até 6 meses e 20 mg/dia acima, 10–14 dias, sem grau",
+      "off_label": "não",
+      "off_label_motivo": "",
+      "literatura_internacional": "não",
+      "protocolo_local": "sim",
+      "protocolo_local_onde": "Regras R32 (Unizinco, Biozinco) e R36 (evitar duplicidade entre marcas)",
+      "fontes": [
+        {
+          "titulo": "Ministério da Saúde — Manejo do paciente com diarreia (cartaz), cópia no Portal de Boas Práticas IFF/Fiocruz",
+          "url": "https://portaldeboaspraticas.iff.fiocruz.br/wp-content/uploads/2026/07/manejo-do-paciente-com-diarreia-avaliacao-do-estado-do-paciente.pdf",
+          "ano": "s/d"
+        },
+        {
+          "titulo": "ESPGHAN/ESPID — Evidence-based guidelines for the management of acute gastroenteritis in children in Europe: update 2014 (JPGN 2014;59:132-52)",
+          "url": "https://scispace.com/pdf/european-society-for-pediatric-gastroenterology-hepatology-5bjcwher3v.pdf",
+          "ano": "2014"
+        },
+        {
+          "titulo": "Bula Unizinco (sulfato de zinco; Myralis) — texto reproduzido por bula.com.br",
+          "url": "https://bula.com.br/unizinco",
+          "ano": "s/d"
+        }
+      ],
+      "nota": "MS recomenda para todos <5 anos × ESPGHAN: sem benefício esperado onde a deficiência de zinco é rara."
+    },
+    {
+      "n": 18,
+      "medicamento": "Desloratadina",
+      "indicacao": "Rinite alérgica/urticária",
+      "recomendacao": "B",
+      "grau_original": "ARIA-EAACI (rinite): anti-H1 oral × nenhum tratamento — forte, certeza moderada (pré-escolares e escolares: recomenda, sem força separada); diretriz internacional de urticária (2022): grau não lido no texto aberto",
+      "off_label": "não",
+      "off_label_motivo": "",
+      "literatura_internacional": "sim",
+      "protocolo_local": "sim",
+      "protocolo_local_onde": "Regras R22–R23 (desloratadina no módulo tosse, para tosse alérgica); rinite e urticária não citadas nominalmente",
+      "fontes": [
+        {
+          "titulo": "ARIA-EAACI — Guideline on oral and ocular treatments: oral H1-antihistamines vs no treatment in allergic rhinitis",
+          "url": "https://aria.med.up.pt/?p=6197",
+          "ano": "2024-2025"
+        },
+        {
+          "titulo": "EAACI/GA²LEN/EuroGuiDerm/APAAACI — International guideline for urticaria (Zuberbier et al., Allergy 2022) — registro PubMed",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/34536239/",
+          "ano": "2022"
+        },
+        {
+          "titulo": "Bula profissional desloratadina (Organon/Medley)",
+          "url": "https://www.organon.com/brazil/wp-content/uploads/sites/33/2026/07/desloratadina_bula-profissional.pdf",
+          "ano": "2026"
+        }
+      ],
+      "nota": "Bula: xarope a partir de 6 meses, indicado em rinite alérgica e urticária."
+    },
+    {
+      "n": 19,
+      "medicamento": "Adrenalina IM",
+      "indicacao": "Anafilaxia",
+      "recomendacao": "C",
+      "grau_original": "EAACI 2021 (publ. 2022): adrenalina IM na coxa como 1ª linha — recomendação forte, certeza da evidência muito baixa",
+      "off_label": "não",
+      "off_label_motivo": "",
+      "literatura_internacional": "não",
+      "protocolo_local": "não",
+      "protocolo_local_onde": "Não para esta indicação: a Folha ABRAMEDE 2022 traz adrenalina 1:1.000 só na PCR (EV/IO/ET)",
+      "fontes": [
+        {
+          "titulo": "IFF/Fiocruz — Principais questões sobre anafilaxia na infância: apresentação clínica e manejo",
+          "url": "https://portaldeboaspraticas.iff.fiocruz.br/atencao-crianca/principais-questoes-sobre-anafilaxia-na-infancia-apresentacao-clinica-e-manejo",
+          "ano": "2023"
+        },
+        {
+          "titulo": "EAACI — Anaphylaxis guidelines, 2021 update (Muraro et al., Allergy 2022;77:357-377)",
+          "url": "https://iris.univpm.it/bitstream/11566/297530/5/all.15032.pdf",
+          "ano": "2022"
+        },
+        {
+          "titulo": "Bula epinefrina 1 mg/mL injetável (Efrina; Blau Farmacêutica)",
+          "url": "https://blau.com/media/leaflet/cd27324c-322a-48bd-a903-466a876b13d8-61d502f7-fc82-4111-b52e-2fc1805ccbbe/Efrina_OJuCEeF.pdf",
+          "ano": "s/d"
+        }
+      ],
+      "nota": "Bula Efrina: posologia de anafilaxia 0,001 mg/kg SC/EV × seção de eficácia da mesma bula e EAACI: 0,01 mg/kg IM (máx. 0,3–0,5 mg)."
+    },
+    {
+      "n": 20,
+      "medicamento": "Midazolam (bucal, intranasal ou IM)",
+      "indicacao": "Crise convulsiva/estado de mal epiléptico",
+      "recomendacao": "B",
+      "grau_original": "AES 2016: midazolam IM, intranasal e bucal 'probably effective' — Level B",
+      "off_label": "sim",
+      "off_label_motivo": "Crise convulsiva não consta nas indicações; vias intranasal e bucal não constam na bula (IM consta)",
+      "literatura_internacional": "sim",
+      "protocolo_local": "sim",
+      "protocolo_local_onde": "Folha ABRAMEDE-MG 2022 (planilha): midazolam 15 mg/3 mL, 0,2 mg/kg, vias EV, ET, IO, IN e SL",
+      "fontes": [
+        {
+          "titulo": "American Epilepsy Society — Evidence-based guideline: treatment of convulsive status epilepticus in children and adults (Glauser et al., Epilepsy Curr 2016)",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4749120/",
+          "ano": "2016"
+        },
+        {
+          "titulo": "Bula profissional cloridrato de midazolam injetável (Fresenius Kabi Brasil)",
+          "url": "https://www.fresenius-kabi.com/content/dam/fresenius-kabi/br/documents/bulas/medicamentos/Cloridrato%20de%20Midazolam%20-%20Bula%20Profissional%20da%20Sa%C3%BAde.pdf.coredownload.inline.pdf",
+          "ano": "s/d"
+        }
+      ],
+      "nota": ""
+    }
+  ]
+}

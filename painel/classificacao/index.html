@@ -87,12 +87,25 @@
     body { background: #fff; }
     .card { break-inside: avoid; border-color: #999; }
   }
+  .apres { margin: 0; font-size: .92rem; }
+  .apres b { font-weight: 600; }
+  details.mais { font-size: .88rem; }
+  details.mais summary { cursor: pointer; color: var(--accent); font-weight: 600; }
+  details.mais ul { margin: .3rem 0 .5rem; padding-left: 1.1rem; }
+  details.mais h4 { margin: .5rem 0 .2rem; font-size: .85rem; color: var(--muted); text-transform: uppercase; letter-spacing: .03em; }
+  .esquema { border-top: 1px dashed var(--border); padding-top: .5rem; margin-top: .4rem; }
+  .esquema .fontes { border: 0; padding: 0; }
+  .busca select { padding: .5rem .6rem; font-size: 1rem; border: 1px solid var(--border); border-radius: var(--radius); background: var(--surface); color: var(--text); }
+  .pag { display: flex; gap: .5rem; align-items: center; justify-content: center; margin-top: 1rem; }
+  .pag button { padding: .45rem .9rem; font-size: .95rem; border: 1px solid var(--border); border-radius: var(--radius); background: var(--surface); color: var(--text); cursor: pointer; }
+  .pag button[disabled] { opacity: .45; cursor: default; }
+  .card { grid-template-columns: 1fr !important; }
 </style>
 </head>
 <body>
 <main>
   <h1>Classificação das medicações</h1>
-  <p class="nota-topo">Classificação por fonte, para conferência do médico; não substitui o protocolo da instituição.</p>
+  <p class="nota-topo">Espelho da coleção completa do Medicações Pediátricas (catálogo A–Z, 555 registros), com as apresentações do PDF favoritado "Apresentacoes_Documentadas_Medicamentos_Brasil" como fonte primária. A classificação A/B/C aparece onde a base já a tem; nos demais itens fica indicado que a base não traz classificação. Material de conferência; não substitui o protocolo da instituição.</p>
   <p class="meta" id="meta" aria-live="polite"></p>
 
   <details class="legenda">
@@ -102,151 +115,138 @@
 
   <div class="busca" role="search">
     <label for="filtro">Buscar</label>
-    <input id="filtro" type="search" placeholder="Medicação, indicação, fonte…" autocomplete="off">
+    <input id="filtro" type="search" placeholder="Medicação, apresentação, indicação…" autocomplete="off">
+    <label for="sel" class="sr-only">Filtrar</label>
+    <select id="sel">
+      <option value="todos">Todos os 555</option>
+      <option value="com">Com classificação A/B/C</option>
+      <option value="sem">Sem classificação na base</option>
+    </select>
     <span id="contagem" aria-live="polite"></span>
   </div>
 
-  <ul class="lista" id="lista" aria-label="Medicações e indicações"></ul>
+  <ul class="lista" id="lista" aria-label="Medicações"></ul>
+  <div class="pag"><button id="ant" type="button">Anterior</button><span id="pagtxt"></span><button id="prox" type="button">Próxima</button></div>
 </main>
 <script>
 (function () {
   "use strict";
-  var lista = document.getElementById("lista");
-  var filtro = document.getElementById("filtro");
-  var contagem = document.getElementById("contagem");
-  var meta = document.getElementById("meta");
-  var legendaEl = document.getElementById("legenda");
+  var POR = 30, pagina = 0, filtrados = [];
+  var lista = document.getElementById("lista"), filtro = document.getElementById("filtro"), sel = document.getElementById("sel");
+  var contagem = document.getElementById("contagem"), meta = document.getElementById("meta"), legendaEl = document.getElementById("legenda");
+  var ant = document.getElementById("ant"), prox = document.getElementById("prox"), pagtxt = document.getElementById("pagtxt");
   var itens = [];
-
+  var STATUS = {
+    operational_in_at_least_one_site: "Com esquema de dose na base",
+    documentary_reference_only: "Só referência documental",
+    restricted_reference_only: "Referência restrita",
+    source_insufficient_locked: "Fonte insuficiente na base — conferir antes de usar"
+  };
   function el(tag, attrs, texto) {
     var e = document.createElement(tag);
-    if (attrs) {
-      Object.keys(attrs).forEach(function (k) { e.setAttribute(k, attrs[k]); });
-    }
+    if (attrs) { Object.keys(attrs).forEach(function (k) { e.setAttribute(k, attrs[k]); }); }
     if (texto !== undefined && texto !== null) { e.textContent = texto; }
     return e;
   }
-
-  function normalizar(s) {
-    return String(s || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
-  }
-
+  function normalizar(s) { return String(s || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, ""); }
   function linkSeguro(url) {
-    try {
-      var u = new URL(url, window.location.href);
-      return (u.protocol === "https:" || u.protocol === "http:") ? u.href : null;
-    } catch (e) { return null; }
+    try { var u = new URL(url, window.location.href); return (u.protocol === "https:" || u.protocol === "http:") ? u.href : null; }
+    catch (e) { return null; }
   }
-
-  function tagRecomendacao(rec) {
+  function tagRec(rec) {
     var r = String(rec || "");
-    if (r === "A" || r === "B" || r === "C") {
-      return el("span", { "class": "tag rec-" + r }, "Recomendação " + r);
-    }
+    if (r === "A" || r === "B" || r === "C") { return el("span", { "class": "tag rec-" + r }, "Recomendação " + r); }
     return el("span", { "class": "tag rec-none" }, "sem grau");
   }
-
-  function montarCard(it) {
-    var li = el("li", { "class": "card" });
-    var principal = el("div");
-    var h2 = el("h2");
-    h2.appendChild(el("span", { "class": "num" }, it.n + "."));
-    h2.appendChild(document.createTextNode(it.medicamento));
-    principal.appendChild(h2);
-    principal.appendChild(el("p", { "class": "indicacao" }, it.indicacao));
-
-    var tags = el("div", { "class": "tags", "aria-label": "Classificação" });
-    tags.appendChild(tagRecomendacao(it.recomendacao));
-    if (it.off_label === "sim") { tags.appendChild(el("span", { "class": "tag offlabel" }, "off label")); }
-    if (it.literatura_internacional === "sim") { tags.appendChild(el("span", { "class": "tag" }, "Literatura internacional")); }
-    if (it.protocolo_local === "sim") { tags.appendChild(el("span", { "class": "tag" }, "Protocolo local")); }
-    principal.appendChild(tags);
-    li.appendChild(principal);
-
-    function detalhe(rotulo, valor) {
-      if (!valor) { return; }
-      var p = el("p", { "class": "detalhe" });
-      p.appendChild(el("b", null, rotulo + ": "));
-      p.appendChild(document.createTextNode(valor));
-      li.appendChild(p);
-    }
-    detalhe("Grau na fonte", it.grau_original);
-    var ol = it.off_label === "sim" ? "sim" + (it.off_label_motivo ? " — " + it.off_label_motivo : "") : it.off_label;
-    detalhe("Off label (bula brasileira)", ol);
-    detalhe("Protocolo local", it.protocolo_local + (it.protocolo_local_onde ? " — " + it.protocolo_local_onde : ""));
-    detalhe("Nota", it.nota);
-
-    var fontes = el("div", { "class": "fontes" });
-    fontes.appendChild(el("h3", null, "Fontes"));
-    var olF = el("ol");
-    (it.fontes || []).forEach(function (f) {
-      var liF = el("li");
-      var href = linkSeguro(f.url);
-      var rotulo = f.titulo + (f.ano ? " (" + f.ano + ")" : "");
-      if (href) {
-        var a = el("a", { href: href, target: "_blank", rel: "noopener noreferrer" }, rotulo);
-        liF.appendChild(a);
-      } else {
-        liF.textContent = rotulo;
-      }
-      olF.appendChild(liF);
+  function listaDet(pai, titulo, arr) {
+    if (!arr || !arr.length) { return; }
+    pai.appendChild(el("h4", null, titulo));
+    var ul = el("ul");
+    arr.forEach(function (x) { ul.appendChild(el("li", null, x)); });
+    pai.appendChild(ul);
+  }
+  function esquema(c) {
+    var d = el("div", { "class": "esquema" });
+    d.appendChild(el("p", { "class": "detalhe" }, "Indicação classificada: " + c.indicacao));
+    var tags = el("div", { "class": "tags" });
+    tags.appendChild(tagRec(c.recomendacao));
+    if (c.off_label === "sim") { tags.appendChild(el("span", { "class": "tag offlabel" }, "off label")); }
+    if (c.literatura_internacional === "sim") { tags.appendChild(el("span", { "class": "tag" }, "Literatura internacional")); }
+    if (c.protocolo_local === "sim") { tags.appendChild(el("span", { "class": "tag" }, "Protocolo local")); }
+    d.appendChild(tags);
+    function det(r, v) { if (!v) { return; } var p = el("p", { "class": "detalhe" }); p.appendChild(el("b", null, r + ": ")); p.appendChild(document.createTextNode(v)); d.appendChild(p); }
+    det("Grau na fonte", c.grau_original);
+    det("Off label (bula brasileira)", c.off_label === "sim" ? "sim" + (c.off_label_motivo ? " — " + c.off_label_motivo : "") : c.off_label);
+    det("Protocolo local", c.protocolo_local + (c.protocolo_local_onde ? " — " + c.protocolo_local_onde : ""));
+    det("Nota", c.nota);
+    var f = el("div", { "class": "fontes" }); f.appendChild(el("h3", null, "Fontes")); var ol = el("ol");
+    (c.fontes || []).forEach(function (x) {
+      var li = el("li"), href = linkSeguro(x.url), rot = x.titulo + (x.ano ? " (" + x.ano + ")" : "");
+      if (href) { li.appendChild(el("a", { href: href, target: "_blank", rel: "noopener noreferrer" }, rot)); } else { li.textContent = rot; }
+      ol.appendChild(li);
     });
-    fontes.appendChild(olF);
-    li.appendChild(fontes);
+    f.appendChild(ol); d.appendChild(f);
+    return d;
+  }
+  function card(it) {
+    var li = el("li", { "class": "card" });
+    var h2 = el("h2"); h2.appendChild(el("span", { "class": "num" }, it.n + ".")); h2.appendChild(document.createTextNode(it.medicamento)); li.appendChild(h2);
+    var p = el("p", { "class": "apres" }); p.appendChild(el("b", null, "Apresentações documentadas no Brasil (PDF): ")); p.appendChild(document.createTextNode(it.apresentacoes_pdf || "—")); li.appendChild(p);
+    var tags = el("div", { "class": "tags" });
+    tags.appendChild(el("span", { "class": "tag" }, STATUS[it.reviewStatus] || it.reviewStatus || "—"));
+    if (it.classificacao.length) { tags.appendChild(el("span", { "class": "tag rec-B" }, "Classificado: " + it.classificacao.length + " indicação(ões)")); }
+    else { tags.appendChild(el("span", { "class": "tag rec-none" }, "Classificação A/B/C: não consta na base")); }
+    li.appendChild(tags);
+    it.classificacao.forEach(function (c) { li.appendChild(esquema(c)); });
+    var mais = el("details", { "class": "mais" }); mais.appendChild(el("summary", null, "Dados da base de referência"));
+    listaDet(mais, "Indicações", it.indications);
+    listaDet(mais, "Doses descritas", it.doseLines);
+    listaDet(mais, "Restrições e alertas", it.restrictions);
+    listaDet(mais, "Vias", it.routes);
+    listaDet(mais, "Apresentações declaradas na base", it.presentationsDeclared);
+    listaDet(mais, "Apresentações na CMED/Anvisa", it.cmedPresentations);
+    listaDet(mais, "Documentos de origem", it.sourceOccurrences);
+    if (it.aliases && it.aliases.length > 1) { listaDet(mais, "Outros nomes", it.aliases); }
+    li.appendChild(mais);
     return li;
   }
-
   function textoBusca(it) {
-    var partes = [it.medicamento, it.indicacao, it.recomendacao, it.grau_original, it.off_label_motivo,
-      it.protocolo_local_onde, it.nota, it.off_label === "sim" ? "off label" : "",
-      it.literatura_internacional === "sim" ? "literatura internacional" : "",
-      it.protocolo_local === "sim" ? "protocolo local" : ""];
-    (it.fontes || []).forEach(function (f) { partes.push(f.titulo); });
-    return normalizar(partes.join(" "));
+    var p = [it.medicamento, it.apresentacoes_pdf].concat(it.aliases || [], it.indications || [], it.presentationsDeclared || [], it.cmedPresentations || []);
+    it.classificacao.forEach(function (c) { p.push(c.indicacao, c.recomendacao, c.off_label === "sim" ? "off label" : ""); });
+    return normalizar(p.join(" "));
   }
-
-  function render() {
-    var q = normalizar(filtro.value.trim());
-    var termos = q ? q.split(/\s+/) : [];
+  function filtrar() {
+    var q = normalizar(filtro.value.trim()), termos = q ? q.split(/\s+/) : [], modo = sel.value;
+    filtrados = itens.filter(function (it) {
+      if (modo === "com" && !it.classificacao.length) { return false; }
+      if (modo === "sem" && it.classificacao.length) { return false; }
+      return termos.every(function (t) { return it._busca.indexOf(t) !== -1; });
+    });
+    pagina = 0; desenhar();
+  }
+  function desenhar() {
     lista.textContent = "";
-    var n = 0;
-    itens.forEach(function (it) {
-      var alvo = it._busca;
-      var ok = termos.every(function (t) { return alvo.indexOf(t) !== -1; });
-      if (ok) { lista.appendChild(montarCard(it)); n++; }
-    });
-    if (n === 0) {
-      lista.appendChild(el("li", { "class": "vazio" }, "Nenhum item encontrado para esta busca."));
-    }
-    contagem.textContent = n + " de " + itens.length + " itens";
+    var tot = Math.max(1, Math.ceil(filtrados.length / POR));
+    filtrados.slice(pagina * POR, pagina * POR + POR).forEach(function (it) { lista.appendChild(card(it)); });
+    if (!filtrados.length) { lista.appendChild(el("li", { "class": "vazio" }, "Nenhum item encontrado para esta busca.")); }
+    contagem.textContent = filtrados.length + " de " + itens.length + " medicações";
+    pagtxt.textContent = (pagina + 1) + " / " + tot;
+    ant.disabled = pagina === 0; prox.disabled = pagina >= tot - 1;
   }
-
-  function montarLegenda(leg) {
-    legendaEl.textContent = "";
-    Object.keys(leg || {}).forEach(function (k) {
-      legendaEl.appendChild(el("dt", null, k));
-      legendaEl.appendChild(el("dd", null, leg[k]));
-    });
-  }
-
+  ant.addEventListener("click", function () { if (pagina > 0) { pagina--; desenhar(); window.scrollTo(0, 0); } });
+  prox.addEventListener("click", function () { pagina++; desenhar(); window.scrollTo(0, 0); });
   fetch("./dados.json", { cache: "no-store" })
-    .then(function (r) {
-      if (!r.ok) { throw new Error("HTTP " + r.status); }
-      return r.json();
+    .then(function (r) { if (!r.ok) { throw new Error("HTTP " + r.status); } return r.json(); })
+    .then(function (d) {
+      itens = (d.itens || []).map(function (it) { it.classificacao = it.classificacao || []; it._busca = textoBusca(it); return it; });
+      var com = itens.filter(function (it) { return it.classificacao.length; }).length;
+      meta.textContent = "Atualizado em " + (d.atualizado || "—") + " · " + itens.length + " medicações espelhadas · " + com + " com classificação A/B/C · fonte primária: " + ((d.fonte_primaria || {}).titulo || "—");
+      legendaEl.textContent = "";
+      Object.keys(d.legenda || {}).forEach(function (k) { legendaEl.appendChild(el("dt", null, k)); legendaEl.appendChild(el("dd", null, d.legenda[k])); });
+      filtrar();
     })
-    .then(function (dados) {
-      itens = (dados.itens || []).map(function (it) { it._busca = textoBusca(it); return it; });
-      meta.textContent = "Atualizado em " + (dados.atualizado || "—") + " · " + itens.length + " pares medicação–indicação";
-      montarLegenda(dados.legenda);
-      render();
-    })
-    .catch(function (e) {
-      lista.textContent = "";
-      lista.appendChild(el("li", { "class": "erro", role: "alert" },
-        "Não foi possível carregar dados.json (" + e.message + "). Abra a página por um servidor (não por arquivo local)."));
-    });
-
-  filtro.addEventListener("input", render);
+    .catch(function (e) { lista.textContent = ""; lista.appendChild(el("li", { "class": "erro", role: "alert" }, "Não foi possível carregar dados.json (" + e.message + ").")); });
+  filtro.addEventListener("input", filtrar); sel.addEventListener("change", filtrar);
 })();
 </script>
 </body>
