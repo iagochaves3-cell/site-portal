@@ -53,3 +53,6 @@ h1,h2,h3,.field-label{color:var(--ivac-texto,#ffffff)}.intro p,.countmark,.listh
 .population-content{padding:0 18px 18px}.population-empty{color:var(--muted);font-size:.9rem;margin:0;padding:12px 2px}
 @media(max-width:700px){.population-group>summary{padding:17px 14px;gap:10px}.population-group h3{font-size:1rem}.population-content{padding:0 10px 10px}.population-count{font-size:.75rem}}
 @media print{.population-group{background:var(--ivac-destaque,#ffffff);border-color:var(--ivac-linha,#888888);break-inside:avoid}.population-group h3,.population-age,.population-count{color:var(--ivac-sobre-destaque,#111111)}.population-group::details-content{content-visibility:visible}.population-content{display:block}}
+
+/* 23/12/2026: detalhe do escore começa no topo (sem área vazia quando a barra lateral é mais alta) */
+main{margin-top:0;margin-bottom:0;align-self:start}
