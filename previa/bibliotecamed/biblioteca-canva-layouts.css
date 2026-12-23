@@ -93,3 +93,30 @@
  html[data-ivac-fundo="clin-onda"] body{background-image:radial-gradient(120% 70px at 50% 290px,var(--ivac-bg) 99%,transparent 100%),linear-gradient(180deg,var(--clin-claro) 0 300px,var(--ivac-bg) 300px)!important}
  html[data-ivac-fundo="clin-onda"] body>header[data-ivac-superficie="opaca"]{background:transparent!important;border:0!important;box-shadow:none!important;min-height:clamp(120px,16vw,190px)}
 }
+
+/* Famílias adicionais (23/12, "visuais diversos"): editorial, painel (dashboard), científica, texturizada */
+@media screen {
+ /* editorial: serifa de revista, filetes finos, sem sombra */
+ html[data-ivac-fundo="clin-editorial"]{--ivac-tipo-titulo:"Playfair Display","Libre Baskerville",Georgia,"Times New Roman",serif}
+ html[data-ivac-fundo="clin-editorial"] body{background-image:none!important}
+ html[data-ivac-fundo="clin-editorial"] [data-ivac-superficie="opaca"]{border-radius:2px!important;box-shadow:none!important;border:0!important;border-top:3px solid var(--ivac-texto)!important}
+ html[data-ivac-fundo="clin-editorial"] body>header[data-ivac-superficie="opaca"]{border-top:0!important;border-bottom:1px solid var(--ivac-texto)!important;box-shadow:0 5px 0 -4px var(--ivac-texto)!important;background:transparent!important}
+ html[data-ivac-fundo="clin-editorial"] body>header[data-ivac-superficie="opaca"] h1{font-weight:700!important;font-style:italic;letter-spacing:-.01em!important;color:var(--ivac-texto)!important}
+ html[data-ivac-fundo="clin-editorial"] main>section>h2[data-ivac-tipo="titulo"]{font-family:var(--ivac-tipo-apoio)!important;font-weight:700!important;text-transform:uppercase!important;letter-spacing:.16em!important;font-size:.82rem!important;color:var(--ivac-destaque)!important}
+ /* painel: cabeçalho escuro de dashboard e cartões com barra superior */
+ html[data-ivac-fundo="clin-painel"] body{background-image:linear-gradient(180deg,var(--clin-leve),var(--ivac-bg))!important}
+ html[data-ivac-fundo="clin-painel"] body>header[data-ivac-superficie="opaca"]{background:var(--ivac-destaque)!important;border:0!important;min-height:clamp(120px,14vw,170px)!important}
+ html[data-ivac-fundo="clin-painel"] body>header[data-ivac-superficie="opaca"] h1{color:var(--ivac-sobre-destaque)!important;font-size:clamp(1.8rem,4vw,3rem)!important}
+ html[data-ivac-fundo="clin-painel"] main [data-ivac-superficie="opaca"]{border-radius:12px!important;border-top:5px solid var(--ivac-destaque)!important}
+ html[data-ivac-fundo="clin-painel"] main>section>h2[data-ivac-tipo="titulo"]{text-transform:uppercase!important;letter-spacing:.12em!important;font-size:.8rem!important;font-weight:800!important;color:var(--ivac-texto-suave)!important}
+ /* científica: papel milimetrado e régua de destaque */
+ html[data-ivac-fundo="clin-cientifico"] body{background-image:linear-gradient(color-mix(in srgb,var(--ivac-destaque) 9%,transparent) 1px,transparent 1px),linear-gradient(90deg,color-mix(in srgb,var(--ivac-destaque) 9%,transparent) 1px,transparent 1px),linear-gradient(color-mix(in srgb,var(--ivac-destaque) 4%,transparent) 1px,transparent 1px),linear-gradient(90deg,color-mix(in srgb,var(--ivac-destaque) 4%,transparent) 1px,transparent 1px)!important;background-size:80px 80px,80px 80px,16px 16px,16px 16px!important}
+ html[data-ivac-fundo="clin-cientifico"] [data-ivac-superficie="opaca"]{border-radius:6px!important}
+ html[data-ivac-fundo="clin-cientifico"] body>header[data-ivac-superficie="opaca"]{border-left:10px solid var(--ivac-destaque)!important}
+ html[data-ivac-fundo="clin-cientifico"] main>section>h2[data-ivac-tipo="titulo"]{color:var(--clin-forte)!important;border-bottom:3px solid var(--ivac-destaque);padding-bottom:.25em}
+ /* texturizada: trama diagonal e linho */
+ html[data-ivac-fundo="clin-textura"] body{background-image:repeating-linear-gradient(45deg,color-mix(in srgb,var(--ivac-destaque) 7%,transparent) 0 2px,transparent 2px 9px),repeating-linear-gradient(-45deg,color-mix(in srgb,var(--ivac-texto) 4%,transparent) 0 1px,transparent 1px 7px)!important}
+ html[data-ivac-fundo="clin-textura"] body>header[data-ivac-superficie="opaca"]{background:repeating-linear-gradient(90deg,var(--clin-leve) 0 2px,var(--ivac-superficie) 2px 6px)!important}
+ html[data-ivac-fundo="clin-textura"] main>section>h2[data-ivac-tipo="titulo"]{color:var(--clin-forte)!important}
+ html[data-ivac-fundo="clin-textura"] main>section>h2[data-ivac-tipo="titulo"]::before{content:"";width:1.1em;height:.36em;border-radius:99px;background:var(--ivac-destaque)}
+}
