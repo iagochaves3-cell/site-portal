@@ -62,8 +62,8 @@
  html[data-ivac-fundo^="clin-"] :is(input,select){border-radius:12px!important}
  html[data-ivac-fundo^="clin-"] :is(input,select):focus-visible{outline:3px solid color-mix(in srgb,var(--ivac-destaque) 45%,transparent)!important;outline-offset:1px}
  /* rótulos: pílula escura (arco, pulso, cruz), faixa clara (estetoscópio, onda), barra (orbes, grade) */
- html:is([data-ivac-fundo="clin-arco"],[data-ivac-fundo="clin-pulso"],[data-ivac-fundo="clin-cruz"]) main>section>h2[data-ivac-tipo="titulo"]{background:var(--clin-forte);color:var(--ivac-superficie)!important;border-radius:999px;padding:.38em 1em}
- html:is([data-ivac-fundo="clin-estetoscopio"],[data-ivac-fundo="clin-onda"]) main>section>h2[data-ivac-tipo="titulo"]{background:var(--clin-claro);color:var(--clin-forte)!important;padding:.15em .45em;border-radius:4px}
+ html:is([data-ivac-fundo="clin-arco"],[data-ivac-fundo="clin-pulso"],[data-ivac-fundo="clin-cruz"]) main>section>h2[data-ivac-tipo="titulo"]{background:var(--ivac-destaque)!important;color:var(--ivac-sobre-destaque)!important;border-radius:999px;padding:.38em 1em;animation:none!important}
+ html:is([data-ivac-fundo="clin-estetoscopio"],[data-ivac-fundo="clin-onda"]) main>section>h2[data-ivac-tipo="titulo"]{background:var(--clin-claro)!important;color:var(--clin-forte)!important;padding:.15em .45em;border-radius:4px;animation:none!important}
  html:is([data-ivac-fundo="clin-orbes"],[data-ivac-fundo="clin-grade"]) main>section>h2[data-ivac-tipo="titulo"]{color:var(--clin-forte)!important}
  html:is([data-ivac-fundo="clin-orbes"],[data-ivac-fundo="clin-grade"]) main>section>h2[data-ivac-tipo="titulo"]::before{content:"";width:.36em;height:1.1em;border-radius:99px;background:var(--ivac-destaque)}
  /* arco: varredura curva de cor no lado direito da capa */
