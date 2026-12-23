@@ -16,6 +16,9 @@
  <nav aria-label="Navegação principal" id="nav">
   <a href="#prescricao" data-tab="prescricao"><span data-icon="rx"></span>Prescrição <b class="count" id="rx-count">0</b></a>
   <a href="#receita-diagnostico" data-tab="receita-diagnostico"><span data-icon="rx"></span>Receita por diagnóstico</a>
+  <a href="#posologia" data-tab="posologia"><span data-icon="calculator"></span>Posologia</a>
+  <a href="#receituario" data-tab="receituario"><span data-icon="rx"></span>Receituário</a>
+  <a href="#medicacoes-doses" data-tab="medicacoes-doses"><span data-icon="pill"></span>Medicações e doses</a>
   <a href="#medicamentos" data-tab="medicamentos"><span data-icon="pill"></span>Medicamentos</a>
   <a href="#diagnosticos" data-tab="diagnosticos"><span data-icon="steth"></span>Diagnósticos e temas</a>
   <a href="#calculadoras" data-tab="calculadoras"><span data-icon="calculator"></span>Calculadoras</a>
@@ -45,6 +48,7 @@
   </section>
   <div id="patient-extra" class="patient-extra" hidden><label>Alergias<input id="patient-allergies" placeholder="Opcional: informe só se houver" autocomplete="off"></label><label>Comorbidades<input id="patient-comorbidities" placeholder="Se vazio, considerar criança hígida" autocomplete="off"></label><label>Função renal<select id="patient-renal"><option value="">Não informada</option><option value="normal">Normal — conhecida</option><option value="alterada">Alterada — individualizar</option><option value="desconhecida">Desconhecida</option></select></label><label>Função hepática<select id="patient-hepatic"><option value="">Não informada</option><option value="normal">Normal — conhecida</option><option value="alterada">Alterada — individualizar</option><option value="desconhecida">Desconhecida</option></select></label><label>Observações clínicas<input id="patient-notes" placeholder="Opcional" autocomplete="off"></label><label>Medicações utilizadas (se houver)<input id="patient-medications" placeholder="Se vazio, considerar que não usa medicações" autocomplete="off"></label><p>Dados do atendimento permanecem apenas nesta aba. Recarregar a página apaga o atendimento.</p></div>
   <div id="content" aria-live="polite"><div class="loading"><span class="spinner"></span>Carregando o acervo…</div></div>
+  <div id="fused-extra"></div>
  </main>
  <footer class="site-credit">Desenvolvido por Iago Almeida</footer>
 </div>
