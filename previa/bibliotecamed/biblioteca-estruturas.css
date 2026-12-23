@@ -1,0 +1,71 @@
+/* Biblioteca Medicamentosa — 4 estruturas da coleção vigente do Canva (23/12/2026).
+   Novo design = estrutura (geometria, organização, tipografia). Novo tema = só cores, via variáveis --ivac-*.
+   Nenhuma regra esconde, remove ou reordena campos, textos, cálculos, alertas ou a impressão.
+   Só tela: a impressão segue as regras próprias do site. */
+@media screen {
+ /* base comum: mesmas três áreas do site (paciente, catálogo, registro) */
+ :root[data-biblioteca-estrutura] main{grid-template-areas:"paciente catalogo" "registro registro";align-items:start;grid-template-columns:minmax(0,1fr) minmax(0,1.7fr)}
+ :root[data-biblioteca-estrutura] main>section:first-of-type{grid-area:paciente}
+ :root[data-biblioteca-estrutura] main>section:nth-of-type(2){grid-area:catalogo}
+ :root[data-biblioteca-estrutura] main>#detalhe{grid-area:registro;grid-column:auto}
+ :root[data-biblioteca-estrutura] main>section{min-width:0}
+ :root[data-biblioteca-estrutura] h1{overflow-wrap:anywhere}
+
+ /* 1 · Centro de Comando — Projeto Canva Soberania (DAHWxsMJqUg)
+    cabeçalho escuro com rótulo de ponto verde, título grande e faixa de aba; área de trabalho clara em cartões */
+ :root[data-biblioteca-estrutura="canva-soberania"][data-ivac-design] body{max-width:1240px}
+ :root[data-biblioteca-estrutura="canva-soberania"][data-ivac-design] body>header{background:var(--ivac-texto)!important;color:var(--ivac-superficie)!important;border:0!important;border-radius:18px;padding:22px 28px 0;margin-bottom:18px;box-shadow:0 10px 30px color-mix(in srgb,var(--ivac-texto) 22%,transparent)}
+ :root[data-biblioteca-estrutura="canva-soberania"][data-ivac-design] body>header::before{content:"Centro de consulta posológica" / "";display:block;padding-left:16px;font:700 12px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;letter-spacing:.16em;text-transform:uppercase;opacity:.9;background:radial-gradient(circle at 5px 50%,#3ddc97 4px,transparent 5px) no-repeat}
+ :root[data-biblioteca-estrutura="canva-soberania"][data-ivac-design] body>header h1{color:inherit;font-size:clamp(2rem,4.6vw,3.3rem);font-weight:760;letter-spacing:-.025em;margin:6px 0 18px}
+ :root[data-biblioteca-estrutura="canva-soberania"][data-ivac-design] body>header::after{content:"";display:block;width:84px;height:3px;border-radius:3px 3px 0 0;background:#3ddc97}
+ :root[data-biblioteca-estrutura="canva-soberania"] main{gap:16px}
+ :root[data-biblioteca-estrutura="canva-soberania"][data-ivac-design] main>.panel{border-radius:14px;border:1px solid var(--ivac-linha)}
+ :root[data-biblioteca-estrutura="canva-soberania"][data-ivac-design] main>.panel>h2{display:inline-block;text-transform:none;letter-spacing:0;font-size:15px;font-weight:700;color:var(--ivac-texto);padding-bottom:7px;border-bottom:3px solid var(--ivac-destaque);margin-bottom:14px}
+ :root[data-biblioteca-estrutura="canva-soberania"][data-ivac-design] main>#detalhe{background:color-mix(in srgb,var(--ivac-destaque) 5%,var(--ivac-superficie))}
+
+ /* 2 · Notebook Unificado — index-oficial-25-notebooks-fullwidth (DAHcfFkHW08)
+    página inteira, coluna única, título em caixa alta, seções numeradas em fonte monoespaçada separadas por filetes */
+ :root[data-biblioteca-estrutura="canva-notebook"][data-ivac-design] body{max-width:1400px;counter-reset:passo}
+ :root[data-biblioteca-estrutura="canva-notebook"][data-ivac-design] body>header{background:transparent!important;border:0!important;box-shadow:none!important;border-radius:0;padding:26px 0 18px}
+ :root[data-biblioteca-estrutura="canva-notebook"][data-ivac-design] body>header h1{text-transform:uppercase;font-weight:800;letter-spacing:-.01em;font-size:clamp(1.9rem,4.4vw,3rem)}
+ :root[data-biblioteca-estrutura="canva-notebook"] main{grid-template-areas:"paciente" "catalogo" "registro";grid-template-columns:minmax(0,1fr);gap:0}
+ :root[data-biblioteca-estrutura="canva-notebook"] main>section:first-of-type .grid{grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+ :root[data-biblioteca-estrutura="canva-notebook"][data-ivac-design] main>.panel{background:transparent!important;border:0!important;border-top:1px solid var(--ivac-linha)!important;border-radius:0!important;box-shadow:none!important;padding:22px 0 26px}
+ :root[data-biblioteca-estrutura="canva-notebook"][data-ivac-design] main>.panel>h2{counter-increment:passo;font:600 13px/1.5 ui-monospace,"SFMono-Regular",Menlo,Consolas,monospace;letter-spacing:.06em;text-transform:uppercase;color:var(--ivac-texto)}
+ :root[data-biblioteca-estrutura="canva-notebook"][data-ivac-design] main>.panel>h2::before{content:"Passo " counter(passo,decimal-leading-zero) " — " / ""}
+ :root[data-biblioteca-estrutura="canva-notebook"][data-ivac-design] :is(input,select){border-radius:0}
+ :root[data-biblioteca-estrutura="canva-notebook"][data-ivac-design] footer{border-top:1px solid var(--ivac-linha);font-family:ui-monospace,"SFMono-Regular",Menlo,Consolas,monospace;font-size:12.5px}
+
+ /* 3 · Dossiê Técnico — 04_folha-de-parada_Dossie_Integral (DAHYq2cYSeo)
+    documento em páginas: faixa vinho no topo, título em caixa alta na cor de destaque, seções como folhas com filete de rodapé */
+ :root[data-biblioteca-estrutura="canva-dossie"][data-ivac-design] body{max-width:980px}
+ :root[data-biblioteca-estrutura="canva-dossie"][data-ivac-design] body>header{background:var(--ivac-superficie)!important;color:var(--ivac-texto)!important;border:0!important;border-top:30px solid var(--ivac-destaque)!important;border-radius:0;padding:34px clamp(18px,5vw,44px) 26px;box-shadow:0 1px 4px color-mix(in srgb,var(--ivac-texto) 18%,transparent);margin-bottom:16px}
+ :root[data-biblioteca-estrutura="canva-dossie"][data-ivac-design] body>header h1{color:var(--ivac-destaque);text-transform:uppercase;font-weight:800;letter-spacing:.005em;font-size:clamp(1.6rem,3.8vw,2.5rem)}
+ :root[data-biblioteca-estrutura="canva-dossie"] main{grid-template-areas:"paciente" "catalogo" "registro";grid-template-columns:minmax(0,1fr);gap:16px}
+ :root[data-biblioteca-estrutura="canva-dossie"] main>section:first-of-type .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ :root[data-biblioteca-estrutura="canva-dossie"][data-ivac-design] main>.panel{border:0!important;border-radius:0!important;box-shadow:0 1px 4px color-mix(in srgb,var(--ivac-texto) 18%,transparent)!important;padding:28px clamp(18px,5vw,44px) 22px}
+ :root[data-biblioteca-estrutura="canva-dossie"][data-ivac-design] main>.panel>h2{color:var(--ivac-destaque);text-transform:none;letter-spacing:0;font-size:1.2rem;font-weight:800}
+ :root[data-biblioteca-estrutura="canva-dossie"][data-ivac-design] main>.panel::after{content:"";display:block;margin-top:20px;border-top:1px solid var(--ivac-linha)}
+ :root[data-biblioteca-estrutura="canva-dossie"][data-ivac-design] footer{background:transparent;border:0;border-top:1px solid var(--ivac-linha);border-radius:0;font-size:12.5px;color:var(--ivac-texto-suave)}
+
+ /* 4 · Planilha de Dados — Orquestrador SiteGPT + GitHub, Dados do Canva Code (DAHWx6rJBzI)
+    grade de planilha: células encostadas, linhas finas, cabeçalho de coluna cinza, cantos retos, fonte de planilha */
+ :root[data-biblioteca-estrutura="canva-planilha"][data-ivac-design] body{max-width:1400px}
+ :root[data-biblioteca-estrutura="canva-planilha"][data-ivac-design] body>header{background:var(--ivac-superficie)!important;color:var(--ivac-texto)!important;border:1px solid var(--ivac-linha)!important;border-radius:0;padding:10px 14px;display:flex;align-items:center;gap:12px;box-shadow:none!important;margin-bottom:10px}
+ :root[data-biblioteca-estrutura="canva-planilha"][data-ivac-design] body>header::before{content:"fx" / "";flex:none;font:italic 600 14px/1 Calibri,Carlito,"Segoe UI",Arial,sans-serif;padding:6px 9px;border-right:1px solid var(--ivac-linha);color:var(--ivac-texto-suave)}
+ :root[data-biblioteca-estrutura="canva-planilha"][data-ivac-design] body>header h1{font-size:clamp(1.25rem,2.6vw,1.6rem);font-weight:700;letter-spacing:0;margin:0}
+ :root[data-biblioteca-estrutura="canva-planilha"] main{gap:0}
+ :root[data-biblioteca-estrutura="canva-planilha"][data-ivac-design] main>.panel{border:1px solid var(--ivac-linha)!important;border-radius:0!important;box-shadow:none!important;margin:0 -1px -1px 0;padding:0 12px 12px}
+ :root[data-biblioteca-estrutura="canva-planilha"][data-ivac-design] main>.panel>h2{margin:0 -12px 12px;padding:7px 12px;background:color-mix(in srgb,var(--ivac-texto) 6%,var(--ivac-superficie));border-bottom:1px solid var(--ivac-linha);color:var(--ivac-texto);font:600 13px/1.4 Calibri,Carlito,"Segoe UI",Arial,sans-serif;letter-spacing:0;text-transform:none}
+ :root[data-biblioteca-estrutura="canva-planilha"][data-ivac-design] :is(input,select,.item,summary,button.act){border-radius:0!important}
+ :root[data-biblioteca-estrutura="canva-planilha"][data-ivac-design] .lista .item{border-bottom:1px solid var(--ivac-linha)}
+ :root[data-biblioteca-estrutura="canva-planilha"][data-ivac-design] footer{border:1px solid var(--ivac-linha);border-top:0;border-radius:0;padding:8px 12px;font-size:12.5px}
+
+ @media(max-width:760px){
+  :root[data-biblioteca-estrutura] main{grid-template-areas:"paciente" "catalogo" "registro"!important;grid-template-columns:minmax(0,1fr)!important}
+  :root[data-biblioteca-estrutura] body>header{padding-left:16px!important;padding-right:16px!important;min-width:0}
+  :root[data-biblioteca-estrutura] main>section:first-of-type .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  :root[data-biblioteca-estrutura="canva-planilha"] main>.panel{margin:0 0 -1px 0}
+ }
+ @media(max-width:370px){:root[data-biblioteca-estrutura] main>section:first-of-type .grid{grid-template-columns:minmax(0,1fr)}}
+}
