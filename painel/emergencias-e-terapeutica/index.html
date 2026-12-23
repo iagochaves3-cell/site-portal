@@ -46,7 +46,7 @@
             <div class="field wide"><label for="context">Contexto clínico adicional</label><textarea class="textarea" id="context" placeholder="Gravidade, fase, alergias, comorbidades, função renal/hepática, apresentações disponíveis, tratamentos já realizados…"></textarea></div>
             <div class="field"><label for="focus">Foco ou dúvida</label><input class="input" id="focus" placeholder="Opcional" /></div>
           </div><div class="actions"><button class="btn primary" type="submit">Montar consulta</button><button class="btn ghost" type="button" id="newCase">Novo paciente</button></div></form></div></div>
-          <div class="result" id="result"><div class="result-head"><div><span class="eyebrow">Consulta preparada</span><h3 id="resultDiagnosis"></h3><div class="chips" id="resultChips"></div></div><span class="badge">Base v2.0</span></div><div class="alert">O PDF define o método e a segurança do compêndio, mas não contém doses específicas certificadas. A resposta clínica deve pesquisar fontes atuais antes de oferecer posologia executável.</div><div class="result-grid" id="resultGrid"></div><div class="result-actions"><button class="btn primary" id="copyPrompt">Copiar solicitação completa</button><button class="btn" id="openChat">Copiar e abrir ChatGPT</button><button class="btn ghost" onclick="window.print()">Imprimir</button></div></div>
+          <div class="result" id="result"><div class="result-head"><div><span class="eyebrow">Consulta preparada</span><h3 id="resultDiagnosis"></h3><div class="chips" id="resultChips"></div></div><span class="badge">Base v2.0</span></div><div class="alert">Conduta e doses do acervo aparecem acima, com a fonte de cada item. Abaixo fica a solicitação completa para pesquisa externa, se precisar ir além do acervo.</div><div class="result-grid" id="resultGrid"></div><div class="result-actions"><button class="btn primary" id="copyPrompt">Copiar solicitação completa</button><button class="btn" id="openChat">Copiar e abrir ChatGPT</button><button class="btn ghost" onclick="window.print()">Imprimir</button></div></div>
         </section>
         <section class="view" id="calculadoras"><div class="section-head"><div><span class="eyebrow">Motor determinístico</span><h2>Cálculos independentes</h2></div><p>Use apenas parâmetros e unidades confirmados. Digite números decimais sem separador de milhar. Confira a apresentação e a precisão do dispositivo.</p></div>
           <div class="calculator"><div class="calc-tabs"><button class="calc-tab active" data-calc="dose">Dose e volume</button><button class="calc-tab" data-calc="infusion">Infusão contínua</button><button class="calc-tab" data-calc="consumption">Consumo da solução</button></div>
@@ -202,5 +202,6 @@ const ivacAvisos=(()=>{const ativos=new Map(),pend=new Map();
     renderGuides();loadDocument();
   </script>
 <script defer src="/ivac-aparencia.js" data-ivac-aparencia="4.5"></script>
+<script src="conduta.js?v=20261223" defer></script>
 </body>
 </html>
