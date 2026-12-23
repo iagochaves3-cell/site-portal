@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "generatedAt": "2026-10-24T03:00:00Z",
-  "canonicalHash": "c335c4a87c91e464d169a8690339b63796ab123f32c3877bf5578b05ad9aec49",
-  "bundleHash": "b2e8e2580ddfe30592e378063cb03e9843e806baa199c3115afa36554f06011f",
+  "canonicalHash": "b9ece2d5a005ede84fa2ee818e31e40865b079db04b984b375511121ec2bd3f3",
+  "bundleHash": "0f29c9deb4d8547ec4f58a155e816bfb490dc22e1350cce850c1d3cd4fc7f2ee",
   "destination": {
     "projectId": "appgprj_6abc7d5bd0348191aae2f1e96814c82a",
     "title": "Emergências e Terapêutica",
