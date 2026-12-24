@@ -239,6 +239,8 @@ footer p{margin:0 0 6px}
   function contraindicadaNaIdade(r, idade) {
     return /^(?:emg-105-|emg-106-|mon-337-2-)prometazina/.test(r.i || '') && idade !== '' && idade != null && Number(idade) < 24;
   }
+  /* Fichas em que a idade do cadastro é outra coisa na fonte (tempo de tratamento, outro esquema ou corte de peso), não limite de uso. */
+  var CORTE_SEM_FAIXA = /^mon-(?:30-2|233-2|283-1)-/;
   var CAT_OPCOES = VOL ? CAT.slice() : CAT.flatMap(opcoesDeApresentacao);
   var $ = function (id) { return document.getElementById(id); };
 
@@ -766,7 +768,7 @@ footer p{margin:0 0 6px}
         var alvo = norm((r.pa || '') + ' ' + (r.np || '') + ' ' + (r.di || '') + ' ' + (r.ci || '') + ' ' + (r.apresentacaoRotulo || ''));
         if (alvo.indexOf(t) === -1) { continue; }
       }
-      if (idadeMeses !== null && !(temVolume(r) && VOL.idadeServe(r.i, idadeMeses)) && !((typeof lactuloseConst==='function' && lactuloseConst(r)) ? (idadeMeses>=1 && idadeMeses<216) : idadeCompativel(r, idadeMeses))) continue;
+      if (idadeMeses !== null && !(temVolume(r) && (VOL.idadeServe(r.i, idadeMeses) || CORTE_SEM_FAIXA.test(r.i))) && !((typeof lactuloseConst==='function' && lactuloseConst(r)) ? (idadeMeses>=1 && idadeMeses<216) : idadeCompativel(r, idadeMeses))) continue;
       out.push(r);
     }
     return out;
@@ -1055,8 +1057,18 @@ footer p{margin:0 0 6px}
     return '<details'+(unidadeGenerica(r)?' open':'')+' data-posologia-textual><summary>'+esc(label)+'</summary><p class="muted">Transcrição do acervo, não uma prescrição validada. Confira indicação, apresentação, faixa, frequência e limites antes do uso.</p><p>'+esc(raw)+'</p><small>'+esc((r.fa||'Fonte original')+(r.fl?' · '+r.fl:''))+'</small></details>';
   }
   // Notas que valem para a indicação; ficam só na tela.
-  function avisosDaFicha(r) {
-    var a = [];
+  /* Os limites do cadastro às vezes são só o corte entre dois esquemas da mesma ficha. Só valem como faixa da ficha inteira quando os esquemas não têm faixa própria. */
+  function faixaDoCadastro(r) {
+    var f = VOL && VOL.ficha(r.i), e = f ? f.e : [], t = function (x) { return x !== null && x !== undefined; };
+    return {idade: t(r.im) && t(r.ix) && r.im < r.ix && !e.some(function (x) { return x.id; }), peso: t(r.pm) && t(r.px) && r.pm < r.px && !e.some(function (x) { return x.ps; })};
+  }
+  function avisosDaFicha(r, peso, idade) {
+    var a = [], tem = function (x) { return x !== null && x !== undefined; };
+    var vale = faixaDoCadastro(r), dias = idade === '' || !tem(idade) ? NaN : Number(idade) * 30.44, faixa = function (d) { return d < 730 ? fmt(Math.round(d / 30.44), 0) + ' meses' : fmt(Math.round(d / 365), 0) + ' anos'; };
+    if (vale.idade && dias + 28 < r.im) a.push('A idade está abaixo da faixa desta ficha (a partir de ' + faixa(r.im) + '). Confira a indicação.');
+    if (vale.idade && dias - 28 > r.ix) a.push('A idade está acima da faixa desta ficha (até ' + faixa(r.ix) + '). Confira a indicação.');
+    if (vale.peso && peso > 0 && peso < r.pm) a.push('O peso está abaixo da faixa desta ficha (a partir de ' + fmt(r.pm, 3) + ' kg). Confira a dose.');
+    if (vale.peso && peso > 0 && peso > r.px) a.push('O peso está acima da faixa desta ficha (até ' + fmt(r.px, 3) + ' kg). Confira a dose.');
     if (/^(?:emg-105-|emg-106-|mon-337-2-)prometazina/.test(r.i)) a.push('Prometazina é contraindicada para menores de 2 anos (risco de depressão respiratória). A bula brasileira da injetável é de uso adulto.');
     if (r.i === 'mon-30-1-amoxicilina-dose-padrao-pac-leve-amigdalite-vo') a.push('A ficha reúne pneumonia e amigdalite, que têm limites diferentes. Confira a indicação.');
     if (r.i === 'mon-30-3-amoxicilina-profilaxia-de-endocardite-infecciosa-vo') a.push('Profilaxia odontológica: dose única, só no procedimento e na condição cardíaca de alto risco.');
@@ -1066,7 +1078,7 @@ footer p{margin:0 0 6px}
   function volumeDaFicha(r, peso, idade) {
     if (contraindicadaNaIdade(r, idade))
       return '<div class="errbox" role="status"><strong>Contraindicada nesta idade.</strong> Prometazina é contraindicada para menores de 2 anos pelo risco de depressão respiratória grave ou fatal.</div>';
-    return avisosDaFicha(r) + VOL.html(r, peso, idade);
+    return avisosDaFicha(r, peso, idade) + VOL.html(r, peso, idade);
   }
   function desenharDetalhe() {
     var r = selecionado;
@@ -1164,10 +1176,11 @@ footer p{margin:0 0 6px}
 
     // população
     var pop = [];
-    if (r.im !== null && r.im !== undefined) pop.push('idade mínima: ' + fmt(r.im, 0) + ' dias (~' + fmt(r.im / 30.44, 1) + ' meses)');
-    if (r.ix !== null && r.ix !== undefined) pop.push('idade máxima: ' + fmt(r.ix, 0) + ' dias (~' + fmt(r.ix / 365.25, 1) + ' anos)');
-    if (r.pm) pop.push('peso mínimo: ' + fmt(r.pm, 1) + ' kg');
-    if (r.px) pop.push('peso máximo: ' + fmt(r.px, 1) + ' kg');
+    var popVale = VOL && VOL.ficha(r.i) ? faixaDoCadastro(r) : {idade:true, peso:true};
+    if (popVale.idade && r.im !== null && r.im !== undefined) pop.push('idade mínima: ' + fmt(r.im, 0) + ' dias (~' + fmt(r.im / 30.44, 1) + ' meses)');
+    if (popVale.idade && r.ix !== null && r.ix !== undefined) pop.push('idade máxima: ' + fmt(r.ix, 0) + ' dias (~' + fmt(r.ix / 365.25, 1) + ' anos)');
+    if (popVale.peso && r.pm) pop.push('peso mínimo: ' + fmt(r.pm, 1) + ' kg');
+    if (popVale.peso && r.px) pop.push('peso máximo: ' + fmt(r.px, 1) + ' kg');
     if (pop.length && !lactuloseConst(r)) { h += '<p style="font-size:13px;margin:0 0 10px"><strong>População:</strong> ' + esc(pop.join(' · ')) + '</p>'; }
 
     if (r.in && !restricao(r) && !/(?:dilu(?:ir|iç|id)|reconstitu|completar|preparo|aspirar|concentração final|solução final)/i.test(r.in)) { h += '<div class="note">' + esc(r.in) + '</div>'; }

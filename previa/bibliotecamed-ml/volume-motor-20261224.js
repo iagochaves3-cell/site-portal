@@ -237,7 +237,7 @@
     if (p.m && p.m.length) x.push('Marcas: ' + p.m.map(function (s) { return s.charAt(0) + s.slice(1).toLowerCase(); }).join(', '));
     if (p.nota) x.push(p.nota);
     if (p.nao) x.push('consta como não comercializada no Brasil');
-    else if (p.doc) x.push('citada na ficha; venda não confirmada na lista da Anvisa');
+    else if (p.doc) x.push('citada na ficha; fora da lista de preços da Anvisa consultada');
     return x.join(' · ');
   }
   function nomeAp(p) { return esc(p.n) + (sobre(p) ? '<br><span class="muted" style="font-size:11.5px">' + esc(sobre(p)) + '</span>' : ''); }
@@ -383,7 +383,8 @@
   function etiqueta(r) {
     var f = ficha(r.i), t = {}; if (!f) return '';
     f.e.forEach(function (e) { (e.p || []).forEach(function (j) { var p = (DADOS.meds[r.pa] || [])[j]; if (!p) return; t[/^(topica|oftalmica|otica|vaginal)$/.test(p.k) && !dosavel(e.u) ? 'uso local' : e.u === '%' ? '%' : p.por === 'mL' || p.rec || e.u === 'mL' ? 'mL' : p.por === 'jato' ? 'jato' : p.por === 'gota' ? 'gotas' : nomeUnidade(p)] = 1; }); });
-    var k = Object.keys(t).sort(function (a, b) { return (b === 'mL') - (a === 'mL'); });
+    var o = ['mL', 'gotas', 'comprimido', 'cápsula'], g = function (x) { var i = o.indexOf(x); return i < 0 ? 9 : i; };
+    var k = Object.keys(t).sort(function (a, b) { return g(a) - g(b); });
     return k.slice(0, 2).join(' · ');
   }
   function idadeServe(id, meses) { var f = ficha(id); return !!f && f.e.some(function (e) { return e.id && serve({id:e.id}, null, meses) === 1; }); }
