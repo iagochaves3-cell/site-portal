@@ -196,7 +196,11 @@
       return R;
     }
     var T = [];
-    (D.tomadas.length ? D.tomadas : [{v:null, d:D.dia, dia:true}]).forEach(function (t) {   // junta divisões que dão a mesma dose
+    if (e.fr || e.pt || e.tot) {                         // a fonte dá um TOTAL: ele nunca vira tomada
+      var tt = e.t === 'dia' ? D.dia : D.tomadas[0].d, pa1 = e.pt ? [tt[0] * e.pt[0], tt[1] * e.pt[1]] : tt;
+      R.total = tt; if (e.pt) R.parte = pa1;
+      T = e.fr ? e.fr.map(function (x) { return {v:null, d:[pa1[0] * x.f, pa1[1] * x.f], rot:x.r, parc:true}; }) : [{v:null, d:pa1, rot:e.pt ? 'por dia, somando as aplicações' : 'no total, não por tomada'}];
+    } else (D.tomadas.length ? D.tomadas : [{v:null, d:D.dia, dia:true}]).forEach(function (t) {   // junta divisões que dão a mesma dose
       var u = T[T.length - 1];
       if (u && Math.abs(u.d[0] / t.d[0] - 1) < 1e-9 && Math.abs(u.d[1] / t.d[1] - 1) < 1e-9) u.ate = t.v; else T.push({v:t.v, d:t.d, dia:t.dia});
     });
@@ -211,9 +215,10 @@
   /* ── leitura para a tela ── */
   function formula(e) {
     var por = e.kg ? '/kg' : e.m2 ? '/m²' : '';
-    var t = e.t === 'min' ? ' por minuto' : e.t === 'h' ? ' por hora' : e.t === 'dia' ? ' por dia' : ' por tomada';
+    var t = e.t === 'dose' && (e.fr || e.tot) ? ' no total' : e.t === 'min' ? ' por minuto' : e.t === 'h' ? ' por hora' : e.t === 'dia' ? ' por dia' : ' por tomada';
     var u = e.u === '%' ? '%' : ' ' + (por ? e.u : un(e.d[1], e.u));
     var s = faixa(e.d[0], e.d[1]) + u + por + (porRazao(e.u) || e.u === '%' ? '' : t);
+    if (e.pt) s += ' de insulina total; ' + e.ptt;
     if (e.t === 'dia' && e.n) s += ', em ' + faixa(e.n[0], e.n[1]) + (e.n[1] > 1 ? ' tomadas' : ' tomada');
     return s;
   }
@@ -224,12 +229,13 @@
   function quandoTexto(e) { return e['int'] || (e.n && e.t !== 'dia' ? faixa(e.n[0], e.n[1]) + (e.n[1] > 1 ? ' vezes ao dia' : ' vez ao dia') : ''); }
   function tituloEsquema(e) { return vias(e.via) + (e.r ? ' · ' + e.r : ''); }
   function kpi(k, v, x, hero) { return '<div class="kpi' + (hero ? ' hero' : '') + '"><span class="k">' + esc(k) + '</span><span class="v">' + esc(v) + '</span><span class="n">' + esc(x) + '</span></div>'; }
-  function porVez(T, i) { var t = T[i]; return t.dia ? 'por dia' : t.v ? 'por tomada (' + t.v + (t.ate ? ' a ' + t.ate : '') + (t.v === 1 && !t.ate ? ' vez ao dia)' : ' vezes ao dia)') : 'por tomada'; }
+  function porVez(T, i) { var t = T[i]; return t.rot ? t.rot : t.dia ? 'por dia' : t.v ? 'por tomada (' + t.v + (t.ate ? ' a ' + t.ate : '') + (t.v === 1 && !t.ate ? ' vez ao dia)' : ' vezes ao dia)') : 'por tomada'; }
   function celula(l, T) {
     if (!l.m) return '';
     return l.m.map(function (m, i) {
       if (!m) return '';
-      return '<strong>' + esc(lerMedida(m)) + '</strong>' + (T.length > 1 || T[i].dia ? ' <span class="muted">' + esc(porVez(T, i)) + '</span>' : '');
+      if (T[i].parc) return '<span class="muted">' + esc(porVez(T, i)) + ':</span> <strong>' + esc(lerMedida(m)) + '</strong>';
+      return '<strong>' + esc(lerMedida(m)) + '</strong>' + (T.length > 1 || T[i].dia || T[i].rot ? ' <span class="muted">' + esc(porVez(T, i)) + '</span>' : '');
     }).filter(Boolean).join('<br>');
   }
   function sobre(p) {
@@ -266,7 +272,7 @@
       var k = a.rot + a.txt.join(); if (visto[k]) return; visto[k] = 1;
       A.push('Teto ' + (a.rot === 'por kg' ? 'por tomada' : a.rot) + ' aplicado (' + faixa(a.txt[0], a.txt[1]) + ' ' + a.txt[2] + (a.rot === 'por kg' || a.txt === e.tDkg ? '/kg' : '') + '). Sem o teto, a conta daria ' + n(a.antes) + ' ' + D.u + '.');
     });
-    if (D.ok && !D.hora && !D.tomadas.length) A.push('A fonte não diz em quantas tomadas dividir a dose do dia. O valor acima é o total de 24 horas.');
+    if (D.ok && !D.hora && !D.tomadas.length && !R.total) A.push(/cont[ií]nu/.test(quandoTexto(e)) ? 'O valor acima é o total de 24 horas, em infusão contínua. Para a hora, dividir por 24.' : 'A fonte não diz em quantas tomadas dividir a dose do dia. O valor acima é o total de 24 horas.');
     if (D.semDivisao) A.push('Teto por tomada da fonte: ' + tetoTexto(e.td, '') + '.');
     if (D.sc) A.push('Superfície corporal estimada pelo peso: ' + n(D.sc) + ' m² (fórmula da Planilha Anvisa: (4 × peso + 7) ÷ (peso + 90)).');
     if (e.tdn) A.push(e.tdn);
@@ -279,6 +285,7 @@
   function htmlEsquema(R, estado) {
     var e = R.e, D = R.dose, h = '<div data-esquema style="border-top:1px solid var(--line);padding-top:12px;margin-top:4px"><h3>' + esc(tituloEsquema(e)) + '</h3>', c = '', inj;
     if (estado === null) h += '<p class="muted" data-alerta>' + (e.id && e.ps ? 'Informe idade e peso' : e.id ? 'Informe a idade' : 'Informe o peso') + ' para confirmar se esta é a faixa do paciente.</p>';
+    if (e.idn) h += '<p class="muted" data-alerta>' + esc(e.idn) + '</p>';
     if (!D.ok) {
       h += '<div class="note" role="status">Informe o peso para ver a dose e o volume. Dose da fonte: ' + esc(formula(e)) + '.</div>';
       if (R.ap.length) h += tabela('Apresentações para esta via', R.ap.map(function (p) { return {p:p}; }), [], true);
@@ -298,7 +305,9 @@
       return h + tabelaPosologia(e) + alerta(avisosDe(R)) + '</div>';
     }
     var T = R.T, sozinha = R.linhas.length === 1 && R.linhas[0].m && R.linhas[0].m[0] && !R.prontos.length;
-    T.forEach(function (t, i) { c += kpi(t.dia ? 'Dose total do dia' : 'Dose', e.u === '%' ? faixa(t.d[0], t.d[1]) + '%' : faixa(t.d[0], t.d[1]) + ' ' + (dosavel(e.u) ? base(e.u) : un(t.d[1], e.u)), porRazao(e.u) ? e.u.replace('mg por', 'para cada') : porVez(T, i)); });
+    if (R.total && (e.fr || e.pt)) c += kpi(e.tot, faixa(R.total[0], R.total[1]) + ' ' + e.u, 'total somado, não é uma tomada');
+    if (R.parte && e.fr) c += kpi(e.ptr, faixa(R.parte[0], R.parte[1]) + ' ' + e.u, 'por dia, somando as aplicações');
+    T.forEach(function (t, i) { c += kpi(t.dia ? 'Dose total do dia' : e.fr ? 'Dose da parcela' : e.pt ? e.ptr : e.tot || 'Dose', e.u === '%' ? faixa(t.d[0], t.d[1]) + '%' : faixa(t.d[0], t.d[1]) + ' ' + (dosavel(e.u) ? base(e.u) : un(t.d[1], e.u)), porRazao(e.u) ? e.u.replace('mg por', 'para cada') : porVez(T, i)); });
     R.prontos.forEach(function (x) { x.m.forEach(function (m, i) { c += kpi('Volume da solução', lerMedida(m), porVez(T, i) + ' · solução a ' + n(x.x.c) + ' ' + x.x.u + '/mL', true); }); });
     if (sozinha) R.linhas[0].m.forEach(function (m, i) { if (m && !(m.direto && m.nome !== 'mL')) c += kpi(m.nome === 'mL' ? 'Volume' : 'Quantidade', lerMedida(m), porVez(T, i) + ' · ' + R.linhas[0].p.n + (e.puro && /^inj/.test(R.linhas[0].p.k) ? ' · pura, sem diluir' : ''), true); });
     h += '<div class="kpis">' + c + '</div>';
@@ -339,6 +348,7 @@
     var h = '';
     if (A.f.falta) h += '<div class="warnbox"><strong>Sem conta automática nesta ficha.</strong> ' + esc(A.f.falta.charAt(0).toUpperCase() + A.f.falta.slice(1)) + '.</div>';
     else if (!A.sim.length) h += alerta(['A fonte desta ficha não traz dose para a idade ou o peso informados. Veja abaixo as faixas que ela traz.'], true);
+    if (A.f.rev) h += '<div class="note" data-alerta><strong>Dose revista</strong><p>' + esc(A.f.rev) + '</p></div>';
     if (A.f.comp) h += '<p class="muted">A dose se refere a: ' + esc(A.f.comp) + '.</p>';
     A.sim.forEach(function (x) { h += htmlEsquema(x.R, x.s); });
     if (A.nao.length) h += '<details' + (A.sim.length ? '' : ' open') + '><summary>Outras faixas da fonte, fora da idade ou do peso informado</summary><ul class="tight">' + A.nao.map(function (e) { return '<li>' + esc(tituloEsquema(e) + ': ' + formula(e) + (limites(e) ? ' (máx. ' + limites(e) + ')' : '')) + '</li>'; }).join('') + '</ul></details>';
@@ -361,9 +371,11 @@
         R.prontos.forEach(function (y) { L.push('Solução a ' + n(y.x.c) + ' ' + y.x.u + '/mL (' + y.x.txt + '): ' + faixa(y.a, y.b) + ' mL/h'); });
         R.linhas.forEach(function (l) { if (l.m) L.push(l.p.n + (e.puro ? ', pura: ' : ', antes de diluir: ') + lerMedida(l.m[0]) + (e.puro ? '/h' : ' por hora')); });
       } else {
-        R.T.forEach(function (t, i) { L.push((t.dia ? 'Dose total do dia: ' : 'Dose: ') + faixa(t.d[0], t.d[1]) + ' ' + (dosavel(e.u) ? base(e.u) : un(t.d[1], e.u)) + (t.dia ? '' : ' ' + porVez(R.T, i))); });
-        R.prontos.forEach(function (y) { L.push('Solução a ' + n(y.x.c) + ' ' + y.x.u + '/mL (' + y.x.txt + '): ' + y.m.map(function (m, i) { return lerMedida(m) + (R.T.length > 1 ? ' ' + porVez(R.T, i) : ''); }).join('; ')); });
-        R.linhas.forEach(function (l) { var s = (l.m || []).map(function (m, i) { return m ? lerMedida(m) + (R.T.length > 1 || R.T[i].dia ? ' ' + porVez(R.T, i) : '') : ''; }).filter(Boolean).join('; '); if (s) L.push((R.prontos.length && /^inj/.test(l.p.k) ? 'Aspirar de ' : '') + l.p.n + (e.puro && /^inj/.test(l.p.k) ? ', pura' : '') + ': ' + s); });
+        if (R.total && (e.fr || e.pt)) L.push(e.tot + ': ' + faixa(R.total[0], R.total[1]) + ' ' + e.u);
+        if (R.parte && e.fr) L.push(e.ptr + ': ' + faixa(R.parte[0], R.parte[1]) + ' ' + e.u);
+        R.T.forEach(function (t, i) { if (t.parc) return L.push(t.rot + ': ' + faixa(t.d[0], t.d[1]) + ' ' + e.u); L.push((t.dia ? 'Dose total do dia: ' : e.pt ? e.ptr + ': ' : (e.tot || 'Dose') + ': ') + faixa(t.d[0], t.d[1]) + ' ' + (dosavel(e.u) ? base(e.u) : un(t.d[1], e.u)) + (t.dia ? '' : ' ' + porVez(R.T, i))); });
+        R.prontos.forEach(function (y) { L.push('Solução a ' + n(y.x.c) + ' ' + y.x.u + '/mL (' + y.x.txt + '): ' + y.m.map(function (m, i) { return lerMedida(m) + (R.T.length > 1 || R.T[i].rot ? ' ' + porVez(R.T, i) : ''); }).join('; ')); });
+        R.linhas.forEach(function (l) { var s = (l.m || []).map(function (m, i) { return m && R.T[i].parc ? R.T[i].rot + ' = ' + lerMedida(m) : m ? lerMedida(m) + (R.T.length > 1 || R.T[i].dia || R.T[i].rot ? ' ' + porVez(R.T, i) : '') : ''; }).filter(Boolean).join('; '); if (s) L.push((R.prontos.length && /^inj/.test(l.p.k) ? 'Aspirar de ' : '') + l.p.n + (e.puro && /^inj/.test(l.p.k) ? ', pura' : '') + ': ' + s); });
       }
       if (quandoTexto(e)) L.push('Intervalo: ' + quandoTexto(e));
       if (e.tempo) L.push('Administração: ' + e.tempo);

@@ -1053,7 +1053,7 @@ footer p{margin:0 0 6px}
     if(lactuloseConst(r)||lactuloseHep(r))return '';
     var raw=String(r.ft);
     if(!temVolume(r)&&(divergenciaVia(r)||conflitoCadastro(r)||bloqueioPrometazinaIM(r)))return '<p class="warnbox">Há conflito de cadastro. A fonte original deve ser revista antes de usar posologia ou preparo.</p>';
-    var label=unidadeGenerica(r)?'Posologia textual da referência — unidade do cadastro não reconciliada':'Posologia textual da referência original';
+    var rev=VOL&&VOL.ficha(r.i)&&VOL.ficha(r.i).rev;var label=rev?'Texto antigo da referência, com a dose revista acima':unidadeGenerica(r)?'Posologia textual da referência — unidade do cadastro não reconciliada':'Posologia textual da referência original';
     return '<details'+(unidadeGenerica(r)?' open':'')+' data-posologia-textual><summary>'+esc(label)+'</summary><p class="muted">Transcrição do acervo, não uma prescrição validada. Confira indicação, apresentação, faixa, frequência e limites antes do uso.</p><p>'+esc(raw)+'</p><small>'+esc((r.fa||'Fonte original')+(r.fl?' · '+r.fl:''))+'</small></details>';
   }
   // Notas que valem para a indicação; ficam só na tela.
