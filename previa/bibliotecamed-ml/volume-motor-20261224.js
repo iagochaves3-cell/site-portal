@@ -1,0 +1,392 @@
+/* Volume por apresentação (24/12/2026).
+ * A dose é a massa escrita na fonte; o mL é só a conta dose ÷ concentração.
+ * Não cria dose, teto, intervalo ou diluição: tudo vem de volume-dados-20261224.js.
+ * Alertas avisam e nunca travam; ficam só na tela (data-alerta sai da impressão e da cópia). */
+(function (raiz) {
+  'use strict';
+  var DADOS = raiz.BIBLIOTECA_VOLUME_DADOS_20261224;
+  if (!DADOS) return;
+
+  /* ── unidades ── */
+  var MASSA = {g:1e6, mg:1e3, mcg:1, ng:1e-3};
+  var INTER = {MUI:1e6, kUI:1e3, UI:1, U:1, mUI:1e-3};
+  function conv(v, de, para) {
+    if (de === para) return v;
+    if (MASSA[de] && MASSA[para]) return v * MASSA[de] / MASSA[para];
+    if (INTER[de] && INTER[para]) return v * INTER[de] / INTER[para];
+    return NaN;
+  }
+  function porRazao(u) { return /^mg por /.test(u); }
+  function base(u) { return porRazao(u) ? 'mg' : u; }
+  function dosavel(u) { u = base(u); return !!(MASSA[u] || INTER[u] || u === 'mEq' || u === 'mmol' || u === 'mg PE'); }
+  function pos(v) { return typeof v === 'number' && isFinite(v) && v > 0; }
+
+  /* ── números e textos ── */
+  function casas(v) { return v >= 100 ? 1 : v >= 1 ? 2 : v >= 0.01 ? 3 : 5; }
+  function n(v) {
+    if (typeof v !== 'number' || !isFinite(v)) return '—';
+    return new Intl.NumberFormat('pt-BR', {maximumFractionDigits:casas(Math.abs(v))}).format(v);
+  }
+  function faixa(a, b) { var x = n(a), y = n(b); return x === y ? x : x + ' a ' + y; }
+  function esc(s) { return String(s == null ? '' : s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+  var PLURAL = {'inalação':'inalações','aplicação':'aplicações','mL':'mL','sachê':'sachês','%':'%'};
+  function un(b, nome) { return b <= 1.0000001 || PLURAL[nome] === nome || dosavel(nome) ? nome : (PLURAL[nome] || nome + 's'); }
+  function qtd(a, b, nome) { return faixa(a, b) + (nome === '%' ? '%' : ' ' + un(b, nome)); }
+  var VIA = {VO:'Oral (VO)',IV:'Intravenosa (IV)',IO:'Intraóssea (IO)',IM:'Intramuscular (IM)',SC:'Subcutânea (SC)',INAL:'Inalatória',NASAL:'Nasal',RETAL:'Retal',TOP:'Tópica',OFT:'Oftálmica',OTO:'Otológica',SL:'Sublingual (SL)',ET:'Endotraqueal',VAG:'Vaginal',IT:'Intratecal',ID:'Intradérmica',BUCAL:'Bucal',OUTRA:'Via descrita na indicação'};
+  function vias(L) { return L.map(function (v) { return VIA[v] || v; }).join(', '); }
+  var GRUPO = {solido:'Comprimidos e cápsulas',oral_liq:'Líquidos orais',oral_env:'Pós e granulados orais',inj:'Injetáveis',inj_po:'Injetáveis em pó',inal_liq:'Para nebulização',inal_jato:'Sprays inalatórios',inal_capsula:'Pós para inalação',nasal:'Nasais',topica:'Uso tópico',oftalmica:'Colírios e pomadas oftálmicas',otica:'Uso otológico',retal:'Uso retal',vaginal:'Uso vaginal'};
+  var ORDEM = ['oral_liq','oral_env','solido','inj','inj_po','inal_liq','inal_jato','inal_capsula','nasal','retal','topica','oftalmica','otica','vaginal'];
+
+  /* ── superfície corporal: fórmula da Planilha Anvisa oficial (célula B4) ── */
+  function superficie(peso) { return pos(peso) ? (4 * peso + 7) / (peso + 90) : NaN; }
+
+  /* ── faixas de idade e peso ── */
+  function cabe(lim, v, ate) {            // 1 sim, 0 não, null não informado
+    if (!lim) return 1;
+    if (v == null || !isFinite(v)) return null;
+    var fim = ate == null ? v : ate;
+    return (lim[0] == null || fim >= lim[0]) && (lim[1] == null || v < lim[1]) ? 1 : 0;
+  }
+  function serve(e, peso, idade) {
+    var i = idade === '' || idade == null ? null : Number(idade);
+    // a opção "recém-nascido" cobre 0 a 28 dias inteiros
+    var a = cabe(e.id, i, i === 0 ? 0.919 : null), p = cabe(e.ps, pos(peso) ? peso : null);
+    return a === 0 || p === 0 ? 0 : a === null || p === null ? null : 1;
+  }
+
+  /* ── dose por tomada ── */
+  function teto(par, u, mult) {           // [A,B,unidade] → limites das duas pontas
+    if (!par) return null;
+    var a = conv(par[0], par[2], u) * mult, b = conv(par[1], par[2], u) * mult;
+    return pos(a) && pos(b) ? [a, b] : null;
+  }
+  function dose(e, peso) {
+    var u = base(e.u), f = 1, sc = null;
+    if (e.kg) { if (!pos(peso)) return {ok:false, falta:'peso'}; f = peso; }
+    if (e.m2) { if (!pos(peso)) return {ok:false, falta:'peso'}; sc = superficie(peso); f = sc; }
+    if ((e.tdkg || e.tDkg) && !pos(peso)) return {ok:false, falta:'peso'};
+    var bruto = [e.d[0] * f, e.d[1] * f], out = {ok:true, u:u, sc:sc, bruto:bruto, avisos:[]};
+    if (e.t === 'min' || e.t === 'h') {
+      var k = e.t === 'min' ? 60 : 1;
+      out.hora = [bruto[0] * k, bruto[1] * k];
+      return out;
+    }
+    var td = teto(e.td, u, 1), tdk = teto(e.tdkg, u, peso), tD = teto(e.tD, u, 1), tDk = teto(e.tDkg, u, peso);
+    var min = e.dmin && conv(e.dmin[0], e.dmin[1], u);
+    var vezes = [];
+    if (e.n) for (var x = Math.max(1, Math.round(e.n[0])); x <= Math.round(e.n[1]); x++) vezes.push(x);
+    if (vezes.length > 4) vezes = [vezes[0], vezes[vezes.length - 1]];
+    function corta(par, lim, div, rot, txt) {
+      if (!lim) return par;
+      var r = [Math.min(par[0], lim[0] / div), Math.min(par[1], lim[1] / div)];
+      if (r[1] < par[1] * (1 - 1e-9)) out.avisos.push({rot:rot, txt:txt, antes:par[1], depois:r[1]});
+      return r;
+    }
+    function porTomada(par, v) {
+      par = corta(par, td, 1, 'por tomada', e.td); par = corta(par, tdk, 1, 'por kg', e.tdkg);
+      if (pos(min) && min) par = [Math.max(par[0], min), Math.max(par[1], min)];
+      return {v:v, d:par};
+    }
+    if (e.t === 'dia') {
+      var dia = corta(corta(bruto, tD, 1, 'por dia', e.tD), tDk, 1, 'por dia', e.tDkg);
+      out.dia = dia;
+      out.tomadas = vezes.length ? vezes.map(function (v) { return porTomada([dia[0] / v, dia[1] / v], v); }) : [];
+      if (!vezes.length && td) out.semDivisao = true;
+      return out;
+    }
+    var lim = tD || tDk;
+    if (lim && vezes.length > 1 && bruto[1] * vezes[vezes.length - 1] > Math.min(tD ? tD[1] : Infinity, tDk ? tDk[1] : Infinity) * (1 + 1e-9)) {
+      out.tomadas = vezes.map(function (v) { return porTomada(corta(corta(bruto, tD, v, 'por dia', e.tD), tDk, v, 'por dia', e.tDkg), v); });
+    } else {
+      var v1 = vezes[0] || 1;
+      out.tomadas = [porTomada(vezes.length ? corta(corta(bruto, tD, v1, 'por dia', e.tD), tDk, v1, 'por dia', e.tDkg) : corta(corta(bruto, tD, 1, 'por dia', e.tD), tDk, 1, 'por dia', e.tDkg), null)];
+    }
+    return out;
+  }
+
+  /* ── concentração da apresentação na unidade da dose ── */
+  function concentracao(p, e) {
+    var u = base(e.u), s = 0, i;
+    if (!p.c || !p.c.length) return NaN;
+    if (e.ci === 'soma') { for (i = 0; i < p.c.length; i++) s += conv(p.c[i][0], p.c[i][1], u); return s; }
+    var k = e.ci || 0;
+    if (p.c[k] && pos(conv(p.c[k][0], p.c[k][1], u))) return conv(p.c[k][0], p.c[k][1], u);
+    for (i = 0; i < p.c.length; i++) if (pos(conv(p.c[i][0], p.c[i][1], u))) return conv(p.c[i][0], p.c[i][1], u);
+    return NaN;
+  }
+  function nomeUnidade(p) {
+    var s = (p.n || '').toLowerCase();
+    if (p.k === 'inal_capsula' || p.k === 'inal_jato' && p.por !== 'jato') return 'inalação';
+    if (/envelope|sach/.test(s)) return 'envelope';
+    if (/^frasco|frasco de|pó para injet/.test(s) || p.k === 'inj_po') return 'frasco';
+    if (/^cápsula/.test(s)) return 'cápsula'; if (/^drágea/.test(s)) return 'drágea';
+    if (/^pastilha/.test(s)) return 'pastilha'; if (/uposit/.test(s)) return 'supositório';
+    if (p.k === 'oral_env') return 'envelope'; if (p.k === 'retal') return 'unidade';
+    return 'comprimido';
+  }
+  function volumeRotulado(p) { var m = /(?:\(|de )(\d+(?:,\d+)?) mL\)?$/.exec(p.n || ''); return m ? Number(m[1].replace(',', '.')) : NaN; }
+
+  /* Converte uma dose (duas pontas, unidade da dose) para a medida da apresentação. */
+  function medir(p, e, d) {
+    var u = e.u, r;
+    if (!dosavel(u)) {                                   // a fonte já dá mL, gotas, jatos…
+      r = {a:d[0], b:d[1], nome:u, direto:true};
+      if (u === 'frasco' && pos(volumeRotulado(p))) r.extra = qtd(d[0] * volumeRotulado(p), d[1] * volumeRotulado(p), 'mL') + ' no total';
+      return r;
+    }
+    var soIM = e.via.length === 1 && e.via[0] === 'IM', temIM = e.via.indexOf('IM') >= 0;
+    var rec = p.k === 'inj_po' ? e.rc || (soIM ? p.recIM || (p.soIV ? null : p.rec) : p.rec) : null;
+    if (rec) {
+      var cr = conv(rec[0], rec[1], base(u));
+      if (pos(cr)) {
+        r = {a:d[0] / cr, b:d[1] / cr, nome:'mL', conc:cr, obs:(temIM && !soIM && (p.recIM || p.soIV) ? 'IV: ' : '') + 'reconstituído a ' + n(rec[0]) + ' ' + rec[1] + '/mL. ' + rec[2].charAt(0).toUpperCase() + rec[2].slice(1)};
+        if (temIM && !soIM && !e.rc && p.recIM) { var ci = conv(p.recIM[0], p.recIM[1], base(u)); r.extra = 'IM: ' + qtd(d[0] / ci, d[1] / ci, 'mL'); r.obs += '. IM: reconstituído a ' + n(p.recIM[0]) + ' ' + p.recIM[1] + '/mL, ' + p.recIM[2]; }
+        else if (temIM && !soIM && p.soIV) r.obs += '. IM: a bula não traz a concentração';
+        return r;
+      }
+    }
+    var c = concentracao(p, e);
+    if (!pos(c)) return null;
+    var a = d[0] / c, b = d[1] / c;
+    if (p.por === 'mL') {
+      r = {a:a, b:b, nome:'mL', conc:c};
+      if (p.got) { r.gotas = [a * p.got[0], b * p.got[1]]; }
+      else if (/^Gotas/.test(p.n || '')) r.obs = 'gotas por mL não confirmadas na fonte; medir em mL';
+      return r;
+    }
+    if (p.por === 'gota') return {a:a, b:b, nome:'gota', conc:c};
+    if (p.por === 'jato') return {a:a, b:b, nome:'jato', conc:c};
+    if (p.por === 'g') {
+      var env = /envelope de (\d+(?:,\d+)?) g/.exec(p.n || '');
+      if (env) { var g = Number(env[1].replace(',', '.')); return {a:a / g, b:b / g, nome:'envelope', conc:c * g, extra:qtd(a, b, 'g') + ' do pó'}; }
+      return {a:a, b:b, nome:'g', conc:c};
+    }
+    r = {a:a, b:b, nome:nomeUnidade(p), conc:c};
+    if (p.k === 'inj_po') r.semMl = true;
+    if (p['int'] && r.nome !== 'frasco' && Math.floor(b + 1e-9) < Math.ceil(a - 1e-9)) r.obs = 'não fecha em unidade inteira; esta forma não deve ser partida nem aberta sem conferir a bula';
+    return r;
+  }
+  function lerMedida(m) {
+    if (!m) return '';
+    var s = qtd(m.a, m.b, m.nome);
+    if (m.gotas) { var g = [Math.round(m.gotas[0]), Math.round(m.gotas[1])]; if (g[1] >= 1) s += ' (cerca de ' + (g[0] === g[1] ? g[0] : g[0] + ' a ' + g[1]) + (g[1] === 1 ? ' gota)' : ' gotas)'); }
+    if (m.extra) s += ' (' + m.extra + ')';
+    return s;
+  }
+
+  /* ── esquema completo ── */
+  function preparos(e) {
+    return (e.pc || []).map(function (x) { return {c:conv(x.c, x.u, base(e.u)), x:x}; }).filter(function (y) { return pos(y.c); });
+  }
+  function mesma(p, e, c) { return p.por === 'mL' && Math.abs(concentracao(p, e) / c - 1) < 1e-6; }
+  function resolver(pa, e, peso) {
+    var ps = DADOS.meds[pa] || [], D = dose(e, peso);
+    var L = (e.p || []).map(function (j) { return ps[j]; }).filter(Boolean)
+      .sort(function (a, b) { return ORDEM.indexOf(a.k) - ORDEM.indexOf(b.k) || (a.doc ? 1 : 0) - (b.doc ? 1 : 0) || ((a.c && a.c[0] && b.c && b.c[0]) ? a.c[0][0] * (MASSA[a.c[0][1]] || 1) - b.c[0][0] * (MASSA[b.c[0][1]] || 1) : 0); });
+    var R = {e:e, dose:D, ap:L, linhas:[], prontos:[]};
+    if (!D.ok) return R;
+    var infusao = !!D.hora;
+    if (infusao) {
+      R.prontos = preparos(e).map(function (y) { return {x:y.x, a:D.hora[0] / y.c, b:D.hora[1] / y.c}; });
+      if (e.u === 'mL') R.direto = D.hora;
+      R.linhas = L.map(function (p) {
+        var x = R.prontos.length || R.direto ? null : medir(p, e, D.hora);
+        return {p:p, m:x ? [x] : null};
+      });
+      return R;
+    }
+    var T = [];
+    (D.tomadas.length ? D.tomadas : [{v:null, d:D.dia, dia:true}]).forEach(function (t) {   // junta divisões que dão a mesma dose
+      var u = T[T.length - 1];
+      if (u && Math.abs(u.d[0] / t.d[0] - 1) < 1e-9 && Math.abs(u.d[1] / t.d[1] - 1) < 1e-9) u.ate = t.v; else T.push({v:t.v, d:t.d, dia:t.dia});
+    });
+    R.T = T;
+    var P = preparos(e);
+    if (e.prep) R.prontos = [{x:e.pc[0], m:T.map(function (t) { return {a:t.d[0], b:t.d[1], nome:'mL', direto:true}; })}];
+    R.linhas = L.map(function (p) { return {p:p, m:e.prep ? null : T.map(function (t) { return medir(p, e, t.d); }), igual:P.some(function (y) { return mesma(p, e, y.c); })}; });
+    if (!e.prep) R.prontos = P.map(function (y) { return {x:y.x, m:T.map(function (t) { return {a:t.d[0] / y.c, b:t.d[1] / y.c, nome:'mL', conc:y.c}; })}; });
+    return R;
+  }
+
+  /* ── leitura para a tela ── */
+  function formula(e) {
+    var por = e.kg ? '/kg' : e.m2 ? '/m²' : '';
+    var t = e.t === 'min' ? ' por minuto' : e.t === 'h' ? ' por hora' : e.t === 'dia' ? ' por dia' : ' por tomada';
+    var u = e.u === '%' ? '%' : ' ' + (por ? e.u : un(e.d[1], e.u));
+    var s = faixa(e.d[0], e.d[1]) + u + por + (porRazao(e.u) || e.u === '%' ? '' : t);
+    if (e.t === 'dia' && e.n) s += ', em ' + faixa(e.n[0], e.n[1]) + (e.n[1] > 1 ? ' tomadas' : ' tomada');
+    return s;
+  }
+  function tetoTexto(t, sufixo) { return t ? faixa(t[0], t[1]) + ' ' + t[2] + sufixo : ''; }
+  function limites(e) {
+    return [tetoTexto(e.td, ' por tomada'), tetoTexto(e.tdkg, '/kg por tomada'), tetoTexto(e.tD, ' por dia'), tetoTexto(e.tDkg, '/kg por dia'), e.vmax ? n(e.vmax[0]) + ' ' + e.u + (e.kg ? '/kg' : '') + (e.t === 'min' ? ' por minuto' : ' por hora') : ''].filter(Boolean).join('; ');
+  }
+  function quandoTexto(e) { return e['int'] || (e.n && e.t !== 'dia' ? faixa(e.n[0], e.n[1]) + (e.n[1] > 1 ? ' vezes ao dia' : ' vez ao dia') : ''); }
+  function tituloEsquema(e) { return vias(e.via) + (e.r ? ' · ' + e.r : ''); }
+  function kpi(k, v, x, hero) { return '<div class="kpi' + (hero ? ' hero' : '') + '"><span class="k">' + esc(k) + '</span><span class="v">' + esc(v) + '</span><span class="n">' + esc(x) + '</span></div>'; }
+  function porVez(T, i) { var t = T[i]; return t.dia ? 'por dia' : t.v ? 'por tomada (' + t.v + (t.ate ? ' a ' + t.ate : '') + (t.v === 1 && !t.ate ? ' vez ao dia)' : ' vezes ao dia)') : 'por tomada'; }
+  function celula(l, T) {
+    if (!l.m) return '';
+    return l.m.map(function (m, i) {
+      if (!m) return '';
+      return '<strong>' + esc(lerMedida(m)) + '</strong>' + (T.length > 1 || T[i].dia ? ' <span class="muted">' + esc(porVez(T, i)) + '</span>' : '');
+    }).filter(Boolean).join('<br>');
+  }
+  function sobre(p) {
+    var x = [];
+    if (p.m && p.m.length) x.push('Marcas: ' + p.m.map(function (s) { return s.charAt(0) + s.slice(1).toLowerCase(); }).join(', '));
+    if (p.nota) x.push(p.nota);
+    if (p.nao) x.push('consta como não comercializada no Brasil');
+    else if (p.doc) x.push('citada na ficha; venda não confirmada na lista da Anvisa');
+    return x.join(' · ');
+  }
+  function nomeAp(p) { return esc(p.n) + (sobre(p) ? '<br><span class="muted" style="font-size:11.5px">' + esc(sobre(p)) + '</span>' : ''); }
+  function tabela(titulo, linhas, T, umaColuna) {
+    var h = '<table data-volume-apresentacoes><caption style="text-align:left;font-size:12px;color:var(--muted);padding-bottom:6px">' + esc(titulo) + '</caption><tbody>', g = null;
+    var grupos = {}; linhas.forEach(function (l) { grupos[GRUPO[l.p.k] || ''] = 1; });
+    linhas.forEach(function (l) {
+      var gr = GRUPO[l.p.k] || '';
+      if (gr !== g && Object.keys(grupos).length > 1) h += '<tr><th colspan="2" scope="rowgroup">' + esc(gr) + '</th></tr>';
+      g = gr;
+      if (umaColuna) { h += '<tr><td colspan="2">' + nomeAp(l.p) + '</td></tr>'; return; }
+      var obs = l.igual ? 'já vem nesta concentração, não precisa diluir' : (l.m || []).map(function (m) { return m && m.obs; }).filter(Boolean)[0];
+      var sem = l.m && l.m[0] && l.m[0].semMl ? 'para ter o mL falta na fonte o volume de reconstituição' : '';
+      h += '<tr><td style="width:52%">' + nomeAp(l.p) + '</td><td>' + (celula(l, T) || '<span class="muted">' + (l.m ? 'sem conversão' : 'para preparar a solução') + '</span>') +
+        (obs || sem ? '<br><span class="muted" style="font-size:11.5px">' + esc(obs || sem) + '</span>' : '') + '</td></tr>';
+    });
+    return h + '</tbody></table>';
+  }
+  function alerta(L, forte) {
+    if (!L.length) return '';
+    return '<div class="' + (forte ? 'errbox' : 'warnbox') + '" data-alerta><strong>' + (L.length > 1 ? 'Alertas' : 'Alerta') + '</strong><ul class="tight">' + L.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul></div>';
+  }
+  function avisosDe(R) {
+    var A = [], e = R.e, D = R.dose, visto = {};
+    (D.avisos || []).forEach(function (a) {
+      var k = a.rot + a.txt.join(); if (visto[k]) return; visto[k] = 1;
+      A.push('Teto ' + (a.rot === 'por kg' ? 'por tomada' : a.rot) + ' aplicado (' + faixa(a.txt[0], a.txt[1]) + ' ' + a.txt[2] + (a.rot === 'por kg' || a.txt === e.tDkg ? '/kg' : '') + '). Sem o teto, a conta daria ' + n(a.antes) + ' ' + D.u + '.');
+    });
+    if (D.ok && !D.hora && !D.tomadas.length) A.push('A fonte não diz em quantas tomadas dividir a dose do dia. O valor acima é o total de 24 horas.');
+    if (D.semDivisao) A.push('Teto por tomada da fonte: ' + tetoTexto(e.td, '') + '.');
+    if (D.sc) A.push('Superfície corporal estimada pelo peso: ' + n(D.sc) + ' m² (fórmula da Planilha Anvisa: (4 × peso + 7) ÷ (peso + 90)).');
+    if (e.tdn) A.push(e.tdn);
+    if (e.adapt) A.push('A apresentação injetável é usada por outra via, como a fonte descreve.');
+    var min = Infinity;
+    R.linhas.forEach(function (l) { (l.m || []).forEach(function (m) { if (m && m.nome === 'mL' && !m.direto) min = Math.min(min, m.a); }); });
+    if (min < 0.01 && !R.prontos.length) A.push('Volume menor que 0,01 mL: a seringa de 1 mL não mede. É preciso usar solução diluída conforme protocolo.');
+    return A;
+  }
+  function htmlEsquema(R, estado) {
+    var e = R.e, D = R.dose, h = '<div data-esquema style="border-top:1px solid var(--line);padding-top:12px;margin-top:4px"><h3>' + esc(tituloEsquema(e)) + '</h3>', c = '', inj;
+    if (estado === null) h += '<p class="muted" data-alerta>' + (e.id && e.ps ? 'Informe idade e peso' : e.id ? 'Informe a idade' : 'Informe o peso') + ' para confirmar se esta é a faixa do paciente.</p>';
+    if (!D.ok) {
+      h += '<div class="note" role="status">Informe o peso para ver a dose e o volume. Dose da fonte: ' + esc(formula(e)) + '.</div>';
+      if (R.ap.length) h += tabela('Apresentações para esta via', R.ap.map(function (p) { return {p:p}; }), [], true);
+      return h + tabelaPosologia(e) + '</div>';
+    }
+    if (D.hora) {
+      c += kpi('Dose', faixa(D.bruto[0], D.bruto[1]) + ' ' + e.u + (e.t === 'min' ? '/min' : '/h'), e.kg ? formula(e) : 'infusão contínua');
+      if (R.direto) c += kpi('Velocidade', qtd(R.direto[0], R.direto[1], 'mL') + '/h', 'infusão contínua', true);
+      else if (e.t === 'min') c += kpi('Dose por hora', faixa(D.hora[0], D.hora[1]) + ' ' + e.u + '/h', 'dose por minuto × 60');
+      R.prontos.forEach(function (x) { c += kpi('Velocidade na bomba', faixa(x.a, x.b) + ' mL/h', 'solução a ' + n(x.x.c) + ' ' + x.x.u + '/mL', true); });
+      h += '<div class="kpis">' + c + '</div>';
+      if (R.prontos.length) h += '<div class="note"><strong>Preparo da fonte</strong><ul class="tight">' + R.prontos.map(function (x) { return '<li>' + n(x.x.c) + ' ' + esc(x.x.u) + '/mL: ' + esc(x.x.txt) + '</li>'; }).join('') + '</ul></div>';
+      var puro = R.linhas.filter(function (l) { return l.m; });
+      if (puro.length) h += tabelaHora(puro, e.puro);
+      else if (R.linhas.length) h += tabela('Apresentações para o preparo', R.linhas, [], true);
+      if (!R.prontos.length && !e.puro && !R.direto) h += '<div class="warnbox" data-alerta><strong>Falta para o mL/h da bomba:</strong> a fonte desta ficha não traz a concentração final da solução. O volume acima é o que sai da ampola ou do frasco a cada hora, antes de diluir.</div>';
+      return h + tabelaPosologia(e) + alerta(avisosDe(R)) + '</div>';
+    }
+    var T = R.T, sozinha = R.linhas.length === 1 && R.linhas[0].m && R.linhas[0].m[0] && !R.prontos.length;
+    T.forEach(function (t, i) { c += kpi(t.dia ? 'Dose total do dia' : 'Dose', e.u === '%' ? faixa(t.d[0], t.d[1]) + '%' : faixa(t.d[0], t.d[1]) + ' ' + (dosavel(e.u) ? base(e.u) : un(t.d[1], e.u)), porRazao(e.u) ? e.u.replace('mg por', 'para cada') : porVez(T, i)); });
+    R.prontos.forEach(function (x) { x.m.forEach(function (m, i) { c += kpi('Volume da solução', lerMedida(m), porVez(T, i) + ' · solução a ' + n(x.x.c) + ' ' + x.x.u + '/mL', true); }); });
+    if (sozinha) R.linhas[0].m.forEach(function (m, i) { if (m && !(m.direto && m.nome !== 'mL')) c += kpi(m.nome === 'mL' ? 'Volume' : 'Quantidade', lerMedida(m), porVez(T, i) + ' · ' + R.linhas[0].p.n + (e.puro && /^inj/.test(R.linhas[0].p.k) ? ' · pura, sem diluir' : ''), true); });
+    h += '<div class="kpis">' + c + '</div>';
+    if (R.prontos.length) h += '<div class="note"><strong>Preparo da fonte</strong><ul class="tight">' + R.prontos.map(function (x) { return '<li>' + n(x.x.c) + ' ' + esc(x.x.u) + '/mL: ' + esc(x.x.txt) + '</li>'; }).join('') + '</ul></div>';
+    if (!R.prontos.length && e.pc && !dosavel(e.u)) h += '<div class="note"><strong>Solução da fonte</strong> · ' + e.pc.map(function (x) { return esc(x.txt); }).join('; ') + '</div>';
+    inj = R.linhas.some(function (l) { return /^inj/.test(l.p.k); });
+    if (R.linhas.length) h += tabela(R.prontos.length ? 'Quanto aspirar de cada apresentação, antes de diluir' : R.linhas.length > 1 ? 'Quanto dar em cada apresentação' : 'Apresentação usada na conta', R.linhas, T);
+    else h += '<div class="warnbox" data-alerta><strong>Falta para o volume:</strong> ' + esc(e.semp || 'a fonte e a lista de vendas no Brasil não trazem apresentação com concentração para esta via') + '.</div>';
+    if (inj && !R.prontos.length && dosavel(e.u)) h += '<p class="muted">' + (e.puro ? 'A fonte manda usar pura, sem diluir.' : 'Volume da ampola ou do frasco. A fonte não descreve diluição com concentração final neste esquema.') + '</p>';
+    return h + tabelaPosologia(e) + alerta(avisosDe(R)) + '</div>';
+  }
+  function tabelaHora(L, puro) {
+    return '<table data-volume-apresentacoes><caption style="text-align:left;font-size:12px;color:var(--muted);padding-bottom:6px">' + (puro ? 'Velocidade com a apresentação pura, como a fonte manda' : 'Quanto sai da apresentação a cada hora, antes de diluir') + '</caption><tbody>' +
+      L.map(function (l) { return '<tr><td style="width:52%">' + nomeAp(l.p) + '</td><td><strong>' + esc(lerMedida(l.m[0])) + (puro ? '/h' : ' por hora') + '</strong>' + (l.m[0].obs ? '<br><span class="muted" style="font-size:11.5px">' + esc(l.m[0].obs) + '</span>' : '') + '</td></tr>'; }).join('') + '</tbody></table>';
+  }
+  function tabelaPosologia(e) {
+    var h = '<table><tbody>';
+    [['Dose da fonte', formula(e)], ['Intervalo', quandoTexto(e) || 'não informado na fonte'], ['Administração', e.tempo], ['Dose máxima', limites(e)]].forEach(function (x) { if (x[1]) h += '<tr><td style="width:38%;color:var(--muted)">' + x[0] + '</td><td>' + esc(x[1]) + '</td></tr>'; });
+    return h + '</tbody></table>';
+  }
+
+  /* ── ficha ── */
+  function ficha(id) { return DADOS.fichas[id] || null; }
+  function analisar(r, peso, idade) {
+    var f = ficha(r.i); if (!f) return null;
+    var S = f.e.map(function (e) { return {e:e, s:serve(e, peso, idade)}; });
+    var sim = S.filter(function (x) { return x.s !== 0; }), nao = S.filter(function (x) { return x.s === 0; });
+    return {f:f, sim:sim.map(function (x) { return {s:x.s, R:resolver(r.pa, x.e, peso)}; }), nao:nao.map(function (x) { return x.e; })};
+  }
+  function outras(r, f) {
+    var us = {}; f.e.forEach(function (e) { (e.p || []).forEach(function (j) { us[j] = 1; }); });
+    return (DADOS.meds[r.pa] || []).filter(function (p, j) { return !us[j]; }).map(function (p) {
+      return {n:p.n, por:p.fora || (p.nao ? 'não comercializada no Brasil' : 'não é para a via desta ficha')};
+    });
+  }
+  function html(r, peso, idade) {
+    var A = analisar(r, peso, idade); if (!A) return '';
+    var h = '';
+    if (A.f.falta) h += '<div class="warnbox"><strong>Sem conta automática nesta ficha.</strong> ' + esc(A.f.falta.charAt(0).toUpperCase() + A.f.falta.slice(1)) + '.</div>';
+    else if (!A.sim.length) h += alerta(['A fonte desta ficha não traz dose para a idade ou o peso informados. Veja abaixo as faixas que ela traz.'], true);
+    if (A.f.comp) h += '<p class="muted">A dose se refere a: ' + esc(A.f.comp) + '.</p>';
+    A.sim.forEach(function (x) { h += htmlEsquema(x.R, x.s); });
+    if (A.nao.length) h += '<details' + (A.sim.length ? '' : ' open') + '><summary>Outras faixas da fonte, fora da idade ou do peso informado</summary><ul class="tight">' + A.nao.map(function (e) { return '<li>' + esc(tituloEsquema(e) + ': ' + formula(e) + (limites(e) ? ' (máx. ' + limites(e) + ')' : '')) + '</li>'; }).join('') + '</ul></details>';
+    var o = outras(r, A.f);
+    if (o.length) h += '<details data-outras-apresentacoes><summary>Outras apresentações deste medicamento, sem volume aqui</summary><ul class="tight">' + o.map(function (x) { return '<li>' + esc(x.n) + ': ' + esc(x.por) + '</li>'; }).join('') + '</ul></details>';
+    return h;
+  }
+  /* Texto para copiar: sem alertas. */
+  function texto(r, peso, idade) {
+    var A = analisar(r, peso, idade), L = []; if (!A) return L;
+    if (!A.f.falta && !A.sim.length) return ['', 'A fonte desta ficha não traz dose para a idade ou o peso informados.'];
+    if (A.f.falta) { L.push(A.f.falta.charAt(0).toUpperCase() + A.f.falta.slice(1) + '.'); return L; }
+    A.sim.forEach(function (x) {
+      var R = x.R, e = R.e, D = R.dose;
+      L.push('', tituloEsquema(e));
+      if (!D.ok) { L.push('Dose da fonte: ' + formula(e)); return; }
+      if (D.hora) {
+        L.push('Dose: ' + faixa(D.bruto[0], D.bruto[1]) + ' ' + e.u + (e.t === 'min' ? '/min' : '/h'));
+        if (R.direto) L.push('Velocidade: ' + faixa(R.direto[0], R.direto[1]) + ' mL/h');
+        R.prontos.forEach(function (y) { L.push('Solução a ' + n(y.x.c) + ' ' + y.x.u + '/mL (' + y.x.txt + '): ' + faixa(y.a, y.b) + ' mL/h'); });
+        R.linhas.forEach(function (l) { if (l.m) L.push(l.p.n + (e.puro ? ', pura: ' : ', antes de diluir: ') + lerMedida(l.m[0]) + (e.puro ? '/h' : ' por hora')); });
+      } else {
+        R.T.forEach(function (t, i) { L.push((t.dia ? 'Dose total do dia: ' : 'Dose: ') + faixa(t.d[0], t.d[1]) + ' ' + (dosavel(e.u) ? base(e.u) : un(t.d[1], e.u)) + (t.dia ? '' : ' ' + porVez(R.T, i))); });
+        R.prontos.forEach(function (y) { L.push('Solução a ' + n(y.x.c) + ' ' + y.x.u + '/mL (' + y.x.txt + '): ' + y.m.map(function (m, i) { return lerMedida(m) + (R.T.length > 1 ? ' ' + porVez(R.T, i) : ''); }).join('; ')); });
+        R.linhas.forEach(function (l) { var s = (l.m || []).map(function (m, i) { return m ? lerMedida(m) + (R.T.length > 1 || R.T[i].dia ? ' ' + porVez(R.T, i) : '') : ''; }).filter(Boolean).join('; '); if (s) L.push((R.prontos.length && /^inj/.test(l.p.k) ? 'Aspirar de ' : '') + l.p.n + (e.puro && /^inj/.test(l.p.k) ? ', pura' : '') + ': ' + s); });
+      }
+      if (quandoTexto(e)) L.push('Intervalo: ' + quandoTexto(e));
+      if (e.tempo) L.push('Administração: ' + e.tempo);
+    });
+    return L;
+  }
+  function viaFicha(id) {
+    var f = ficha(id), v = []; if (!f) return '';
+    f.e.forEach(function (e) { e.via.forEach(function (x) { if (v.indexOf(x) < 0) v.push(x); }); });
+    return v.length ? vias(v) : '';
+  }
+  function resumoLista(id) {
+    var f = ficha(id); if (!f) return '';
+    if (!f.e.length) return 'sem conta automática, ver ficha';
+    return formula(f.e[0]) + (f.e.length > 1 ? ' e mais ' + (f.e.length - 1) + (f.e.length > 2 ? ' esquemas' : ' esquema') : '');
+  }
+  function etiqueta(r) {
+    var f = ficha(r.i), t = {}; if (!f) return '';
+    f.e.forEach(function (e) { (e.p || []).forEach(function (j) { var p = (DADOS.meds[r.pa] || [])[j]; if (!p) return; t[/^(topica|oftalmica|otica|vaginal)$/.test(p.k) && !dosavel(e.u) ? 'uso local' : e.u === '%' ? '%' : p.por === 'mL' || p.rec || e.u === 'mL' ? 'mL' : p.por === 'jato' ? 'jato' : p.por === 'gota' ? 'gotas' : nomeUnidade(p)] = 1; }); });
+    var k = Object.keys(t).sort(function (a, b) { return (b === 'mL') - (a === 'mL'); });
+    return k.slice(0, 2).join(' · ');
+  }
+  function idadeServe(id, meses) { var f = ficha(id); return !!f && f.e.some(function (e) { return e.id && serve({id:e.id}, null, meses) === 1; }); }
+
+  raiz.BIBLIOTECA_VOLUME = {versao:'2026-12-24', dados:DADOS, ficha:ficha, analisar:analisar, resolver:resolver, dose:dose, medir:medir, concentracao:concentracao, conv:conv, superficie:superficie, serve:serve, dosavel:dosavel, html:html, texto:texto, via:viaFicha, resumoLista:resumoLista, etiqueta:etiqueta, idadeServe:idadeServe, formula:formula, n:n};
+})(typeof window !== 'undefined' ? window : globalThis);
