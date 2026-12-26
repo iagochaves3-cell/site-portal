@@ -215,6 +215,8 @@ ivac-aparencia{position:static!important;inset:auto!important}
 .source details[open] .seta{transform:rotate(180deg)}
 .source details p{margin:.6rem 0 1rem}
 .source a.caixa span{display:none}
+.indice p{margin:.6rem 0 1rem}
+.indice a{align-self:flex-start}
 footer{align-items:flex-start}
 footer span{max-width:62ch}
 footer a{flex:none;margin-top:-.7rem}
@@ -241,7 +243,7 @@ footer a{flex:none;margin-top:-.7rem}
 }
 @media(max-width:42rem){
   .linha{margin-top:.6rem;padding-left:.85rem;min-height:44px}
-  .source summary{font-size:1.5rem}
+  .source summary,.indice h2{font-size:1.5rem}
   footer a{margin:0}
 }
 @media print{#p1,.painting{background:none!important}.vaga{display:none}}
@@ -249,7 +251,7 @@ footer a{flex:none;margin-top:-.7rem}
 <a class="skip" href="#principal">Pular para o conteúdo</a>
 <header class="mast">
 <div class="identity"><a class="mark" href="/"><h1>Painel <span>Médico</span> <span>Unificado</span></h1><p>Todos os sites pediátricos em um só painel.</p></a><button id="menu-toggle" type="button" aria-expanded="false" aria-controls="menu" aria-label="Abrir menu" hidden><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 8h18M3 16h18"/></svg></button></div>
-<div id="menu"><nav aria-label="Navegação do painel"><a href="#principal" aria-current="location">Sites</a><a href="#outros">Outros endereços</a></nav>
+<div id="menu"><nav aria-label="Navegação do painel"><a href="#principal" aria-current="location">Sites</a><a href="/indice-completo/">Índice completo</a><a href="#outros">Outros endereços</a></nav>
 <div class="tools"><div class="appearance"><button id="theme" type="button" hidden>Tema escuro</button><span class="vaga" data-ivac-aparencia-slot></span></div></div></div>
 <div class="finder"><label for="q" class="sr-only">Buscar no painel</label><div class="search-box"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5 5"/></svg><input id="q" type="search" placeholder="Buscar no painel" autocomplete="off"></div><div class="linha"><p class="contagem" role="status" id="cont">18 sites</p></div></div>
 </header>
@@ -273,6 +275,7 @@ footer a{flex:none;margin-top:-.7rem}
 <article data-project data-busca="relatórios médicos modelos de relatórios e documentos médicos. relatórios médicos"><div class="painting" id="p17" aria-hidden="true"></div><div class="caption" data-ivac-manter><p class="kick">Relatórios Médicos · dentro do painel</p><div class="title-row"><h3>Relatórios Médicos</h3><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M5 5h14v14"/></svg></div><div class="detail"><div><p class="d" id="d17">Modelos de relatórios e documentos médicos.</p><p class="o">v16 · 21/12</p></div></div></div><a class="abrir open" aria-describedby="d17" href="/relatorios-medicos/" aria-label="Abrir Relatórios Médicos"><span class="sr-only">Abrir</span></a></article>
 <article data-project data-busca="atualizações atualizações em pediatria catálogo pediátrico briefings diários estudo continuado temas diários revisão pediátrica contínua. estudo e atualização"><div class="painting" id="p18" aria-hidden="true"></div><div class="caption" data-ivac-manter><p class="kick">Estudo e atualização · dentro do painel</p><div class="title-row"><h3>Atualizações</h3><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M5 5h14v14"/></svg></div><div class="detail"><div><p class="d" id="d18">Atualizações em pediatria, briefings diários, estudo continuado e revisão pediátrica contínua em um só site.</p><p class="o">une 4 sites: Atualizações em Pediatria, Briefings Diários, Estudo Continuado, Revisão Pediátrica Contínua</p></div></div></div><a class="abrir open" aria-describedby="d18" href="/atualizacoes/" aria-label="Abrir Atualizações"><span class="sr-only">Abrir</span></a></article>
 </div></section>
+<aside class="source indice" id="indice" aria-labelledby="indice-t"><h2 id="indice-t">Índice completo</h2><p>As 31 ferramentas da Biblioteca Pediátrica (Adapta Maestro), cada uma no seu próprio endereço.</p><a class="caixa" href="/indice-completo/">Abrir o índice completo</a></aside>
 <aside class="source" id="outros" aria-label="Outros endereços" tabindex="-1"><details class="outros"><summary><span>Outros endereços</span><span class="seta" aria-hidden="true">▾</span></summary><p>Abrem em outra aba.</p><ul class="caixas"><li><a class="caixa" href="https://notebooksunificados.netlify.app/" target="_blank" rel="noopener">Notebooks Unificados <span aria-hidden="true">↗</span></a></li><li><a class="caixa" href="https://headless-xmcgbntbvqu-iagochaves3-140b.wix-site-host.com/" target="_blank" rel="noopener">VM Pediátrica e Neonatal <span aria-hidden="true">↗</span></a></li><li><a class="caixa" href="https://manus-diagnostico.sites-pediatria.workers.dev/" target="_blank" rel="noopener">Guideliness — framework <span aria-hidden="true">↗</span></a></li></ul></details></aside>
 <footer><span>Material de apoio à decisão. Confira sempre o protocolo institucional vigente.</span><a href="#principal">Voltar ao topo ↑</a></footer></main>
 <script>(function(){
