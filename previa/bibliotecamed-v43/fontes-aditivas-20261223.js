@@ -1,0 +1,278 @@
+/* Aditivo documental independente; não participa de cálculos/seleção. */
+window.BIBLIOTECA_EVIDENCIA_ADITIVA_20261223 = Object.freeze({
+  "mon-168-1-etomidato-sequencia-rapida-de-intubacao-sri-iv": {
+    "status": "referência profissional condicionada",
+    "referencia": "Solução aquosa injetável pronta, 2 mg/mL; administração por via IV lenta. Não misturar com outros produtos.",
+    "limite": "A bula não fornece uma dose pediátrica específica de SRI; dose/limites de SRI exigem protocolo próprio.",
+    "mercado": "Etomidato Cristália 2 mg/mL IV, ampola 10 mL · Lista PMC L13451 (Sim 2025; prefixo de produto ativo na fotografia ANVISA) · registro 1029802620020 / EAN 7896676408041",
+    "fonte": "https://www.cristalia.com.br/produto/294/bula-profissional",
+    "localizador": "p2; p6 L37–52; p7 L3–6, L24–25",
+    "bytes": 353681,
+    "sha256": "3b070fd8862dad3cae9e7aeb0791cf8595d71486ec6ac6c0a1cea6dae3e7c8e4",
+    "arquivo": "etomidato-cristalia.pdf"
+  },
+  "parada-etomidato-iot": {
+    "status": "referência profissional condicionada",
+    "referencia": "Solução aquosa injetável pronta, 2 mg/mL; administração por via IV lenta. Não misturar com outros produtos.",
+    "limite": "A bula não fornece uma dose pediátrica específica de SRI; dose/limites de SRI exigem protocolo próprio.",
+    "mercado": "Etomidato Cristália 2 mg/mL IV, ampola 10 mL · Lista PMC L13451 (Sim 2025; prefixo de produto ativo na fotografia ANVISA) · registro 1029802620020 / EAN 7896676408041",
+    "fonte": "https://www.cristalia.com.br/produto/294/bula-profissional",
+    "localizador": "p2; p6 L37–52; p7 L3–6, L24–25",
+    "bytes": 353681,
+    "sha256": "3b070fd8862dad3cae9e7aeb0791cf8595d71486ec6ac6c0a1cea6dae3e7c8e4",
+    "arquivo": "etomidato-cristalia.pdf"
+  },
+  "mon-184-1-flumazenil-reversao-de-sedacao-por-benzodiazepinicos-iv": {
+    "status": "referência profissional condicionada",
+    "referencia": "A solução é IV; a bula prevê injeção intravenosa titulada na sedação consciente e, separadamente, infusão diluída em SG 5% ou SF 0,9%. Não extrapolar o preparo da infusão à injeção.",
+    "limite": "Falta indicação expressa de administração sem diluição no regime da ficha; preservar idade, contraindicações e limites específicos da bula.",
+    "mercado": "Flumazil Cristália 0,1 mg/mL IV, ampola 5 mL · Lista PMC L14200 (Sim 2025; prefixo de produto ativo na fotografia ANVISA) · registro 1029802870035 / EAN 7896676427950",
+    "fonte": "https://www.cristalia.com.br/index.php/produto/102/bula-profissional",
+    "localizador": "p2 L8–11; p7 L14–27; p8 L16–30",
+    "bytes": 367301,
+    "sha256": "08e52987b388bf3f63c52736758ce2734c11d70e8570d667d6dada324c76d77e",
+    "arquivo": "flumazil-cristalia.pdf"
+  },
+  "mon-283-1-naloxona-cloridrato-reversao-de-overdose-aguda-com-parada-resp": {
+    "status": "referência profissional condicionada",
+    "referencia": "A bula apresenta via IV/IM/SC e diluição exclusivamente no subtítulo de infusão intravenosa. Não apresentar esse preparo como bolus.",
+    "limite": "Bula não explicita diluição para bolus; IO e IN não constam como vias desta apresentação. Vincular SKU atual e protocolo específico antes de mudar cálculo.",
+    "mercado": "Narcan Cristália 0,4 mg/mL, ampola 1 mL, IV/IM/SC · Lista PMC L8537 (Sim 2025; prefixo produto com linhas ativo/inativo; SKU vigente não demonstrado) · registro 1029802830033 / EAN 7896676408225",
+    "fonte": "https://www.cristalia.com.br/produto/128/bula-profissional",
+    "localizador": "p2; p9 L6–32; p10 L12–32",
+    "bytes": 365285,
+    "sha256": "9017ca6d88a95e5ec3c12aba429d11c45f68198f889bf0a2302d7fc0197e231a",
+    "arquivo": "narcan-cristalia.pdf"
+  },
+  "mon-283-2-naloxona-cloridrato-reversao-titulada-de-depressao-respiratori": {
+    "status": "referência profissional condicionada",
+    "referencia": "A bula apresenta via IV/IM/SC e diluição exclusivamente no subtítulo de infusão intravenosa. Não apresentar esse preparo como bolus.",
+    "limite": "Bula não explicita diluição para bolus; IO e IN não constam como vias desta apresentação. Vincular SKU atual e protocolo específico antes de mudar cálculo.",
+    "mercado": "Narcan Cristália 0,4 mg/mL, ampola 1 mL, IV/IM/SC · Lista PMC L8537 (Sim 2025; prefixo produto com linhas ativo/inativo; SKU vigente não demonstrado) · registro 1029802830033 / EAN 7896676408225",
+    "fonte": "https://www.cristalia.com.br/produto/128/bula-profissional",
+    "localizador": "p2; p9 L6–32; p10 L12–32",
+    "bytes": 365285,
+    "sha256": "9017ca6d88a95e5ec3c12aba429d11c45f68198f889bf0a2302d7fc0197e231a",
+    "arquivo": "narcan-cristalia.pdf"
+  },
+  "mon-339-1-propofol-inducao-anestesica-procedimento-de-curta-duracao-iv": {
+    "status": "referência profissional condicionada",
+    "referencia": "Emulsão IV; aspirar assepticamente e iniciar sem demora; não usar filtro microbiológico; descartar sobra. Diluição descrita para infusão, não para bolus.",
+    "limite": "Identificar SKU ativo e protocolo específico de IOT/indução pediátrica; não transportar esquema de manutenção para IOT.",
+    "mercado": "Propovan Cristália, emulsão IV 10 mg/mL, 10 ou 20 mL · Lista PMC L22815–22816 Sim 2025; prefixo produto misto ativo/inativo · registro 1029801340113 / EAN 7896676425963; registro 1029801340121 / EAN 7896676425956",
+    "fonte": "https://www.cristalia.com.br/produto/203/bula-profissional",
+    "localizador": "p2 L8–14; p7 L6–42; p10 L34–51",
+    "bytes": 355838,
+    "sha256": "152faad76f7c2dfa623d03340af335dfa81ce1da1d6a3622bf706e551bf154b7",
+    "arquivo": "propovan-cristalia.pdf"
+  },
+  "parada-propofol-iot": {
+    "status": "referência profissional condicionada",
+    "referencia": "Emulsão IV; aspirar assepticamente e iniciar sem demora; não usar filtro microbiológico; descartar sobra. Diluição descrita para infusão, não para bolus.",
+    "limite": "Identificar SKU ativo e protocolo específico de IOT/indução pediátrica; não transportar esquema de manutenção para IOT.",
+    "mercado": "Propovan Cristália, emulsão IV 10 mg/mL, 10 ou 20 mL · Lista PMC L22815–22816 Sim 2025; prefixo produto misto ativo/inativo · registro 1029801340113 / EAN 7896676425963; registro 1029801340121 / EAN 7896676425956",
+    "fonte": "https://www.cristalia.com.br/produto/203/bula-profissional",
+    "localizador": "p2 L8–14; p7 L6–42; p10 L34–51",
+    "bytes": 355838,
+    "sha256": "152faad76f7c2dfa623d03340af335dfa81ce1da1d6a3622bf706e551bf154b7",
+    "arquivo": "propovan-cristalia.pdf"
+  },
+  "mon-14-1-adenosina-taquicardia-supraventricular-1-dose-iv-io": {
+    "status": "sem preparo aplicável — fonte não coincide",
+    "referencia": "",
+    "limite": "Obter bula profissional Hipolabor registro 1134301820021 e protocolo TSV pediátrico IV/IO; primeira ficha catálogo 1 unidade/mL conflita com 3 mg/mL.",
+    "mercado": "Adenosina Fresenius 3 mg/mL, ampola 2 mL, IV · Fresenius L611 Não 2025, prefixo inativo; alternativa Hipolabor L619 Sim 2025, prefixo ativo · registro 1004102330040 / EAN 7899498609313; registro 1134301820021 / EAN 7898470681804",
+    "fonte": "https://www.fresenius-kabi.com/content/dam/fresenius-kabi/br/documents/bulas/medicamentos/Adenosina%20-%20Profissional%20da%20Sa%C3%BAde%20%28227%20KB%29.pdf.coredownload.pdf",
+    "localizador": "p2 L13–26; p3 L26",
+    "bytes": 232625,
+    "sha256": "f4bc2e94c541c5b9d1f0bb937739dc509ecebb3ca216d2e8e677d2646e2cdf04",
+    "arquivo": "adenosina-fresenius.pdf"
+  },
+  "mon-14-2-adenosina-tsv-2-dose-se-nao-reverter-em-1-2-min-iv-io": {
+    "status": "sem preparo aplicável — fonte não coincide",
+    "referencia": "",
+    "limite": "Obter bula profissional Hipolabor registro 1134301820021 e protocolo TSV pediátrico IV/IO; primeira ficha catálogo 1 unidade/mL conflita com 3 mg/mL.",
+    "mercado": "Adenosina Fresenius 3 mg/mL, ampola 2 mL, IV · Fresenius L611 Não 2025, prefixo inativo; alternativa Hipolabor L619 Sim 2025, prefixo ativo · registro 1004102330040 / EAN 7899498609313; registro 1134301820021 / EAN 7898470681804",
+    "fonte": "https://www.fresenius-kabi.com/content/dam/fresenius-kabi/br/documents/bulas/medicamentos/Adenosina%20-%20Profissional%20da%20Sa%C3%BAde%20%28227%20KB%29.pdf.coredownload.pdf",
+    "localizador": "p2 L13–26; p3 L26",
+    "bytes": 232625,
+    "sha256": "f4bc2e94c541c5b9d1f0bb937739dc509ecebb3ca216d2e8e677d2646e2cdf04",
+    "arquivo": "adenosina-fresenius.pdf"
+  },
+  "parada-adenosina": {
+    "status": "sem preparo aplicável — fonte não coincide",
+    "referencia": "",
+    "limite": "Obter bula profissional Hipolabor registro 1134301820021 e protocolo TSV pediátrico IV/IO; primeira ficha catálogo 1 unidade/mL conflita com 3 mg/mL.",
+    "mercado": "Adenosina Fresenius 3 mg/mL, ampola 2 mL, IV · Fresenius L611 Não 2025, prefixo inativo; alternativa Hipolabor L619 Sim 2025, prefixo ativo · registro 1004102330040 / EAN 7899498609313; registro 1134301820021 / EAN 7898470681804",
+    "fonte": "https://www.fresenius-kabi.com/content/dam/fresenius-kabi/br/documents/bulas/medicamentos/Adenosina%20-%20Profissional%20da%20Sa%C3%BAde%20%28227%20KB%29.pdf.coredownload.pdf",
+    "localizador": "p2 L13–26; p3 L26",
+    "bytes": 232625,
+    "sha256": "f4bc2e94c541c5b9d1f0bb937739dc509ecebb3ca216d2e8e677d2646e2cdf04",
+    "arquivo": "adenosina-fresenius.pdf"
+  },
+  "mon-11-1-acido-tranexamico-trauma-hemorragico-pediatrico-sangramento-gra": {
+    "status": "sem preparo aplicável — fonte não coincide",
+    "referencia": "",
+    "limite": "Nas fichas mon-11, forma Comprimido conflita com via IV; obter bula profissional da apresentação ativa e reconciliar forma/protocolo; não copiar preparação do produto inativo.",
+    "mercado": "Ácido tranexâmico Fresenius 50 mg/mL solução injetável 5 mL IV · Prefixo Fresenius inativo; candidatos Hipolabor/Blau exigem bula específica · registro 100410231",
+    "fonte": "https://www.fresenius-kabi.com/content/dam/fresenius-kabi/br/documents/bulas/medicamentos/%C3%81cido%20Tranex%C3%A2mico%20-%20Bula%20Profissional%20da%20Sa%C3%BAde%20%28343%20KB%29.pdf.coredownload.inline.pdf",
+    "localizador": "p2 L8–15",
+    "bytes": 350772,
+    "sha256": "4ce70761b9e3ce5a569540fd3dd27c460a8a5ed04a209ad503224595052062a3",
+    "arquivo": "tranexamico-fresenius.pdf"
+  },
+  "mon-11-2-acido-tranexamico-cirurgias-com-risco-de-grande-sangramento-iv": {
+    "status": "sem preparo aplicável — fonte não coincide",
+    "referencia": "",
+    "limite": "Nas fichas mon-11, forma Comprimido conflita com via IV; obter bula profissional da apresentação ativa e reconciliar forma/protocolo; não copiar preparação do produto inativo.",
+    "mercado": "Ácido tranexâmico Fresenius 50 mg/mL solução injetável 5 mL IV · Prefixo Fresenius inativo; candidatos Hipolabor/Blau exigem bula específica · registro 100410231",
+    "fonte": "https://www.fresenius-kabi.com/content/dam/fresenius-kabi/br/documents/bulas/medicamentos/%C3%81cido%20Tranex%C3%A2mico%20-%20Bula%20Profissional%20da%20Sa%C3%BAde%20%28343%20KB%29.pdf.coredownload.inline.pdf",
+    "localizador": "p2 L8–15",
+    "bytes": 350772,
+    "sha256": "4ce70761b9e3ce5a569540fd3dd27c460a8a5ed04a209ad503224595052062a3",
+    "arquivo": "tranexamico-fresenius.pdf"
+  },
+  "parada-acido-tranexamico-trauma": {
+    "status": "sem preparo aplicável — fonte não coincide",
+    "referencia": "",
+    "limite": "Nas fichas mon-11, forma Comprimido conflita com via IV; obter bula profissional da apresentação ativa e reconciliar forma/protocolo; não copiar preparação do produto inativo.",
+    "mercado": "Ácido tranexâmico Fresenius 50 mg/mL solução injetável 5 mL IV · Prefixo Fresenius inativo; candidatos Hipolabor/Blau exigem bula específica · registro 100410231",
+    "fonte": "https://www.fresenius-kabi.com/content/dam/fresenius-kabi/br/documents/bulas/medicamentos/%C3%81cido%20Tranex%C3%A2mico%20-%20Bula%20Profissional%20da%20Sa%C3%BAde%20%28343%20KB%29.pdf.coredownload.inline.pdf",
+    "localizador": "p2 L8–15",
+    "bytes": 350772,
+    "sha256": "4ce70761b9e3ce5a569540fd3dd27c460a8a5ed04a209ad503224595052062a3",
+    "arquivo": "tranexamico-fresenius.pdf"
+  },
+  "mon-406-1-vancomicina-cloridrato-infeccoes-sistemicas-graves-por-mrsa-se": {
+    "status": "sem preparo aplicável — fonte não coincide",
+    "referencia": "",
+    "limite": "Obter original profissional da vancomicina comercial ativa e reconciliar concentração pós-reconstituição (bula Blau web apresenta discrepância dimensional). Não transferir coeficientes entre fabricantes.",
+    "mercado": "Novamicin Fresenius vancomicina pó IV 500 mg · Lista PMC L9655 Sim 2025, prefixo inativo; Newcom L9660 Não 2025 · registro 1004101880055 / EAN 7899498608484",
+    "fonte": "https://www.fresenius-kabi.com/content/dam/fresenius-kabi/br/documents/bulas/medicamentos/Novamicin%20%28Cloridrato%20de%20Vancomicina%29%20-%20Bula%20Profissional%20da%20Sa%C3%BAde.pdf.coredownload.inline.pdf",
+    "localizador": "p2 L8–15; p9 L11–59",
+    "bytes": 308481,
+    "sha256": "17561d3f3715f8f3d3aa28c252a5280945b0c3488bf5b0e872e7c34f831bfa8c",
+    "arquivo": "novamicin-fresenius.pdf"
+  },
+  "mon-36-1-anfotericina-b-lipossomal-micoses-invasivas-aspergilose-candidi": {
+    "status": "preparo de produto exato confirmado; uso clínico não homologado",
+    "referencia": "AmBisome lipossomal 50 mg por frasco, IV, acima de 1 mês. Reconstituir com 12 mL água estéril para injeção sem bacteriostático; concentração obtida declarada 4 mg/mL. Rediluir exclusivamente em SG 5%, concentração final 0,2–2 mg/mL. Usar filtro 5 μm fornecido na transferência. Incompatível com solução salina; não misturar outros medicamentos.",
+    "limite": "A dose/protocolo brasileiro específico permanece independente; não transferir a outras formulações de anfotericina B.",
+    "mercado": "AMBISOME · 50 MG PO LIOF SOL INF IV CT 10 FA VD TRANS X 20 ML + 10 FILTROS 5 MICRA · registro 1257600070011 · EAN 0356146045505 · CMED linha 1334 (comercialização 2025: Sim) · cadastro ANVISA: Ativo (linhas 98060).",
+    "fonte": "https://knighttx.com.br/bulas/Ambisome_HCP.pdf",
+    "localizador": "p2 L8–13,L24–33;p15 L25–51;p16 L3–20;p17 L3–6,17–18",
+    "bytes": 447463,
+    "sha256": "af1d6cd6f89fdb43af873b060d6cdbdd33eb6fd117224c54e90ee3a389a2425f",
+    "arquivo": "ambisome-knight.pdf"
+  },
+  "mon-36-2-anfotericina-b-lipossomal-leishmaniose-visceral-protocolo-brasi": {
+    "status": "preparo de produto exato confirmado; uso clínico não homologado",
+    "referencia": "AmBisome lipossomal 50 mg por frasco, IV, acima de 1 mês. Reconstituir com 12 mL água estéril para injeção sem bacteriostático; concentração obtida declarada 4 mg/mL. Rediluir exclusivamente em SG 5%, concentração final 0,2–2 mg/mL. Usar filtro 5 μm fornecido na transferência. Incompatível com solução salina; não misturar outros medicamentos.",
+    "limite": "A dose/protocolo brasileiro específico permanece independente; não transferir a outras formulações de anfotericina B.",
+    "mercado": "AMBISOME · 50 MG PO LIOF SOL INF IV CT 10 FA VD TRANS X 20 ML + 10 FILTROS 5 MICRA · registro 1257600070011 · EAN 0356146045505 · CMED linha 1334 (comercialização 2025: Sim) · cadastro ANVISA: Ativo (linhas 98060).",
+    "fonte": "https://knighttx.com.br/bulas/Ambisome_HCP.pdf",
+    "localizador": "p2 L8–13,L24–33;p15 L25–51;p16 L3–20;p17 L3–6,17–18",
+    "bytes": 447463,
+    "sha256": "af1d6cd6f89fdb43af873b060d6cdbdd33eb6fd117224c54e90ee3a389a2425f",
+    "arquivo": "ambisome-knight.pdf"
+  },
+  "mon-231-1-isavuconazol-sulfato-aspergilose-invasiva-mucormicose-criancas": {
+    "status": "rótulo CMED documental; não liberar indicação pediátrica",
+    "referencia": "Cresemba cápsula dura 100 mg isavuconazol equivalente a 186 mg sulfato de isavuconazônio, VO; o produto da bula brasileira é adulto.",
+    "limite": "Ficha prevê ≥1 ano e IV/VO; cápsula só VO adulto, requer protocolo pediátrico e apresentação IV separada. Não usar a bula da cápsula como prova de preparo IV.",
+    "mercado": "CRESEMBA · 100 MG CAP DURA CT BL AL AL X 14 · registro 1257600310010 · EAN 7898054580080 · CMED linha 24861 (comercialização 2025: Sim) · cadastro ANVISA: Ativo (linhas 57721).",
+    "fonte": "https://knighttx.com.br/bulas/Cresemba-capsula-100mg_HCP.pdf",
+    "localizador": "p2 L6–14,L23–26",
+    "bytes": 1341708,
+    "sha256": "659d20f12d0979063979d78f7b7968a860f8b55c2a8e968953da022ecd5a12ea",
+    "arquivo": "cresemba-cap-knight.pdf"
+  },
+  "mon-228-1-insulina-nph-humana-controle-basal-no-dm1-sc": {
+    "status": "rótulo CMED documental; não liberar indicação pediátrica",
+    "referencia": "Wosulin N suspensão injetável 100 UI/mL, frasco 10 mL; bula uso SC adulto.",
+    "limite": "Ficha nativa via outra, indicação pediátrica: reconciliar via SC e protocolo DM1 pediátrico específico.",
+    "mercado": "WOSULIN N · 100 UI/ML SUS INJ CX FA VD INC X 10 ML · registro 1667400010032 · EAN 7895197160063 · CMED linha 16990 (comercialização 2025: Sim) · cadastro ANVISA: Ativo (linhas 51087;68015;86253;93909;101447).",
+    "fonte": "https://biomm.com/bulas/wosulin-n-profissional.pdf",
+    "localizador": "p1 L1–16",
+    "bytes": 549801,
+    "sha256": "aa8450429eba5d226afbb4c4762f85c026ba97dedc6ecca0fd1961b6eb74eb04",
+    "arquivo": "wosulin-n-biomm.pdf"
+  },
+  "mon-229-1-insulina-regular-humana-cetoacidose-diabetica-cad-infusao-cont": {
+    "status": "rótulo CMED documental; não liberar indicação pediátrica",
+    "referencia": "Wosulin R solução 100 UI/mL, frasco 10 mL, profissional: via SC; IV somente frasco-ampola com médico, bula adulta.",
+    "limite": "Protocolo específico de CAD ou hipercalemia pediátrica e diluição/adsorção no equipo; não transferir uso adulto nem apresentação carpule para IV.",
+    "mercado": "WOSULIN R · 100 UI/ML SOL INJ CX FA VD INC X 10 ML · registro 1667400020038 · EAN 7895197160032 · CMED linha 16968 (comercialização 2025: Sim) · cadastro ANVISA: Ativo (linhas 52051;99105;185118;196632;203562).",
+    "fonte": "https://biomm.com/bulas/wosulin-r-profissional.pdf",
+    "localizador": "p1 L3–16;p8 L25–31",
+    "bytes": 546039,
+    "sha256": "038ae2bf4c145c1a23b60d5543a1b8be7332ab226378a34824d251b3bc41b386",
+    "arquivo": "wosulin-r-biomm.pdf"
+  },
+  "mon-229-2-insulina-regular-humana-hipercalemia-grave-com-alteracao-no-ec": {
+    "status": "rótulo CMED documental; não liberar indicação pediátrica",
+    "referencia": "Wosulin R solução 100 UI/mL, frasco 10 mL, profissional: via SC; IV somente frasco-ampola com médico, bula adulta.",
+    "limite": "Protocolo específico de CAD ou hipercalemia pediátrica e diluição/adsorção no equipo; não transferir uso adulto nem apresentação carpule para IV.",
+    "mercado": "WOSULIN R · 100 UI/ML SOL INJ CX FA VD INC X 10 ML · registro 1667400020038 · EAN 7895197160032 · CMED linha 16968 (comercialização 2025: Sim) · cadastro ANVISA: Ativo (linhas 52051;99105;185118;196632;203562).",
+    "fonte": "https://biomm.com/bulas/wosulin-r-profissional.pdf",
+    "localizador": "p1 L3–16;p8 L25–31",
+    "bytes": 546039,
+    "sha256": "038ae2bf4c145c1a23b60d5543a1b8be7332ab226378a34824d251b3bc41b386",
+    "arquivo": "wosulin-r-biomm.pdf"
+  },
+  "parada-insulina-cad": {
+    "status": "rótulo CMED documental; não liberar indicação pediátrica",
+    "referencia": "Wosulin R solução 100 UI/mL, frasco 10 mL, profissional: via SC; IV somente frasco-ampola com médico, bula adulta.",
+    "limite": "Protocolo específico de CAD ou hipercalemia pediátrica e diluição/adsorção no equipo; não transferir uso adulto nem apresentação carpule para IV.",
+    "mercado": "WOSULIN R · 100 UI/ML SOL INJ CX FA VD INC X 10 ML · registro 1667400020038 · EAN 7895197160032 · CMED linha 16968 (comercialização 2025: Sim) · cadastro ANVISA: Ativo (linhas 52051;99105;185118;196632;203562).",
+    "fonte": "https://biomm.com/bulas/wosulin-r-profissional.pdf",
+    "localizador": "p1 L3–16;p8 L25–31",
+    "bytes": 546039,
+    "sha256": "038ae2bf4c145c1a23b60d5543a1b8be7332ab226378a34824d251b3bc41b386",
+    "arquivo": "wosulin-r-biomm.pdf"
+  },
+  "mon-362-1-soro-antiaracnidico-acidente-moderado-a-grave-por-loxosceles-p": {
+    "status": "documental de produto SUS; não comercial",
+    "referencia": "Soro antiaracnídico Butantan IV, 5 mL, adulto/pediátrico. Bula 26/08/2026 prevê infusão diluída em SF ou SG 5%, ou sem diluição apenas quando risco de sobrecarga de volume; monitorização. Venda ao comércio proibida.",
+    "limite": "Rótulo comercial NÃO: disponibilização pública, produto prefixo misto. Corrigir unidade genérica para produto específico apenas com fonte de registro exato; não transferir esquema de gravidade entre espécies.",
+    "mercado": "A bula informa venda proibida ao comércio. Disponibilização pela rede pública de saúde não equivale a comercialização privada; manter a opção assistencial do SUS. SORO ANTIARACNÍDICO (LOXOSCELES, PHONEUTRIA E TITYUS) · SOL INJ CT 5 FA VD INC X 5 ML . · registro 1223400120038 · EAN 7897965401163 · CMED linha 16767 (comercialização 2025: Sim) · cadastro ANVISA: Ativo;Inativo (linhas 84267;173625).",
+    "fonte": "https://butantan.gov.br/assets/arquivos/soros-e-vacinas/2026/soros/Atualizacao%20PT2/02_Bula%20Profissional%20-%20Soro%20antiaracn%C3%ADdico.pdf",
+    "localizador": "p2 L12–33;p6 L7–17;p9 L27–31",
+    "bytes": 437546,
+    "sha256": "4a031cc074cfdda07dab5822494c030ab37a7c342a863445d270e3b943307486",
+    "arquivo": "soro-antiaracnidico-butantan.pdf"
+  },
+  "v11-soro-antibotulinico-ab-bivalente-trivalente-tratamento-do-botulismo-pe-1": {
+    "status": "documental de produto SUS; não comercial",
+    "referencia": "Soro antibotulínico AB bivalente Butantan IV 20 mL adulto/pediátrico. Venda ao comércio proibida.",
+    "limite": "Ficha menciona bivalente/trivalente: não confundir. Redação da p2 introdução pode ser ambígua com potência por mL; composição especifica por frasco. Não liberar concentração/dose sem reconciliação.",
+    "mercado": "A bula informa venda proibida ao comércio. Disponibilização pela rede pública de saúde não equivale a comercialização privada; manter a opção assistencial do SUS. SORO ANTIBOTULÍNICO AB · SOL INJ CT 1  FA VD INC X 20 ML  · registro 1223400190025 · EAN 7897965400944 · CMED linha 16753 (comercialização 2025: Sim) · cadastro ANVISA: Ativo;Inativo (linhas 64213;170678).",
+    "fonte": "https://butantan.gov.br/assets/arquivos/soros-e-vacinas/2026/soros/Atualizacao%20PT2/02_Bula%20Profissional%20-%20Soro%20antibotul%C3%ADnico%20AB.pdf",
+    "localizador": "p2 L7–35;p8 L5–7",
+    "bytes": 469735,
+    "sha256": "126571db8e5f79045a28d18acf01c04f8250ed032589bcf4be01d2a45158a7ae",
+    "arquivo": "soro-antibotulinico-butantan.pdf"
+  },
+  "v11-soro-antiescorpionico-escorpionismo-moderado-vomitos-ocasionais-sudore-1": {
+    "status": "documental de produto SUS; não comercial",
+    "referencia": "Soro antiescorpiônico Butantan IV adulto/pediátrico, 5 mL, potência neutralizante mínima 1 mg de veneno-referência/mL. Venda ao comércio proibida.",
+    "limite": "Produto prefixo misto; não interpretar potência neutralizante como massa de princípio ativo. Preservar classificação moderado/grave separada.",
+    "mercado": "A bula informa venda proibida ao comércio. Disponibilização pela rede pública de saúde não equivale a comercialização privada; manter a opção assistencial do SUS. SORO ANTIESCORPIÔNICO · 1,0 MG/ML SOL INJ CT 5 FA VD INC X 5 ML  · registro 1223400060038 · EAN 7897965400524 · CMED linha 16771 (comercialização 2025: Sim) · cadastro ANVISA: Ativo;Inativo (linhas 78562;136956).",
+    "fonte": "https://butantan.gov.br/assets/arquivos/soros-e-vacinas/2026/soros/soro%20antiescorpi%C3%B4nico%20-%20PS%20-%2009.08.2024.pdf",
+    "localizador": "p1 L7–34;p4 L8–35;p6 L45–47",
+    "bytes": 142033,
+    "sha256": "26e32dd9966aa5a25214b5ab2182c3582ba52eca70836c1f75b9889c2063b0e8",
+    "arquivo": "soro-antiescorpionico-butantan.pdf"
+  },
+  "v11-soro-antiescorpionico-escorpionismo-grave-vomitos-profusos-incoercivei-2": {
+    "status": "documental de produto SUS; não comercial",
+    "referencia": "Soro antiescorpiônico Butantan IV adulto/pediátrico, 5 mL, potência neutralizante mínima 1 mg de veneno-referência/mL. Venda ao comércio proibida.",
+    "limite": "Produto prefixo misto; não interpretar potência neutralizante como massa de princípio ativo. Preservar classificação moderado/grave separada.",
+    "mercado": "A bula informa venda proibida ao comércio. Disponibilização pela rede pública de saúde não equivale a comercialização privada; manter a opção assistencial do SUS. SORO ANTIESCORPIÔNICO · 1,0 MG/ML SOL INJ CT 5 FA VD INC X 5 ML  · registro 1223400060038 · EAN 7897965400524 · CMED linha 16771 (comercialização 2025: Sim) · cadastro ANVISA: Ativo;Inativo (linhas 78562;136956).",
+    "fonte": "https://butantan.gov.br/assets/arquivos/soros-e-vacinas/2026/soros/soro%20antiescorpi%C3%B4nico%20-%20PS%20-%2009.08.2024.pdf",
+    "localizador": "p1 L7–34;p4 L8–35;p6 L45–47",
+    "bytes": 142033,
+    "sha256": "26e32dd9966aa5a25214b5ab2182c3582ba52eca70836c1f75b9889c2063b0e8",
+    "arquivo": "soro-antiescorpionico-butantan.pdf"
+  }
+});
