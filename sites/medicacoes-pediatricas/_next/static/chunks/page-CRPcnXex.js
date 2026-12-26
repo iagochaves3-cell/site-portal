@@ -7445,7 +7445,7 @@ APRESENTAÇÕES DISPONÍVEIS
 
    Aspergilose Invasiva / Mucormicose —           Carga: 5,4 mg/kg de isavuconazol (= 10 mg/kg de sulfato de isavuconazônio) a cada 8 horas por 6 doses       Infusão intravenosa lenta em pelo menos 60
    Crianças ≥ 1 ano (IV/VO)                       (primeiras 48 horas; Máx: 200 mg/dose).          minutos com filtro de linha de 0,2 a 1,2 micra.
-                                                  Manutenção: 10 mg/kg uma vez ao dia (Máx:
+                                                  Manutenção: 5,4 mg/kg de isavuconazol (= 10 mg/kg do sulfato) uma vez ao dia (Máx:
                                                   200 mg/dia).
 
  CONTRAINDICAÇÕES, RESTRIÇÕES E MONITORIZAÇÃO
