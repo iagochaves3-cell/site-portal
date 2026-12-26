@@ -172,16 +172,16 @@ const alias=new Map();for(const [key,v] of Object.entries(F))for(const h of v.sl
  // administered medications and the radiology report from clinical decisions.
 const extraHeadings={
  history:['hma','historia da molestia atual','historia da molestia','historia do trauma','resumo da historia clinica'],
- reason:['justificativa do encaminhamento','justificativa da transferencia','justificativa para transferencia','justificativa do pedido'],
+ reason:['justificativa do encaminhamento','justificativa da transferencia','justificativa para transferencia','justificativa do pedido','motivo da remocao'],
  treatment:['condutas realizadas','condutas na unidade','condutas realizadas na unidade','condutas realizadas na unidade de origem','terapeutica realizada','tratamento na unidade de origem','manejo inicial','intervencoes realizadas'],
  findingLocal:['exame ortopedico direcionado','exame segmentar ortopedico','exame fisico direcionado','exame local','avaliacao neurovascular','exame neurovascular distal','neurovascular distal'],
  systems:['neurologico','respiratorio','cardiovascular','abdome','abdominal','musculoesqueletico','vascular periferico','geral','cardiopulmonar'],
  labs:['radiografia','radiografias','raio x','rx','tomografia','ultrassonografia','exames complementares realizados'],
- course:['situacao atual','condicao clinica atual','estado atual','evolucao na unidade'],
+ course:['situacao atual','condicao clinica atual','estado atual','evolucao na unidade','exame atual','exame fisico atual','reavaliacoes','reavaliacao atual'],
  consent:['ciencia do responsavel','orientacoes ao acompanhante','orientacoes a familia','consentimento registrado','ciencia e concordancia','consentimento'],
  background:['comorbidade','antecedentes e comorbidades'],
  transport:['condicao para transporte','transporte inter-hospitalar','modalidade de transporte','condicao de transporte'],
- regulation:['regulacao e aceite','aceite da unidade receptora','aceite do destino','numero da regulacao'],
+ regulation:['regulacao e aceite','aceite da unidade receptora','aceite do destino','numero da regulacao','vaga e aceite'],
  dx:['hipoteses diagnosticas registradas','diagnostico registrado']
 };
 for(const [k,terms] of Object.entries(extraHeadings))for(const h of terms)alias.set(normalize(h),k);
@@ -210,6 +210,7 @@ function relevantSections(t){
  extend(['course','treatment'],['response']);
  if(handoffIds.has(t.id))for(const k of ['weight','origin','destination','urgency','reason','complaint','history','background','allergies','meds','vitals','exam','systems','neuro','findingLocal','injury','labs','examReport','dx','treatment','medicationsGiven','course','response','support','plan','request','instructions','follow','alarms','pending','consent','function'])out.add(k);
  if(['transferencia','transferencia-interna','referencia-hospital','atendimento-prehospitalar'].includes(t.id))for(const k of ['regulation','transport','resource','logistics'])out.add(k);
+ if(t.id==='transferencia')for(const k of ['vaccines','growth','neo'])out.add(k);
  return out;
 }
 const byId=new Map(T.map(t=>[t.id,t]));
@@ -270,7 +271,7 @@ const qHeaders=new Set(['idade gestacional','apgar','nascimento neonatal','oxige
 for(const k of ['systems','findingLocal','examReport','chiefSource','onset','baseline','negatives','analgesia','proceduresPlanned','differential','decision','statusDischarge','devices','reconciliation','compare','surveillance','caregiver','receiver','limits','attachments'])for(const [h,v] of alias)if(v===k)qHeaders.add(h);
 const anchorKeys=new Set(['encounter','admission','discharge','examDate']);
 function readDate(text) {
- const x=text.match(/^(?:em\s+)?(?:(\d{2})[\/.-](\d{2})[\/.-](\d{4})|(\d{4})-(\d{2})-(\d{2}))(?:[T ,]+(?:[àa]s\s+)?(\d{1,2})[:h](\d{2})(?:[:h](\d{2}))?)?(?![\d/])(?=\s|[:;,.\]–—-]|$)/iu);
+ const x=text.match(/^(?:em\s+)?(?:(\d{2})[\/.-](\d{2})[\/.-](\d{4})|(\d{4})-(\d{2})-(\d{2}))(?:[T ,]+(?:[àa]s\s+)?(\d{1,2})[:h](\d{2})(?:[:h](\d{2}))?(?:h\b)?)?(?![\d/])(?=\s|[:;,.\]–—-]|$)/iu);
  if(!x)return null;
  const year=Number(x[3]||x[4]),month=Number(x[2]||x[5]),day=Number(x[1]||x[6]),hr=Number(x[7]||0),mn=Number(x[8]||0),sec=Number(x[9]||0);
  if(year<1900||year>2199||hr>23||mn>59||sec>59)return null;
@@ -278,7 +279,7 @@ function readDate(text) {
  const p=n=>String(n).padStart(2,'0');const dayKey=year+'-'+p(month)+'-'+p(day);
  return {dayKey,time:x[7]===undefined?null:p(hr)+':'+p(mn)+(x[9]?':'+p(sec):''),display:p(day)+'/'+p(month)+'/'+year,matched:x[0]};
 }
-const blankValue=t=>/^(?:[_.–—-]+|\[(?:preencher|informar|a preencher)[^\]]*\])$/iu.test(t.trim());
+const blankValue=t=>/^(?:[_.–—#*= -]+|\[(?:preencher|informar|a preencher)[^\]]*\])$/iu.test(t.trim());
 const isDocumentDecoration=s=>/^relatorio medico(?:\b|$)|^assinatura(?: do medico assistente)?$|^atenciosamente[,.]?$/u.test(normalize(s));
 function splitEvents(raw) {
  const events=[];let anchor=null,key='sourceNote',event=null,prefix='',fieldHeading='';
@@ -392,7 +393,7 @@ const attentionLabels={
  compare:'comparação com resultados anteriores, se disponíveis'
 };
 const prose={
- chiefSource:'A fonte da história foi registrada como',onset:'Sobre o início e a progressão anteriores, consta:',baseline:'Sobre a condição basal, consta:',negatives:'Foram registradas as seguintes negativas pertinentes:',analgesia:'Quanto à avaliação da dor, consta:',proceduresPlanned:'A intervenção proposta, sem pressupor sua realização, foi registrada como',differential:'Foram considerados os seguintes diagnósticos diferenciais:',decision:'A decisão foi fundamentada no prontuário da seguinte forma:',statusDischarge:'Na saída ou remoção, foi documentado:',devices:'Quanto aos acessos, dispositivos e infusões em curso, consta:',reconciliation:'A reconciliação dos tratamentos consta como:',compare:'A comparação com avaliações anteriores foi registrada como:',surveillance:'O plano de monitorização e reavaliação registrado foi:',caregiver:'Quanto à comunicação e compreensão, consta:',receiver:'Quanto ao contato com a equipe receptora, consta:',limits:'A avaliação teve as seguintes limitações registradas:',attachments:'Os anexos disponibilizados foram registrados como:',encounter:'O atendimento foi registrado em',admission:'A admissão ou o início do acompanhamento consta em',discharge:'A alta consta em',time:'O período registrado foi',reason:'O motivo documentado foi',destination:'O serviço indicado foi',
+ chiefSource:'A fonte da história foi registrada como',onset:'Sobre o início e a progressão anteriores, consta:',baseline:'Sobre a condição basal, consta:',negatives:'Foram registradas as seguintes negativas pertinentes:',analgesia:'Quanto à avaliação da dor, consta:',proceduresPlanned:'A intervenção proposta, sem pressupor sua realização, foi registrada como',differential:'Foram considerados os seguintes diagnósticos diferenciais:',decision:'A decisão foi fundamentada no prontuário da seguinte forma:',statusDischarge:'Na saída ou remoção, foi documentado:',devices:'Quanto aos acessos, dispositivos e infusões em curso, consta:',reconciliation:'A reconciliação dos tratamentos consta como:',compare:'A comparação com avaliações anteriores foi registrada como:',surveillance:'O plano de monitorização e reavaliação registrado foi:',caregiver:'Quanto à comunicação e compreensão, consta:',receiver:'Quanto ao contato com a equipe receptora, consta:',limits:'A avaliação teve as seguintes limitações registradas:',attachments:'Os anexos disponibilizados foram registrados como:',encounter:'O atendimento foi registrado em',admission:'A admissão ou o início do acompanhamento consta em',discharge:'A alta consta em',time:'O período registrado foi',reason:'O motivo documentado foi',destination:'O serviço indicado foi',origin:'A unidade de origem registrada foi',regulation:'A regulação ou o aceite documentado consta como',transport:'Quanto ao transporte, consta',resource:'O recurso solicitado foi registrado como',
  complaint:'A queixa principal registrada foi',history:'Na história clínica, consta',background:'Como antecedentes, constam',allergies:'Quanto às alergias, consta',vitals:'Foram registrados os seguintes parâmetros:',exam:'Ao exame físico, consta',labs:'Nos exames complementares, consta',dx:'Na avaliação diagnóstica, consta',course:'Na evolução clínica, consta',treatment:'Quanto à terapêutica adotada, consta',medicationsGiven:'Na unidade, foi registrado:',response:'Após as medidas, foi registrado:',examReport:'Na conclusão do exame, consta:',urgency:'O caráter documentado do encaminhamento foi',logistics:'Quanto à documentação e à comunicação, consta',meds:'Quanto às medicações, consta',support:'Quanto ao suporte e à monitorização, consta',procedure:'O procedimento documentado foi',findings:'Foram anotados os seguintes achados:',plan:'O plano registrado foi',instructions:'Foram registradas as seguintes orientações:',follow:'Para seguimento, consta',alarms:'Foram documentados os seguintes sinais de alarme:',pending:'Permanecem registradas as seguintes pendências:',prognosis:'Quanto ao prognóstico, consta',function:'Quanto à repercussão funcional, consta',period:'O prazo documentado foi',growth:'Quanto ao crescimento e desenvolvimento, consta',vaccines:'Sobre vacinação, consta',neo:'No registro perinatal ou neonatal, consta',activity:'A atividade avaliada foi',accident:'Sobre as circunstâncias do evento, consta',authorized:'A conclusão registrada foi',request:'Constam as seguintes solicitações:',examDate:'A realização do exame foi registrada em',rationale:'Como fundamentação técnica, consta',author:'A autoria registrada foi',weight:'O peso registrado foi',personal:'Nas informações pessoais complementares, consta',neuro:'À avaliação neurológica, consta',systems:'No exame segmentar, consta',injury:'Quanto ao mecanismo e aos achados do trauma, consta',consent:'Sobre o acompanhante, consta',sourceNote:'Em trecho não classificado do prontuário, consta',manual:'Em complemento inserido para revisão profissional, consta'
 };
 function formatChronological(raw,id,options={}){
@@ -406,22 +407,25 @@ function formatChronological(raw,id,options={}){
  const isNarrative=mode==='resumido'||mode==='livre';
  const who=(k)=>source.find(e=>e.key===k)?.text.split('\n').find(l=>!hiddenId.test(l)&&!cidLine.test(l)&&!blankValue(l))?.trim();
  const isDocument=kind!=='coletivo';
- const parts=[t.label.replace(/\s*\(minuta\)\s*$/i,'').toLocaleUpperCase('pt-BR')];
+ const transferNarrative=id==='transferencia'&&mode==='livre';
+ const parts=[transferNarrative?'RELATÓRIO MÉDICO — TRANSFERÊNCIA INTER-HOSPITALAR':t.label.replace(/\s*\(minuta\)\s*$/i,'').toLocaleUpperCase('pt-BR')];
  // Template notes and review lists stay on screen (hint/note), never in the document.
  if(isDocument){
-  const identity=['Paciente: '+(who('patient')||'____________________'),'CPF do paciente (quando houver): '+(options.includeCpf&&kind!=='restrito'&&who('cpf') ? who('cpf').replace(/[^0-9.\- ]/g,'').trim()||'____________________':'____________________')];
+  const identity=transferNarrative
+   ?[who('patient')&&'Paciente: '+who('patient'),options.includeCpf&&who('cpf')&&'CPF do paciente: '+who('cpf').replace(/[^0-9.\- ]/g,'').trim()].filter(Boolean)
+   :['Paciente: '+(who('patient')||'____________________'),'CPF do paciente (quando houver): '+(options.includeCpf&&kind!=='restrito'&&who('cpf') ? who('cpf').replace(/[^0-9.\- ]/g,'').trim()||'____________________':'____________________')];
   if(kind==='assistencial'&&who('age'))identity.push('Idade registrada: '+who('age'));
   if(kind==='assistencial'&&who('birth'))identity.push('Data de nascimento informada: '+who('birth'));
-  parts.push(identity.join('\n'));
+  if(identity.length)parts.push(identity.join('\n'));
  }
  const fallback=kind==='assistencial'&&!source.some(e=>allowed.has(e.key)&&!anchorKeys.has(e.key));
  let unclassified=false;
  const attributable=source.filter(e=>{
-  if(e.key==='sourceNote'){const ok=kind==='assistencial'&&(options.includeUnclassified||fallback||!!e.stamp);if(!ok)unclassified=true;return ok;}
+  if(e.key==='sourceNote'){const ok=kind==='assistencial'&&(transferNarrative||options.includeUnclassified||fallback||!!e.stamp);if(!ok)unclassified=true;return ok;}
   if(skippedKeys.has(e.key)||kind==='coletivo')return false;
   if(e.key==='cid')return showCid;
   if(e.key==='dx'&&['circunstanciado','internacao-circunstanciado'].includes(t.id)&&!showCid)return false;
-  if(e.key==='author')return internal;
+  if(e.key==='author')return internal||transferNarrative;
   if(e.key==='companion'&&kind==='restrito')return allowed.has('companion');
   if(kind==='restrito'&&e.key==='reason'&&!['escolar','atestado-saude'].includes(t.id))return false;
   return allowed.has(e.key);
@@ -442,7 +446,7 @@ function formatChronological(raw,id,options={}){
   const start=(prose[e.key]||'Consta no prontuário')+' ';
   return start+content+(/[.!?]$/.test(content)?'':'.');
  }
- const labelDate=s=>s.display+(s.time?' às '+s.time:' (horário não informado)');
+ const labelDate=s=>s.display+(s.time?' às '+s.time:transferNarrative?'':' (horário não informado)');
  const groups=[];
  for(const e of dated){const stamp=labelDate(e.stamp);if(groups.at(-1)?.label===stamp)groups.at(-1).rows.push(e);else groups.push({label:stamp,rows:[e]});}
  if(nondated.length)groups.push({label:'Registros sem data explícita',rows:nondated,undated:true});
@@ -453,10 +457,24 @@ function formatChronological(raw,id,options={}){
     ?'Conferir vínculo da autoria, CRM/UF e assinatura com a avaliação.'
     :'Autor da avaliação, CRM/UF e assinatura: ____________________.';
   if(isNarrative){
-   const lead=g.undated?'Também constam registros sem data explícita na fonte:':'Em '+g.label+':';
-   const rows=g.rows.map(textLine);
-   const paragraphs=mode==='livre'?rows.reduce((all,row,i)=>{if(i%4===0)all.push(row);else all[all.length-1]+=' '+row;return all;},[]).join('\n\n'):rows.join(' ');
-   parts.push(lead+' '+paragraphs+(attribution?' '+attribution:''));
+   const lead=g.undated?(transferNarrative?'':'Também constam registros sem data explícita na fonte:'):'Em '+g.label+':';
+   if(transferNarrative){
+    // Keep source order of assessments; separate only contiguous narrative themes within each timestamp.
+    // No clinical chronology or causal relation is inferred inside a timestamp or an undated block.
+    const theme=k=>['admission','encounter','chiefSource','consent','complaint','history','onset','baseline','background','allergies','negatives','meds','vaccines','growth','neo'].includes(k)?'history':
+     ['weight','exam','vitals','systems','neuro','findingLocal','injury','analgesia'].includes(k)?'exam':
+     ['treatment','medicationsGiven','support','devices','procedure','findings','reconciliation'].includes(k)?'care':
+     ['labs','examReport','compare','examDate'].includes(k)?'tests':
+     ['course','response','statusDischarge','dx','differential','plan','surveillance','instructions','follow','alarms','pending','limits'].includes(k)?'assessment':
+     ['reason','decision','origin','destination','urgency','resource','request','regulation','receiver','transport','logistics','attachments'].includes(k)?'transfer':k;
+    const paragraphs=[];
+    for(const row of g.rows){const k=theme(row.key), line=textLine(row);if(paragraphs.at(-1)?.k===k)paragraphs.at(-1).text+=' '+line;else paragraphs.push({k,text:line});}
+    parts.push((lead?lead+' ':'')+paragraphs.map(p=>p.text).join('\n\n')+(attribution?' '+attribution:''));
+   } else {
+    const rows=g.rows.map(textLine);
+    const paragraphs=mode==='livre'?rows.reduce((all,row,i)=>{if(i%4===0)all.push(row);else all[all.length-1]+=' '+row;return all;},[]).join('\n\n'):rows.join(' ');
+    parts.push(lead+' '+paragraphs+(attribution?' '+attribution:''));
+   }
   }
   else if(mode==='topicos')parts.push(g.rows.map(e=>'• '+(g.undated?'Sem data explícita':g.label)+' | '+topicLabel(e.key)+': '+e.text.replace(/\s*\n\s*/g,' ')).join('\n')+(attribution?'\n'+attribution:''));
   else parts.push(g.label+'\n'+g.rows.map(e=>topicLabel(e.key)+':\n'+e.text).join('\n\n')+(attribution?'\n\n'+attribution:''));
@@ -491,8 +509,8 @@ function formatChronological(raw,id,options={}){
  const check=(profileChecks[id]||sharedChecks[t.group]||[]).filter(k=>allowed.has(k)&&!supplied.has(k)&&!t.required.includes(k));
  const review=mode!=='resumido'&&kind!=='restrito'&&kind!=='coletivo'?check.slice(0,5).map(k=>attentionLabels[k]||topicLabel(k)): [];
  if(internal)parts.push('Prontuário interno: registre data, hora, identificação, CRM/UF e assinatura no sistema institucional.');
- else if(isDocument)parts.push('Local e data de emissão: ____________________\nNome do(a) médico(a): ____________________\nCRM/UF: ____________________ · RQE (se houver): ____________________\nContato profissional (telefone ou e-mail): ____________________\nEndereço profissional: ____________________\nAssinatura do(a) médico(a): ____________________');
- return {text:parts.join('\n\n'),missing,review,recognized:supplied.size,unclassified,kind,omitted,dated:dated.length,undated:nondated.length};
+ else if(isDocument&&!transferNarrative)parts.push('Local e data de emissão: ____________________\nNome do(a) médico(a): ____________________\nCRM/UF: ____________________ · RQE (se houver): ____________________\nContato profissional (telefone ou e-mail): ____________________\nEndereço profissional: ____________________\nAssinatura do(a) médico(a): ____________________');
+ return {text:parts.join('\n\n'),missing,review,omitsMissingFromBody:transferNarrative,recognized:supplied.size,unclassified,kind,omitted,dated:dated.length,undated:nondated.length};
 }
 // Search the document catalogue only; never inspect patient text or output.
 const searchAlias = {
