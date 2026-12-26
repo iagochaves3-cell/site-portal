@@ -122,7 +122,7 @@ mk('reavaliacao-clinica',9,'Reavaliação médica após propedêutica','encounte
 mk('enfermaria-ped',9,'Evolução diária em enfermaria pediátrica','encounter course plan','admission '+pedi,'assistencial',internal);
 const supportForm='Subsídio clínico. Não substitui nem transmite o formulário oficial, não concede autorização e não calcula conduta.';
 const clinicalRef='encounter origin reason history exam vitals labs dx course treatment meds plan pending';
-mk('referencia-ortopedia',2,'Guia de referência à Ortopedia','reason findingLocal',clinicalRef+' destination injury findingLocal function support','assistencial','Destino do modelo: Ortopedia. Confira serviço, lateralidade, achados e finalidade; não inferir fratura ou urgência.');
+mk('referencia-ortopedia',2,'Guia de referência à Ortopedia','reason findingLocal',clinicalRef+' destination injury findingLocal function support','assistencial','Destino do modelo: Ortopedia. Não infere fratura ou urgência.');
 mk('referencia-cirurgia-geral',2,'Guia de referência à Cirurgia Geral','reason exam',clinicalRef+' destination findings procedure','assistencial','Destino do modelo: Cirurgia Geral. Não indica cirurgia nem presume avaliação do destino.');
 mk('referencia-hospital',0,'Encaminhamento ao hospital de referência','origin destination reason course',clinicalRef+' destination support resource regulation transport','assistencial','Encaminhamento assistencial. Não equivale a aceite de vaga ou transferência já realizada.');
 mk('acompanhante-pediatrico',3,'Atestado de acompanhamento pediátrico (minuta)','encounter companion period','encounter companion time period','restrito','Confirma acompanhamento documentado; informe a data e a quantidade de dias. Não atesta doença do acompanhante, afastamento da criança ou abono automático. Referência: CFM 2.381/2024, art. 4º, II; Parecer CRM-MG 195/2019.');
@@ -181,7 +181,7 @@ const extraHeadings={
  consent:['ciencia do responsavel','orientacoes ao acompanhante','orientacoes a familia','consentimento registrado','ciencia e concordancia','consentimento'],
  background:['comorbidade','antecedentes e comorbidades'],
  transport:['condicao para transporte','transporte inter-hospitalar','modalidade de transporte','condicao de transporte'],
- regulation:['regulacao e aceite','aceite da unidade receptora','aceite do destino','numero da regulacao','vaga e aceite'],
+ regulation:['regulacao e aceite','aceite da unidade receptora','aceite do destino','numero da regulacao','vaga e aceite','vaga','aceite da vaga','regulacao da vaga'],
  dx:['hipoteses diagnosticas registradas','diagnostico registrado']
 };
 for(const [k,terms] of Object.entries(extraHeadings))for(const h of terms)alias.set(normalize(h),k);
@@ -280,11 +280,12 @@ function readDate(text) {
  return {dayKey,time:x[7]===undefined?null:p(hr)+':'+p(mn)+(x[9]?':'+p(sec):''),display:p(day)+'/'+p(month)+'/'+year,matched:x[0]};
 }
 const blankValue=t=>/^(?:[_.–—#*= -]+|\[(?:preencher|informar|a preencher)[^\]]*\])$/iu.test(t.trim());
-const isDocumentDecoration=s=>/^relatorio medico(?:\b|$)|^assinatura(?: do medico assistente)?$|^atenciosamente[,.]?$/u.test(normalize(s));
+const titleOnly=s=>!/[.!?]$/.test(s.trim())&&s.split(/\s+/).every(w=>w.length<4||!/^\p{Ll}/u.test(w));
+const isDocumentDecoration=s=>(/^relatorio medico(?:\b|$)/u.test(normalize(s))&&titleOnly(s))||/^assinatura(?: do medico assistente)?$|^atenciosamente[,.]?$/u.test(normalize(s));
 function splitEvents(raw) {
- const events=[];let anchor=null,key='sourceNote',event=null,prefix='',fieldHeading='';
+ const events=[];let anchor=null,key='sourceNote',event=null,prefix='',fieldHeading='',typed='';
  function flush(){if(event?.lines.some(l=>l.trim()))events.push({...event,text:event.lines.join('\n').trim(),index:events.length});event=null;}
- function add(text,d=anchor){if(!event)event={key,stamp:d,lines:[],fieldHeading};event.lines.push(text);}
+ function add(text,d=anchor){if(!event)event={key,stamp:d,lines:[],fieldHeading,typed:fieldHeading?typed:'',prefixed:!!prefix};event.lines.push(text);}
  function heading(s) {
   const inline=s.match(/^([^:：]{1,76})[:：]\s*(.*)$/u);
   if(inline){const name=cleanHeading(inline[1]),k=alias.get(normalize(name));if(k)return {name,k,value:inline[2]};}
@@ -332,11 +333,11 @@ function splitEvents(raw) {
   if(h){
    flush();
    // An identification header is a container, not proof of a name.
-   key=h.k;fieldHeading=normalize(h.name);prefix=h.showLabel||qHeaders.has(fieldHeading)?h.name+': ':'';
-   const own=readDate(h.value);if(own&&anchorKeys.has(key))anchor=own;
+   key=h.k;fieldHeading=normalize(h.name);typed=h.name;prefix=h.showLabel||qHeaders.has(fieldHeading)?h.name+': ':'';
+   const own=readDate(h.value);if(own&&(['encounter','admission'].includes(key)||(key==='examDate'&&!anchor)))anchor=own; // a data da alta ou do exame vale só para ela
    if(h.value&&!blankValue(h.value)){
     add(prefix+h.value,own||anchor);prefix='';
-    if(['author','patient','age','birth','cpf','weight','urgency','origin','destination','time'].includes(key)){flush();key='sourceNote';fieldHeading='';}
+    if(['author','patient','age','birth','cpf','weight','urgency','origin','destination','time','cid','discharge','examDate','companion'].includes(key)||(key==='consent'&&kinPhrase(h.value))){flush();key='sourceNote';fieldHeading='';}
    }
   }else{
    if(blankValue(row))continue;
@@ -392,10 +393,123 @@ const attentionLabels={
  companion:'identidade do acompanhante, quando exigida',
  compare:'comparação com resultados anteriores, se disponíveis'
 };
-const prose={
- chiefSource:'A fonte da história foi registrada como',onset:'Sobre o início e a progressão anteriores, consta:',baseline:'Sobre a condição basal, consta:',negatives:'Foram registradas as seguintes negativas pertinentes:',analgesia:'Quanto à avaliação da dor, consta:',proceduresPlanned:'A intervenção proposta, sem pressupor sua realização, foi registrada como',differential:'Foram considerados os seguintes diagnósticos diferenciais:',decision:'A decisão foi fundamentada no prontuário da seguinte forma:',statusDischarge:'Na saída ou remoção, foi documentado:',devices:'Quanto aos acessos, dispositivos e infusões em curso, consta:',reconciliation:'A reconciliação dos tratamentos consta como:',compare:'A comparação com avaliações anteriores foi registrada como:',surveillance:'O plano de monitorização e reavaliação registrado foi:',caregiver:'Quanto à comunicação e compreensão, consta:',receiver:'Quanto ao contato com a equipe receptora, consta:',limits:'A avaliação teve as seguintes limitações registradas:',attachments:'Os anexos disponibilizados foram registrados como:',encounter:'O atendimento foi registrado em',admission:'A admissão ou o início do acompanhamento consta em',discharge:'A alta consta em',time:'O período registrado foi',reason:'O motivo documentado foi',destination:'O serviço indicado foi',origin:'A unidade de origem registrada foi',regulation:'A regulação ou o aceite documentado consta como',transport:'Quanto ao transporte, consta',resource:'O recurso solicitado foi registrado como',
- complaint:'A queixa principal registrada foi',history:'Na história clínica, consta',background:'Como antecedentes, constam',allergies:'Quanto às alergias, consta',vitals:'Foram registrados os seguintes parâmetros:',exam:'Ao exame físico, consta',labs:'Nos exames complementares, consta',dx:'Na avaliação diagnóstica, consta',course:'Na evolução clínica, consta',treatment:'Quanto à terapêutica adotada, consta',medicationsGiven:'Na unidade, foi registrado:',response:'Após as medidas, foi registrado:',examReport:'Na conclusão do exame, consta:',urgency:'O caráter documentado do encaminhamento foi',logistics:'Quanto à documentação e à comunicação, consta',meds:'Quanto às medicações, consta',support:'Quanto ao suporte e à monitorização, consta',procedure:'O procedimento documentado foi',findings:'Foram anotados os seguintes achados:',plan:'O plano registrado foi',instructions:'Foram registradas as seguintes orientações:',follow:'Para seguimento, consta',alarms:'Foram documentados os seguintes sinais de alarme:',pending:'Permanecem registradas as seguintes pendências:',prognosis:'Quanto ao prognóstico, consta',function:'Quanto à repercussão funcional, consta',period:'O prazo documentado foi',growth:'Quanto ao crescimento e desenvolvimento, consta',vaccines:'Sobre vacinação, consta',neo:'No registro perinatal ou neonatal, consta',activity:'A atividade avaliada foi',accident:'Sobre as circunstâncias do evento, consta',authorized:'A conclusão registrada foi',request:'Constam as seguintes solicitações:',examDate:'A realização do exame foi registrada em',rationale:'Como fundamentação técnica, consta',author:'A autoria registrada foi',weight:'O peso registrado foi',personal:'Nas informações pessoais complementares, consta',neuro:'À avaliação neurológica, consta',systems:'No exame segmentar, consta',injury:'Quanto ao mecanismo e aos achados do trauma, consta',consent:'Sobre o acompanhante, consta',sourceNote:'Em trecho não classificado do prontuário, consta',manual:'Em complemento inserido para revisão profissional, consta'
-};
+// Redação do texto corrido (pedido de 23/12 e 26/12/2026): conector simples ou o título que o médico escreveu.
+// Nenhuma palavra muda o grau de certeza: hipótese continua hipótese, diagnóstico continua diagnóstico.
+const plainKeys=new Set(['sourceNote','manual','history']);
+const expand={hd:'Hipótese diagnóstica',ef:'Exame físico',sv:'Sinais vitais',qp:'Queixa principal',hpp:'Antecedentes',muc:'Medicações de uso contínuo',hda:'História clínica',hma:'História clínica',hpi:'História clínica',dn:'Data de nascimento'};
+const connectors=new Map(Object.entries({'exame fisico':'Ao exame físico','ef':'Ao exame físico','exame clinico':'Ao exame clínico','exame objetivo':'Ao exame','exame atual':'Ao exame atual','exame fisico atual':'Ao exame físico atual','exame neurologico':'Ao exame neurológico',
+ 'exames complementares':'Nos exames complementares','exames complementares realizados':'Nos exames complementares','exames':'Nos exames',
+ 'conduta':'Como conduta','condutas':'Como conduta','evolucao':'Na evolução','evolucao clinica':'Na evolução clínica','reavaliacao':'Na reavaliação','reavaliacao medica':'Na reavaliação','reavaliacao clinica':'Na reavaliação',
+ 'destino':'Encaminhamento para','unidade de destino':'Encaminhamento para','hospital de destino':'Encaminhamento para','servico de destino':'Encaminhamento para'}));
+const keepCase=/^(?:Glasgow|Murphy|Blumberg|Kernig|Brudzinski|Babinski|Las[eè]gue|Doppler|Giordano|Rovsing|Tanner|Apgar|Silverman|Westley|Dra?\.?|Hospital|UPA|UTI|Santa|S[ãa]o|Unidade|Centro|Pronto)(?=\W|$)/u;
+const lowerFirst=s=>/^\p{Lu}\p{Ll}/u.test(s)&&!keepCase.test(s)?s[0].toLocaleLowerCase('pt-BR')+s.slice(1):s;
+const upperFirst=s=>s&&/^\p{Ll}/u.test(s)&&!/^p[HO]/.test(s)?s[0].toLocaleUpperCase('pt-BR')+s.slice(1):s;
+const accents=new Map('história histórico exame físico clínico clínica clínicas neurológico neurológica ortopédico hipótese hipóteses diagnóstico diagnósticos diagnóstica diagnósticas evolução reavaliação reavaliações admissão internação condição situação medicações orientações pendências laboratório radiológica radiológico monitorização reconciliação comparação comunicação família início alergia negativas técnica descrição intercorrências complicações prognóstico limitações duração período gestacional vacinação imunizações função ocupação circunstâncias exposição conclusão avaliação solicitação solicitações questão fundamentação discussão médico responsável informações concordância serviço regulação necessário nível caráter transferência autorização impressão confiabilidade evolução crônica intervenção crânio pescoço respiratório saída infusões critérios restrições terapêutico terapêutica horário destinatário indicação físicos referência referências previstos hábitos fisiológicos seqüência ginecológico oncológico terapêuticos'.split(' ').map(w=>[normalize(w),w]));
+const sentenceCase=s=>{const x=/\p{Ll}/u.test(s)||s.length<5?s:s[0]+s.slice(1).toLocaleLowerCase('pt-BR');return x.replace(/\p{L}+/gu,w=>{const k=accents.get(w.toLowerCase());return !k||k===w.toLowerCase()?w:/^\p{Lu}/u.test(w)?k[0].toLocaleUpperCase('pt-BR')+k.slice(1):k;});};
+const dateOnly=e=>['encounter','admission','discharge','examDate'].includes(e.key)&&e.stamp&&!e.text.replace(e.stamp.matched,'').replace(/^[^:\d]{1,40}[:：]/u,'').replace(/[\s.;,:–-]+/g,'');
+const dateWord={encounter:'Atendimento em ',admission:'Admissão em ',discharge:'Alta em ',examDate:'Exame realizado em '};
+const bullet=/^[-•]\s+/u;
+const joinLines=lines=>lines.reduce((all,row)=>{const l=bullet.test(row)&&all&&!/[.!?]$/.test(all)?lowerFirst(row.replace(bullet,'')):row.replace(bullet,'');return all?all+(/[.!?;:,]$/.test(all)?' ':!bullet.test(row)&&/^\p{Lu}/u.test(l)?'. ':'; ')+l:l;},'');
+function sentence(e){
+ const lines=e.text.split('\n').map(l=>l.trim()).filter(Boolean);
+ const content=(e.prefixed?joinLines(lines).replace(/^[^:]{1,60}(?=:)/u,sentenceCase):joinLines(lines)),end=/[.!?]$/.test(content)?'':'.',name=normalize(e.fieldHeading||''),words=content.split(/\s+/).length;
+ if(e.prefixed||(!name&&e.key!=='manual')||e.key==='manual')return upperFirst(content)+end;
+ if(plainKeys.has(e.key)&&words>2)return upperFirst(content)+end;
+ if(connectors.has(name)&&(words>1||e.key==='destination'))return connectors.get(name)+(e.key==='destination'?' '+content:', '+lowerFirst(content))+end;
+ return (expand[name]||upperFirst(sentenceCase(e.typed||topicLabel(e.key))))+': '+content+end;
+}
+const brasilia=(now)=>{const v=Object.fromEntries(new Intl.DateTimeFormat('pt-BR',{timeZone:'America/Sao_Paulo',day:'2-digit',month:'2-digit',year:'numeric',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).formatToParts(now).map(p=>[p.type,p.value]));return v.day+'/'+v.month+'/'+v.year+' – '+v.hour+':'+v.minute;};
+const notInformed=/^(?:dados? )?(?:nao informad[oa]s?|nao documentad[oa]s?|nao consta|sem registro|sem informacao)[.!]?$/u;
+// Data e hora do título da transferência: as da história (transferência/relatório citados, ou o último registro com hora);
+// sem elas, a emissão no horário de Brasília. O texto continua editável.
+function titleMoment(raw,source,now){
+ const named=raw.match(/^[\s\-#*]*(?:data(?: e hor[aá](?:rio)?)?|hor[aá](?:rio)?) (?:da transfer[êe]ncia|do relat[óo]rio|de emiss[ãa]o)\s*[:：]\s*(.+)$/imu);
+ const own=named&&readDate(named[1].trim());
+ if(own?.time)return {text:own.display+' – '+own.time.slice(0,5),fromHistory:true};
+ const timed=source.filter(e=>e.stamp?.time).map(e=>e.stamp).sort((a,b)=>a.dayKey.localeCompare(b.dayKey)||a.time.localeCompare(b.time)).at(-1);
+ return timed?{text:timed.display+' – '+timed.time.slice(0,5),fromHistory:true}:{text:brasilia(now),fromHistory:false};
+}
+const bareCid=/^\s*(?:[A-Z]\d{2}(?:\.\d{1,2})?[\s,;/]*)+$/u; // linha só com código, abaixo de "CID:"
+const sexLine=/^\s*sexo\s*[:：]\s*(?:feminino|masculino|fem|masc|f|m)\s*\.?\s*$/imu;
+const sexOf=raw=>{const v=[...new Set([...raw.matchAll(/^\s*sexo\s*[:：]\s*(f|m)(?:em|asc)?(?:inino|ulino)?\s*\.?\s*$/gimu)].map(x=>x[1].toLowerCase()))];return v.length===1?(v[0]==='f'?'feminino':'masculino'):'';};
+const kin=new Map(Object.entries({mae:'da mãe',genitora:'da genitora',avo:'',tia:'da tia',madrasta:'da madrasta',irma:'da irmã',baba:'da babá',pai:'do pai',genitor:'do genitor',tio:'do tio',padrasto:'do padrasto',irmao:'do irmão',responsavel:'de responsável'}));
+const kinPhrase=v=>{const x=v.trim().replace(/[.;,]+$/,'').replace(/^(?:a|o)\s+/i,'');if(/^av[óô]$/iu.test(x))return /ó$/iu.test(x)?'da avó':'do avô';return kin.get(normalize(x))||'';};
+const symptom=/^(?:tosse|febre|dor(?:es)?|v[oô]mitos?|diarreia|dispneia|desconforto|cefaleia|coriza|exantema|erup[cç][aã]o|crises?|convuls(?:[aã]o|[oõ]es)|sibil[aâ]ncia|chiado|estridor|n[aá]useas?|hiporexia|inapet[eê]ncia|prostra[cç][aã]o|sonol[eê]ncia|irritabilidade|edema|sangramento|epistaxe|hemat[eê]mese|les(?:[aã]o|[oõ]es)|prurido|odinofagia|otalgia|dis[uú]ria|quadro|sintomas?|congest[aã]o|obstru[cç][aã]o|cansa[cç]o|perda|redu[cç][aã]o|recusa|hist[oó]ria|epis[oó]dios?)(?=\W|$)/iu;
+const change=/^(?:melhora|piora|persist[eê]ncia|redu[cç][aã]o|aumento|estabilidade|febre|v[oô]mitos?|resposta|novos?|novas?|epis[oó]dios?|manuten[cç][aã]o)(?=\W|$)/iu;
+// Transferência inter-hospitalar em texto livre, na ordem do modelo dado pelo Dr. (pedidos de 23/12/2026).
+// Cada trecho só existe se a história trouxer o dado. Sem sexo informado, a redação não flexiona gênero.
+function transferLetter(events,raw,id){
+ const stamped=events.filter(e=>e.stamp).sort((a,b)=>a.stamp.dayKey.localeCompare(b.stamp.dayKey)||(a.stamp.time===null)-(b.stamp.time===null)||(a.stamp.time||'').localeCompare(b.stamp.time||'')||a.index-b.index);
+ const undated=events.filter(e=>!e.stamp).sort((a,b)=>a.index-b.index);
+ const same=(a,b)=>a&&b&&a.dayKey===b.dayKey&&a.time===b.time;
+ const label=s=>s.display+(s.time?' às '+s.time:'');
+ const gender=id.sex==='feminino'?'a':id.sex==='masculino'?'o':'';
+ const first=stamped[0]?.stamp||null,explicit=new Set();
+ {let prev=null;for(const e of events.slice().sort((a,b)=>a.index-b.index)){if(e.stamp&&!same(e.stamp,prev))explicit.add(e);prev=e.stamp||prev;}}
+ const S={history:[],care:[],tests:[],follow:[],timeline:[],loose:[],dx:[],after:[],why:[],move:[],author:[]};
+ const background=['chiefSource','onset','baseline','background','allergies','negatives','meds','vaccines','growth','neo','consent','companion','personal'];
+ const slot=e=>{const k=e.key;
+  if(k==='author')return 'author';if(['dx','differential','cid'].includes(k))return 'dx';
+  if(['labs','examReport','compare','examDate'].includes(k))return 'tests';
+  if(['origin','destination','resource','urgency','regulation','receiver','transport','logistics','attachments','request'].includes(k))return 'move';
+  if(k==='reason'||(k==='decision'&&!explicit.has(e)))return 'why';if(background.includes(k))return 'history';
+  const later=e.stamp&&!same(e.stamp,first);
+  const closing=['decision','plan','surveillance','instructions','follow','alarms','pending','limits','reconciliation','prognosis','function','goals'].includes(k);
+  if(later&&(!closing||explicit.has(e)))return 'timeline';
+  if(k==='decision')return 'why';if(['complaint','history','admission','encounter'].includes(k))return 'history';
+  if(['weight','exam','vitals','systems','neuro','findingLocal','injury','analgesia','treatment','medicationsGiven','support','devices','procedure','findings'].includes(k))return 'care';
+  if(['course','response','statusDischarge'].includes(k))return 'follow';
+  if(['plan','surveillance','instructions','follow','alarms','pending','limits','reconciliation','prognosis','function','goals'].includes(k))return 'after';
+  return '';
+ };
+ let before='';
+ for(const [list,start] of [[stamped,'history'],[undated,first?'loose':'history']]){before=start;let stamp=null;
+  for(const e of list){if(e.stamp&&!same(e.stamp,stamp)){stamp=e.stamp;before=same(stamp,first)?'history':'timeline';}
+   const k=slot(e)||(e.stamp&&!same(e.stamp,first)?'timeline':before);S[k].push(e);before=k;}
+ }
+ // abertura
+ const take=(k,ok=()=>true)=>{const i=events.findIndex(e=>e.key===k&&ok(e));if(i<0)return null;const e=events[i];for(const x of Object.values(S)){const j=x.indexOf(e);if(j>=0)x.splice(j,1);}return e;};
+ const who=id.patient,bits=[];if(id.sex)bits.push('do sexo '+id.sex);
+ if(id.age)bits.push(/^\d/.test(id.age)?'de '+id.age:'com idade registrada como '+id.age);
+ if(id.birth)bits.push((bits.length?'':'com ')+'nascimento em '+id.birth);if(id.cpf)bits.push('CPF '+id.cpf);
+ const oneLine=e=>!/\n/.test(e.text)&&e.text.split(/\s+/).length<4&&/\d/.test(e.text);
+ const w=take('weight',e=>oneLine(e));if(w)bits.push((bits.length?'':'com ')+'peso de '+w.text.replace(/^peso(?: atual)?\s*[:：]\s*/iu,'').replace(/[.;,]+$/,''));
+ const adm=take('admission',dateOnly),enc=adm?null:take('encounter',dateOnly),open=adm?.stamp||enc?.stamp||first;
+ if(adm)bits.push((gender?'admitid'+gender:'com admissão')+' nesta unidade em '+label(adm.stamp));
+ else if(enc)bits.push((gender?'atendid'+gender:'com atendimento')+' em '+label(open));
+ else if(open)bits.push('com registro em '+label(open));
+ const comp=take('consent',e=>['acompanhante','responsavel','acompanhantes'].includes(e.fieldHeading)&&kinPhrase(e.text));
+ if(comp)bits.push((gender?'acompanhad'+gender+' ':'na companhia ')+kinPhrase(comp.text));
+ let head=bits.length||who?'Paciente'+(who?' '+who+(bits.length?',':''):'')+(bits.length?(who&&!/^(?:de|do|com) /.test(bits[0])?' ':' ')+bits.join(', '):''):'';
+ const lead=S.history.find(e=>['history','complaint'].includes(e.key));
+ let opening='';
+ if(lead&&S.history[0]===lead&&symptom.test(lead.text)){
+  opening=(head?head+', ':'Paciente ')+'apresentando '+lowerFirst(joinLines(lead.text.split('\n').map(l=>l.trim()).filter(Boolean)));if(!/[.!?]$/.test(opening))opening+='.';S.history.shift();
+ }else if(head)opening=head+'.';
+ const tag=e=>{if(dateOnly(e))return dateWord[e.key]+label(e.stamp)+'.';let t=sentence(e);if(e.stamp&&explicit.has(e)&&!same(e.stamp,open)&&!same(e.stamp,first))t=t.replace(/[.]$/,'')+(/[!?]$/.test(t)?' ':' ')+'('+label(e.stamp)+').';return t;};
+ const order=(list,keys)=>list.map((e,i)=>({e,i,n:keys.indexOf(e.key)<0?keys.length:keys.indexOf(e.key)})).sort((a,b)=>a.n-b.n||a.i-b.i).map(x=>x.e);
+ const out=[];const push=x=>{const t=x.filter(Boolean).join(' ').trim();if(t)out.push(t);};
+ push([opening,...S.history.map(tag)]);
+ // exame da admissão: só chama de admissão o que tem a data e a hora da admissão documentada
+ const atAdmission=e=>adm&&same(e.stamp,adm.stamp);
+ push(S.care.map(e=>{const t=tag(e);return e.key==='medicationsGiven'?t.replace(/^(?:Medica[cç][oõ]es|Medicamentos) administrad[ao]s(?: na unidade)?:/iu,'Medicações utilizadas:'):atAdmission(e)&&/^Ao exame físico, /.test(t)?t.replace(/^Ao exame físico, /,'À admissão, ao exame físico, '):t;}));
+ if(S.tests.length){const t=S.tests.map(tag);t[0]=t[0].replace(/^Nos exames(?: complementares)?, /,'Exames complementares: ');push(t);}
+ push(S.follow.map(tag));
+ const groups=[];for(const e of S.timeline){if(same(groups.at(-1)?.stamp,e.stamp))groups.at(-1).rows.push(e);else groups.push({stamp:e.stamp,rows:[e]});}
+ for(const g of groups){const c=g.rows[0],re=c.key==='course'&&/^reavaliac/.test(c.fieldHeading||'');
+  if(re){const body=joinLines(c.text.replace(/^[^:\n]{1,40}[:：]\s*/u,x=>c.prefixed?'':x).split('\n').map(l=>l.trim()).filter(Boolean));
+   push(['Durante reavaliação em '+label(g.stamp)+', '+(change.test(body)?'apresentou ':'')+lowerFirst(body)+(/[.!?]$/.test(body)?'':'.'),...g.rows.slice(1).map(sentence)]);}
+  else if(dateOnly(c)&&(g.rows.length===1||['encounter','admission'].includes(c.key)))push([dateWord[c.key]+label(g.stamp)+(g.rows.length>1?':':'.'),...g.rows.slice(1).map(tag)]);
+  else push(['Em '+label(g.stamp)+':',...g.rows.map(e=>dateOnly(e)?tag(e):sentence(e))]);}
+ push(S.loose.map(tag));
+ {const d=order(S.dx,['dx','cid','differential']).map(e=>{const t=tag(e);return /^(?:hd|hipotese|hipoteses|hipotese diagnostica|hipoteses diagnosticas|hipoteses diagnosticas registradas)$/.test(e.fieldHeading)?t.replace(/^[^:]+:\s*/,'HD: '):t;});
+  push([...d,...S.after.filter(e=>e.key==='reconciliation').map(e=>e.fieldHeading==='medicacoes mantidas'?'Mantidos: '+tag(e).replace(/^[^:]+:\s*/,''):tag(e)),...S.after.filter(e=>e.key!=='reconciliation').map(tag)]);}
+ push(S.why.map(tag));
+ const to=S.move.filter(e=>e.key==='destination'),goal=to.length===1&&connectors.get(to[0].fieldHeading)==='Encaminhamento para'&&!/\n|[.;!?].+/.test(to[0].text)?to[0]:null;
+ push([...order(S.move.filter(e=>e!==goal),['urgency','resource','origin','request','regulation','destination','receiver','transport','logistics','attachments']).map(tag),'Encaminho para '+(goal?goal.text.replace(/[.;,]+$/,'')+', para ':'')+'continuidade dos cuidados.']);
+ push(S.author.map(tag));
+ return out;
+}
 function formatChronological(raw,id,options={}){
  const t=byId.get(id),mode=options.format||'estruturado';
  if(!t||!formats.some(f=>f.id===mode))throw Error('Selecione um tipo e um formato de relatório.');
@@ -407,29 +521,46 @@ function formatChronological(raw,id,options={}){
  const isNarrative=mode==='resumido'||mode==='livre';
  const who=(k)=>source.find(e=>e.key===k)?.text.split('\n').find(l=>!hiddenId.test(l)&&!cidLine.test(l)&&!blankValue(l))?.trim();
  const isDocument=kind!=='coletivo';
- const transferNarrative=id==='transferencia'&&mode==='livre';
- const parts=[transferNarrative?'RELATÓRIO MÉDICO — TRANSFERÊNCIA INTER-HOSPITALAR':t.label.replace(/\s*\(minuta\)\s*$/i,'').toLocaleUpperCase('pt-BR')];
+ const freeText=mode==='livre',clinicalReport=kind==='assistencial',freeClinical=freeText&&clinicalReport;
+ const cidCode=/\s*[([]?\s*\bCID(?:\s*[-–]?\s*(?:10|11))?\s*[:=–-]?\s*[A-Z][0-9]{2}(?:\.?[0-9A-Z]{1,2})?\b\s*[)\]]?/giu;
+ const moment=id==='transferencia'?titleMoment(raw,source,options.now||new Date()):null,letter=id==='transferencia'&&freeText;
+ const parts=[id==='transferencia'?'RELATÓRIO MÉDICO DE TRANSFERÊNCIA INTER-HOSPITALAR - '+moment.text:t.label.replace(/\s*\(minuta\)\s*$/i,'').toLocaleUpperCase('pt-BR')];
  // Template notes and review lists stay on screen (hint/note), never in the document.
  if(isDocument){
-  const identity=transferNarrative
-   ?[who('patient')&&'Paciente: '+who('patient'),options.includeCpf&&who('cpf')&&'CPF do paciente: '+who('cpf').replace(/[^0-9.\- ]/g,'').trim()].filter(Boolean)
-   :['Paciente: '+(who('patient')||'____________________'),'CPF do paciente (quando houver): '+(options.includeCpf&&kind!=='restrito'&&who('cpf') ? who('cpf').replace(/[^0-9.\- ]/g,'').trim()||'____________________':'____________________')];
-  if(kind==='assistencial'&&who('age'))identity.push('Idade registrada: '+who('age'));
-  if(kind==='assistencial'&&who('birth'))identity.push('Data de nascimento informada: '+who('birth'));
+  const cpfValue=options.includeCpf&&kind!=='restrito'&&/[0-9]/.test(who('cpf')||'')?who('cpf').replace(/[^0-9.\- ]/g,'').trim():'';
+  const identity=[];
+  if(freeClinical){
+   const line=[who('patient')&&'Paciente: '+who('patient').replace(/[.;,]+$/,''),who('age')&&(who('patient')?'':'Idade: ')+who('age').replace(/[.;,]+$/,''),who('birth')&&'nascimento em '+who('birth').replace(/[.;,]+$/,''),cpfValue&&'CPF '+cpfValue].filter(Boolean).join(', ');
+   if(line&&!letter)identity.push(upperFirst(line)+'.');
+  }else{
+   // Relatório assistencial: só o que foi informado. Documento formal: Paciente e CPF são campos do art. 2º da CFM 2.381/2024 e ficam para preencher.
+   if(who('patient')||!clinicalReport)identity.push('Paciente: '+(who('patient')||'____________________'));
+   if(cpfValue||!clinicalReport)identity.push('CPF do paciente (quando houver): '+(cpfValue||'____________________'));
+   if(clinicalReport&&who('age'))identity.push('Idade registrada: '+who('age'));
+   if(clinicalReport&&who('birth'))identity.push('Data de nascimento informada: '+who('birth'));
+  }
   if(identity.length)parts.push(identity.join('\n'));
  }
  const fallback=kind==='assistencial'&&!source.some(e=>allowed.has(e.key)&&!anchorKeys.has(e.key));
  let unclassified=false;
- const attributable=source.filter(e=>{
-  if(e.key==='sourceNote'){const ok=kind==='assistencial'&&(transferNarrative||options.includeUnclassified||fallback||!!e.stamp);if(!ok)unclassified=true;return ok;}
+ const identityLeft=e=>{ // segunda informação de identidade não some
+  const first=source.find(x=>x.key===e.key);
+  const rest=(e===first?e.text.split('\n').slice(e.text.split('\n').findIndex(l=>l.trim()===who(e.key))+1):e.text===first.text?[]:e.text.split('\n')).filter(l=>l.trim());
+  return rest.join('\n');
+ };
+ const attributable=source.map(e=>freeClinical&&['patient','age','birth'].includes(e.key)?{...e,key:'sourceNote',text:identityLeft(e),fieldHeading:'',stamp:null}:e).filter(e=>{
+  if(!e.text)return false;
+  if(freeClinical&&e.text.split('\n').every(l=>notInformed.test(normalize(l.includes(':')&&e.prefixed?l.slice(l.indexOf(':')+1):l))))return false;
+  if(e.key==='sourceNote'){const ok=kind==='assistencial'&&(freeText||options.includeUnclassified||fallback||!!e.stamp);if(!ok)unclassified=true;return ok;}
   if(skippedKeys.has(e.key)||kind==='coletivo')return false;
   if(e.key==='cid')return showCid;
+  if(freeClinical)return true; // relato assistencial em texto livre: nada do que foi informado some
   if(e.key==='dx'&&['circunstanciado','internacao-circunstanciado'].includes(t.id)&&!showCid)return false;
-  if(e.key==='author')return internal||transferNarrative;
+  if(e.key==='author')return internal||clinicalReport;
   if(e.key==='companion'&&kind==='restrito')return allowed.has('companion');
   if(kind==='restrito'&&e.key==='reason'&&!['escolar','atestado-saude'].includes(t.id))return false;
   return allowed.has(e.key);
- }).map(e=>({...e,text:e.text.split('\n').filter(l=>(showCid||!cidLine.test(l))&&(kind==='assistencial'||!hiddenId.test(l))).join('\n').trim()})).filter(e=>e.text);
+ }).map(e=>({...e,text:e.text.split('\n').map(l=>clinicalReport&&!showCid&&e.key!=='cid'&&cidLine.test(l)&&l.replace(cidCode,'').replace(/[\s:;,.–-]+/g,'')?l.replace(cidCode,'').trim():l).filter(l=>(showCid||!(cidLine.test(l)||(clinicalReport&&bareCid.test(l)&&source.some(x=>x.key==='cid'))))&&(kind==='assistencial'||!hiddenId.test(l))).join('\n').trim()})).filter(e=>e.text);
  if(options.manual?.trim())attributable.push({key:'manual',text:options.manual.trim(),stamp:null,index:source.length});
  const essential=new Set([...t.required,...detailedKeys,'weight','systems','neuro','injury','consent','author','origin','regulation','transport','resource','findingLocal','companion','equipment','alternatives','goals','oncology','reason','destination','encounter','admission','examDate','discharge','dx','course','treatment','support','instructions','follow','pending','alarms','function','prognosis','authorized','cid','allergies','background','vitals','meds','history','exam','manual','sourceNote','procedure','findings','labs','urgency','response','medicationsGiven','examReport','logistics']);
  let omitted=0;
@@ -441,40 +572,38 @@ function formatChronological(raw,id,options={}){
  const dated=presented.filter(e=>e.stamp).sort(compare);
  const nondated=presented.filter(e=>!e.stamp).sort((a,b)=>a.index-b.index);
  function textLine(e){
-  const sourceLines=e.text.split('\n').map(l=>l.trim()).filter(Boolean);
-  const content=sourceLines.map(l=>l.replace(/^(?:[-•]\s+)/u,'')).join('; ');
-  const start=(prose[e.key]||'Consta no prontuário')+' ';
-  return start+content+(/[.!?]$/.test(content)?'':'.');
+  return dateOnly(e)?dateWord[e.key]+e.stamp.display+(e.stamp.time?' às '+e.stamp.time:'')+'.':sentence(e);
  }
- const labelDate=s=>s.display+(s.time?' às '+s.time:transferNarrative?'':' (horário não informado)');
+ const labelDate=s=>s.display+(s.time?' às '+s.time:'');
  const groups=[];
  for(const e of dated){const stamp=labelDate(e.stamp);if(groups.at(-1)?.label===stamp)groups.at(-1).rows.push(e);else groups.push({label:stamp,rows:[e]});}
  if(nondated.length)groups.push({label:'Registros sem data explícita',rows:nondated,undated:true});
- for(const g of groups){
-  const attribution=!internal?'':g.undated
+ if(letter&&(presented.length||who('patient')||who('age')||who('birth')))parts.push(...transferLetter(presented.map(e=>sexOf(raw)&&e.key==='sourceNote'&&sexLine.test(e.text)?{...e,text:e.text.split('\n').filter(l=>!sexLine.test(l)).join('\n').trim()}:e).filter(e=>e.text),raw,{sex:sexOf(raw),patient:who('patient')?.replace(/[.;,]+$/,''),age:who('age')?.replace(/[.;,]+$/,''),birth:who('birth')?.replace(/[.;,]+$/,''),cpf:options.includeCpf&&/[0-9]/.test(who('cpf')||'')?who('cpf').replace(/[^0-9.\- ]/g,'').trim():''}));
+ else for(const g of groups){
+  const attribution=!internal||clinicalReport?'':g.undated
    ?'Vincular data, hora, autoria, CRM/UF e assinatura a cada avaliação sem data.'
    :g.rows.some(e=>e.key==='author')
     ?'Conferir vínculo da autoria, CRM/UF e assinatura com a avaliação.'
     :'Autor da avaliação, CRM/UF e assinatura: ____________________.';
   if(isNarrative){
-   const lead=g.undated?(transferNarrative?'':'Também constam registros sem data explícita na fonte:'):'Em '+g.label+':';
-   if(transferNarrative){
-    // Keep source order of assessments; separate only contiguous narrative themes within each timestamp.
-    // No clinical chronology or causal relation is inferred inside a timestamp or an undated block.
-    const theme=k=>['admission','encounter','chiefSource','consent','complaint','history','onset','baseline','background','allergies','negatives','meds','vaccines','growth','neo'].includes(k)?'history':
-     ['weight','exam','vitals','systems','neuro','findingLocal','injury','analgesia'].includes(k)?'exam':
-     ['treatment','medicationsGiven','support','devices','procedure','findings','reconciliation'].includes(k)?'care':
-     ['labs','examReport','compare','examDate'].includes(k)?'tests':
-     ['course','response','statusDischarge','dx','differential','plan','surveillance','instructions','follow','alarms','pending','limits'].includes(k)?'assessment':
-     ['reason','decision','origin','destination','urgency','resource','request','regulation','receiver','transport','logistics','attachments'].includes(k)?'transfer':k;
-    const paragraphs=[];
-    for(const row of g.rows){const k=theme(row.key), line=textLine(row);if(paragraphs.at(-1)?.k===k)paragraphs.at(-1).text+=' '+line;else paragraphs.push({k,text:line});}
-    parts.push((lead?lead+' ':'')+paragraphs.map(p=>p.text).join('\n\n')+(attribution?' '+attribution:''));
-   } else {
-    const rows=g.rows.map(textLine);
-    const paragraphs=mode==='livre'?rows.reduce((all,row,i)=>{if(i%4===0)all.push(row);else all[all.length-1]+=' '+row;return all;},[]).join('\n\n'):rows.join(' ');
-    parts.push(lead+' '+paragraphs+(attribution?' '+attribution:''));
-   }
+   // Data do atendimento, sozinha, vira a abertura do parágrafo em vez de uma frase repetida.
+   const opening=g.undated?null:g.rows.find(e=>dateOnly(e)&&['encounter','admission'].includes(e.key)||(dateOnly(e)&&g.rows.length===1));
+   let rows=g.rows.filter(e=>e!==opening);
+   if(!rows.length){parts.push(dateWord[opening.key]+g.label+'.');continue;}
+   const lead=g.undated?'':(opening?dateWord[opening.key]:'Em ')+g.label+': ';
+   if(mode==='resumido'){parts.push(lead+rows.map(textLine).join(' '));continue;}
+   // Mantém a ordem do original; só o encaminhamento (origem, motivo, destino) e a autoria vão para o fim do mesmo registro.
+   const last=k=>['origin','reason','destination','urgency','resource'].includes(k)?1:k==='author'?2:0;
+   rows=rows.map((e,i)=>({e,i})).sort((x,y)=>last(x.e.key)-last(y.e.key)||x.i-y.i).map(x=>x.e);
+   const theme=k=>['admission','encounter','chiefSource','consent','complaint','history','onset','baseline','background','allergies','negatives','meds','vaccines','growth','neo','sourceNote'].includes(k)?'history':
+    ['weight','exam','vitals','systems','neuro','findingLocal','injury','analgesia'].includes(k)?'exam':
+    ['treatment','medicationsGiven','support','devices','procedure','findings','reconciliation'].includes(k)?'care':
+    ['labs','examReport','compare','examDate'].includes(k)?'tests':
+    ['course','response','statusDischarge','dx','differential','plan','surveillance','instructions','follow','alarms','pending','limits'].includes(k)?'assessment':
+    ['reason','decision','origin','destination','urgency','resource','request','regulation','receiver','transport','logistics','attachments'].includes(k)?'transfer':k==='author'?k:'';
+   const paragraphs=[];
+   for(const row of rows){const k=theme(row.key),line=textLine(row);if(paragraphs.length&&(!k||paragraphs.at(-1).k===k))paragraphs.at(-1).text+=' '+line;else paragraphs.push({k,text:line});}
+   parts.push(lead+paragraphs.map(p=>p.text).join('\n\n'));
   }
   else if(mode==='topicos')parts.push(g.rows.map(e=>'• '+(g.undated?'Sem data explícita':g.label)+' | '+topicLabel(e.key)+': '+e.text.replace(/\s*\n\s*/g,' ')).join('\n')+(attribution?'\n'+attribution:''));
   else parts.push(g.label+'\n'+g.rows.map(e=>topicLabel(e.key)+':\n'+e.text).join('\n\n')+(attribution?'\n\n'+attribution:''));
@@ -508,9 +637,12 @@ function formatChronological(raw,id,options={}){
  };
  const check=(profileChecks[id]||sharedChecks[t.group]||[]).filter(k=>allowed.has(k)&&!supplied.has(k)&&!t.required.includes(k));
  const review=mode!=='resumido'&&kind!=='restrito'&&kind!=='coletivo'?check.slice(0,5).map(k=>attentionLabels[k]||topicLabel(k)): [];
- if(internal)parts.push('Prontuário interno: registre data, hora, identificação, CRM/UF e assinatura no sistema institucional.');
- else if(isDocument&&!transferNarrative)parts.push('Local e data de emissão: ____________________\nNome do(a) médico(a): ____________________\nCRM/UF: ____________________ · RQE (se houver): ____________________\nContato profissional (telefone ou e-mail): ____________________\nEndereço profissional: ____________________\nAssinatura do(a) médico(a): ____________________');
- return {text:parts.join('\n\n'),missing,review,omitsMissingFromBody:transferNarrative,recognized:supplied.size,unclassified,kind,omitted,dated:dated.length,undated:nondated.length};
+ // Assistencial: sem campo vazio. Documento formal: identificação do médico, data, contato, endereço e assinatura (CFM 2.381/2024, art. 2º).
+ if(isDocument&&!clinicalReport)parts.push('Local e data de emissão: ____________________\nNome do(a) médico(a): ____________________\nCRM/UF: ____________________ · RQE (se houver): ____________________\nContato profissional (telefone ou e-mail): ____________________\nEndereço profissional: ____________________\nAssinatura do(a) médico(a): ____________________');
+ return {text:parts.join('\n\n'),missing,review,omitsMissingFromBody:clinicalReport,titleFromHistory:moment?moment.fromHistory:null,empty:presented.length===0,
+  formalBlanks:isDocument&&!clinicalReport?parts.join('\n').split('\n').flatMap(l=>l.split(' · ')).filter(l=>/_{3,}/.test(l)).map(l=>l.replace(/:?\s*_{3,}\.?.*$/,'').trim()):[],
+  leftOut:[...new Set(source.filter(e=>e.text&&!skippedKeys.has(e.key)&&!['sourceNote','cid','author'].includes(e.key)&&!attributable.some(x=>x.index===e.index)).map(e=>topicLabel(e.key)))],
+  hiddenCid:clinicalReport&&!showCid&&source.some(e=>cidLine.test(e.text)||e.key==='cid'),recognized:supplied.size,unclassified,kind,omitted,dated:dated.length,undated:nondated.length};
 }
 // Search the document catalogue only; never inspect patient text or output.
 const searchAlias = {
