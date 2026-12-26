@@ -1,6 +1,6 @@
 /* Volume por apresentação (24/12/2026).
  * A dose é a massa escrita na fonte; o mL é só a conta dose ÷ concentração.
- * Não cria dose, teto, intervalo ou diluição: tudo vem de volume-dados-20261226d.js.
+ * Não cria dose, teto, intervalo ou diluição: tudo vem de volume-dados-20261226e.js.
  * Alertas avisam e nunca travam; ficam só na tela (data-alerta sai da impressão e da cópia). */
 (function (raiz) {
   'use strict';
@@ -192,6 +192,15 @@
     if (p['int'] && r.nome !== 'frasco' && Math.floor(b + 1e-9) < Math.ceil(a - 1e-9)) r.obs = 'não fecha em unidade inteira; esta forma não deve ser partida nem aberta sem conferir a bula';
     return r;
   }
+  /* ── apresentação que não dá para usar nesta dose ──
+   * Jato, inalação e forma marcada como inteira (p.um) só entram quando a dose dá pelo menos uma unidade inteira.
+   * A apresentação não some: vai para a lista ao lado, só na tela, com quanto daria. Não muda dose. Fração de comprimido comum segue na conta, como antes. */
+  function naoFecha(p, m) {
+    if (!m || m.direto || m.nome === 'mL' || m.nome === 'gota') return '';
+    var inteira = Math.floor(m.b + 1e-6) >= Math.max(1, Math.ceil(m.a - 1e-6)), fem = /^(inalação|cápsula|drágea)$/.test(m.nome);
+    if (/^(jato|inalação)$/.test(m.nome) || p.um) return inteira ? '' : 'a dose daria ' + lerMedida(m) + '; ' + (p.um && p.k === 'solido' ? 'esta forma tem de ser engolida inteira' : 'não dá ' + m.nome + (fem ? ' inteira' : ' inteiro'));
+    return '';
+  }
   function lerMedida(m) {
     if (!m) return '';
     var s = qtd(m.a, m.b, m.nome);
@@ -209,7 +218,8 @@
     var ps = DADOS.meds[pa] || [], D = dose(e, peso);
     var L = (e.p || []).map(function (j) { return ps[j]; }).filter(Boolean)
       .sort(function (a, b) { return ORDEM.indexOf(a.k) - ORDEM.indexOf(b.k) || (a.doc ? 1 : 0) - (b.doc ? 1 : 0) || ((a.c && a.c[0] && b.c && b.c[0]) ? a.c[0][0] * (MASSA[a.c[0][1]] || 1) - b.c[0][0] * (MASSA[b.c[0][1]] || 1) : 0); });
-    var R = {e:e, dose:D, ap:L, linhas:[], prontos:[]};
+    var R = {e:e, dose:D, ap:L, linhas:[], prontos:[], semq:[], xp:Object.keys(e.xp || {}).map(function (j) { return {p:ps[j], por:e.xp[j]}; }).filter(function (x) { return x.p; })};
+    if (e.lim) { R.T = []; return R; }                    // limiar da fonte ("acima de"): não é dose, não gera volume nem jato
     if (!D.ok) return R;
     var infusao = !!D.hora;
     if (infusao) {
@@ -236,12 +246,30 @@
     var P = preparos(e);
     if (e.prep) R.prontos = [{x:e.pc[0], m:T.map(function (t) { return {a:t.d[0], b:t.d[1], nome:'mL', direto:true}; })}];
     R.linhas = L.map(function (p) { return {p:p, m:e.prep ? null : T.map(function (t) { return medir(p, e, t.d); }), igual:P.some(function (y) { return mesma(p, e, y.c); })}; });
+    R.linhas = R.linhas.filter(function (l) {
+      if (!l.m) return true;
+      var q = l.m.map(function (m) { return naoFecha(l.p, m); }), tem = l.m.filter(Boolean).length;
+      if (tem && q.filter(Boolean).length === tem) { R.semq.push({p:l.p, por:q.filter(Boolean)[0]}); return false; }
+      l.m = l.m.map(function (m, i) { return q[i] ? null : m; });
+      if (l.p.um && l.p.k === 'solido') l.m.forEach(function (m) { if (m && !m.obs && (Math.abs(m.a - Math.round(m.a)) > 1e-6 || Math.abs(m.b - Math.round(m.b)) > 1e-6)) m.obs = 'engolir inteiro, sem partir'; });
+      return true;
+    });
     if (!e.prep) R.prontos = P.map(function (y) { return {x:y.x, m:T.map(function (t) { return {a:t.d[0] / y.c, b:t.d[1] / y.c, nome:'mL', conc:y.c}; })}; });
     return R;
   }
 
   /* ── leitura para a tela ── */
+  var LIMIAR = 'é o limite da faixa na fonte, não uma dose. Por isso a ficha não calcula quantidade.';
+  function maiuscula(s) { return s.charAt(0).toUpperCase() + s.slice(1); }
+  /* Só na tela: o que ficou fora da conta deste esquema e por quê. */
+  function foraDaConta(R) {
+    var li = function (x) { return '<li>' + esc(x.p.n) + ': ' + esc(x.por) + '.</li>'; }, h = '';
+    if (R.semq.length) h += '<details data-alerta data-sem-quantidade' + (R.linhas.length ? '' : ' open') + '><summary>Apresentações sem quantidade nesta dose (' + R.semq.length + ')</summary><ul class="tight">' + R.semq.map(li).join('') + '</ul></details>';
+    if (R.xp.length) h += '<div class="note" data-alerta data-nao-serve><strong>Não servem para este esquema</strong><ul class="tight">' + R.xp.map(li).join('') + '</ul></div>';
+    return h;
+  }
   function formula(e) {
+    if (e.lim) return 'acima de ' + n(e.d[0]) + ' ' + e.u + (e.t === 'dia' ? ' por dia' : ' por tomada');
     var por = e.kg ? '/kg' : e.m2 ? '/m²' : '';
     var t = e.t === 'dose' && (e.fr || e.tot) ? ' no total' : e.t === 'min' ? ' por minuto' : e.t === 'h' ? ' por hora' : e.t === 'dia' ? ' por dia' : ' por tomada';
     var u = e.u === '%' ? '%' : ' ' + (por ? e.u : un(e.d[1], e.u));
@@ -361,10 +389,11 @@
     var e = R.e, D = R.dose, h = '<div data-esquema style="border-top:1px solid var(--line);padding-top:12px;margin-top:4px"><h3>' + esc(tituloEsquema(e)) + '</h3>', c = '', inj;
     if (estado === null) h += '<p class="muted">' + confirmar(e, peso) + '</p>';
     if (e.idn) h += '<p class="muted" data-alerta>' + esc(e.idn) + '</p>';
+    if (e.lim) return h + '<div class="note"><strong>' + esc(maiuscula(formula(e))) + '</strong>: ' + LIMIAR + '</div>' + alerta(e.tdn ? [e.tdn] : []) + '</div>';
     if (!D.ok) {
       h += '<div class="note" role="status">Informe o peso para ver a dose e o volume. Dose da fonte: ' + esc(formula(e)) + '.</div>';
       if (R.ap.length) h += tabela('Apresentações para esta via', R.ap.map(function (p) { return {p:p}; }), [], true);
-      return h + tabelaPosologia(R) + '</div>';
+      return h + foraDaConta(R) + tabelaPosologia(R) + '</div>';
     }
     if (D.hora) {
       c += kpi('Dose', faixa(D.bruto[0], D.bruto[1]) + ' ' + e.u + (e.t === 'min' ? '/min' : '/h'), e.kg ? formula(e) : nebula(e) ? 'nebulização contínua' : 'infusão contínua');
@@ -376,9 +405,9 @@
       var puro = R.linhas.filter(function (l) { return l.m; });
       if (puro.length) h += tabelaHora(puro, e.puro, nebula(e));
       else if (R.linhas.length) h += tabela('Apresentações para o preparo', R.linhas, [], true);
-      if (nebula(e)) h += '<div class="note"><strong>Nebulização contínua.</strong> Não vai na veia. O volume acima é o do remédio a cada hora; completar e ajustar o fluxo conforme o nebulizador e o protocolo do serviço.</div>';
+      if (nebula(e)) h += '<div class="note"><strong>Nebulização contínua.</strong> Não vai na veia. O volume acima é o da apresentação, antes de diluir, a cada hora; completar e ajustar o fluxo conforme o nebulizador e o protocolo do serviço.</div>';
       else if (!R.prontos.length && !e.puro && !R.direto) h += '<div class="warnbox" data-alerta><strong>Falta para o mL/h da bomba:</strong> a fonte desta ficha não traz a concentração final da solução. O volume acima é o que sai da ampola ou do frasco a cada hora, antes de diluir.</div>';
-      return h + tabelaPosologia(R) + alerta(avisosDe(R)) + '</div>';
+      return h + foraDaConta(R) + tabelaPosologia(R) + alerta(avisosDe(R)) + '</div>';
     }
     var T = R.T, sozinha = R.linhas.length === 1 && R.linhas[0].m && R.linhas[0].m[0] && !R.prontos.length;
     if (R.total && (e.fr || e.pt)) c += kpi(e.tot, faixa(R.total[0], R.total[1]) + ' ' + e.u, 'total somado, não é uma tomada');
@@ -395,12 +424,13 @@
     if (!R.prontos.length && e.pc && !dosavel(e.u)) h += '<div class="note"><strong>Solução da fonte</strong> · ' + e.pc.map(function (x) { return esc(x.txt); }).join('; ') + '</div>';
     inj = R.linhas.some(function (l) { return /^inj/.test(l.p.k); });
     if (R.linhas.length) h += tabela(R.prontos.length ? 'Quanto aspirar de cada apresentação, antes de diluir' : R.linhas.length > 1 ? 'Quanto dar em cada apresentação' : 'Apresentação usada na conta', R.linhas, T);
+    else if (R.semq.length) h += '<div class="warnbox" data-alerta><strong>Nenhuma apresentação dá uma quantidade que se possa medir nesta dose.</strong> Abaixo, quanto daria em cada uma.</div>';
     else h += '<div class="warnbox" data-alerta><strong>Falta para o volume:</strong> ' + esc(e.semp || 'a fonte e a lista de vendas no Brasil não trazem apresentação com concentração para esta via') + '.</div>';
     if (inj && !R.prontos.length && dosavel(e.u)) h += '<p class="muted">' + (e.puro ? 'A fonte manda usar pura, sem diluir.' : 'Volume da ampola ou do frasco. A fonte não descreve diluição com concentração final neste esquema.') + '</p>';
-    return h + tabelaPosologia(R) + alerta(avisosDe(R)) + '</div>';
+    return h + foraDaConta(R) + tabelaPosologia(R) + alerta(avisosDe(R)) + '</div>';
   }
   function tabelaHora(L, puro, neb) {
-    return '<table data-volume-apresentacoes><caption style="text-align:left;font-size:12px;color:var(--muted);padding-bottom:6px">' + (neb ? 'Quanto colocar da apresentação no nebulizador a cada hora' : puro ? 'Velocidade com a apresentação pura, como a fonte manda' : 'Quanto sai da apresentação a cada hora, antes de diluir') + '</caption><tbody>' +
+    return '<table data-volume-apresentacoes><caption style="text-align:left;font-size:12px;color:var(--muted);padding-bottom:6px">' + (neb ? 'Volume da apresentação a cada hora, antes de diluir para a nebulização' : puro ? 'Velocidade com a apresentação pura, como a fonte manda' : 'Quanto sai da apresentação a cada hora, antes de diluir') + '</caption><tbody>' +
       L.map(function (l) { return '<tr><td style="width:52%">' + nomeAp(l.p) + '</td><td><strong>' + esc(lerMedida(l.m[0])) + (puro ? '/h' : ' por hora') + '</strong>' + (l.m[0].obs ? '<br><span class="muted" style="font-size:11.5px">' + esc(l.m[0].obs) + '</span>' : '') + '</td></tr>'; }).join('') + '</tbody></table>';
   }
   function tabelaPosologia(R) {
@@ -419,8 +449,10 @@
   }
   function outras(r, f) {
     var us = {}; f.e.forEach(function (e) { (e.p || []).forEach(function (j) { us[j] = 1; }); });
-    return (DADOS.meds[r.pa] || []).filter(function (p, j) { return !us[j]; }).map(function (p) {
-      return {n:p.n, por:p.fora || (p.nao ? 'não comercializada no Brasil' : 'não é para a via desta ficha')};
+    var xf = f.xp || {}, dito = {}; f.e.forEach(function (e) { Object.keys(e.xp || {}).forEach(function (j) { dito[j] = 1; }); });
+    return (DADOS.meds[r.pa] || []).map(function (p, j) { return {p:p, j:j}; }).filter(function (x) { return !us[x.j] && !dito[x.j]; }).map(function (x) {
+      var p = x.p;
+      return {n:p.n, por:xf[x.j] || p.fora || (p.nao ? 'não comercializada no Brasil' : 'não é para a via desta ficha')};
     });
   }
   function linhaFonte(e) { return tituloEsquema(e) + ': ' + formula(e) + (limites(e) ? ' (máx. ' + limites(e) + ')' : ''); }
@@ -436,11 +468,13 @@
     var conflito = !!A.f.semIdade || L.some(function (x, i) { return L.some(function (y, k) { return k > i && (separadas(x.R.e.id, y.R.e.id) || separadas(x.R.e.ps, y.R.e.ps)); }); });
     return conflito ? L : [];
   }
-  function confirmar(e, peso) { return (e.id && e.ps && !pos(peso) ? 'Informe a idade e o peso' : e.id ? 'Informe a idade' : 'Informe o peso') + ' para confirmar se esta é a faixa do paciente.'; }
+  function semDado(q) { return q === 'o peso' ? 'Peso não informado. ' : q === 'a idade' ? 'Idade não confirmada. ' : 'Idade não confirmada e peso não informado. '; }
+  function confirmar(e, peso) { return semDado(e.id && e.ps && !pos(peso) ? 'a idade e o peso' : e.id ? 'a idade' : 'o peso') + (e.id && e.ps && !pos(peso) ? 'Informe a idade e o peso' : e.id ? 'Informe a idade' : 'Informe o peso') + ' para confirmar se esta é a faixa do paciente.'; }
   function pedido(L, peso) {
     var i = L.some(function (x) { return x.R.e.id && !(x.R.e.ps && !pos(peso)); }), p = L.some(function (x) { return x.R.e.ps && !pos(peso) && !x.R.e.id; });
     var d = L.some(function (x) { return x.R.e.id && x.R.e.ps && !pos(peso); });
-    return 'Informe ' + (d || i && p ? 'a idade e o peso' : p ? 'o peso' : 'a idade') + ' para ver a dose. Faixas da fonte:';
+    var q = d || i && p ? 'a idade e o peso' : p ? 'o peso' : 'a idade';
+    return semDado(q) + 'Informe ' + q + ' para ver a dose. Faixas da fonte:';
   }
   function html(r, peso, idade) {
     var A = analisar(r, peso, idade); if (!A) return '';
@@ -470,18 +504,19 @@
       var R = x.R, e = R.e, D = R.dose;
       L.push('', tituloEsquema(e));
       if (x.s === null) L.push(confirmar(e, peso));
+      if (e.lim) { L.push(maiuscula(formula(e)) + ': ' + LIMIAR); return; }
       if (!D.ok) { L.push('Dose da fonte: ' + formula(e)); return; }
       if (D.hora) {
         L.push('Dose: ' + faixa(D.bruto[0], D.bruto[1]) + ' ' + e.u + (e.t === 'min' ? '/min' : '/h'));
         if (R.direto) L.push('Velocidade: ' + faixa(R.direto[0], R.direto[1]) + ' mL/h');
         R.prontos.forEach(function (y) { L.push('Solução a ' + n(y.x.c) + ' ' + y.x.u + '/mL (' + y.x.txt + '): ' + faixa(y.a, y.b) + ' mL/h'); });
-        R.linhas.forEach(function (l) { if (l.m) L.push(l.p.n + (nebula(e) ? ', no nebulizador: ' : e.puro ? ', pura: ' : ', antes de diluir: ') + lerMedida(l.m[0]) + (e.puro ? '/h' : ' por hora')); });
+        R.linhas.forEach(function (l) { if (l.m) L.push(l.p.n + (nebula(e) ? ', volume da apresentação antes de diluir para a nebulização: ' : e.puro ? ', pura: ' : ', antes de diluir: ') + lerMedida(l.m[0]) + (e.puro ? '/h' : ' por hora')); });
       } else {
         if (R.total && (e.fr || e.pt)) L.push(e.tot + ': ' + faixa(R.total[0], R.total[1]) + ' ' + e.u);
         if (R.parte && e.fr) L.push(e.ptr + ': ' + faixa(R.parte[0], R.parte[1]) + ' ' + e.u);
         R.T.forEach(function (t, i) { if (t.parc) return L.push(t.rot + ': ' + faixa(t.d[0], t.d[1]) + ' ' + e.u); L.push((t.dia ? 'Dose total do dia: ' : e.pt ? e.ptr + ': ' : (e.tot || 'Dose') + ': ') + faixa(t.d[0], t.d[1]) + ' ' + (dosavel(e.u) ? base(e.u) : un(t.d[1], e.u)) + (t.dia ? '' : ' ' + porVez(R.T, i))); });
         R.prontos.forEach(function (y) { L.push('Solução a ' + n(y.x.c) + ' ' + y.x.u + '/mL (' + y.x.txt + '): ' + y.m.map(function (m, i) { return lerMedida(m) + (R.T.length > 1 || R.T[i].rot ? ' ' + porVez(R.T, i) : ''); }).join('; ')); });
-        R.linhas.forEach(function (l) { var s = (l.m || []).map(function (m, i) { return m && R.T[i].parc ? R.T[i].rot + ' = ' + lerMedida(m) : m ? lerMedida(m) + (R.T.length > 1 || R.T[i].dia || R.T[i].rot ? ' ' + porVez(R.T, i) : '') : ''; }).filter(Boolean).join('; '), o = (l.m || []).map(function (m) { return m && /jato|inala/.test(m.nome) && m.obs; }).filter(Boolean)[0]; if (s && o) s += ' (' + o + ')'; if (s) L.push((R.prontos.length && /^inj/.test(l.p.k) ? 'Aspirar de ' : '') + l.p.n + (e.puro && /^inj/.test(l.p.k) ? ', pura' : '') + ': ' + s); });
+        R.linhas.forEach(function (l) { var s = (l.m || []).map(function (m, i) { return m && R.T[i].parc ? R.T[i].rot + ' = ' + lerMedida(m) : m ? lerMedida(m) + (R.T.length > 1 || R.T[i].dia || R.T[i].rot ? ' ' + porVez(R.T, i) : '') : ''; }).filter(Boolean).join('; '), o = (l.m || []).map(function (m) { return m && (/jato|inala/.test(m.nome) || l.p.um) && m.obs; }).filter(Boolean)[0]; if (s && o) s += ' (' + o + ')'; if (s) L.push((R.prontos.length && /^inj/.test(l.p.k) ? 'Aspirar de ' : '') + l.p.n + (e.puro && /^inj/.test(l.p.k) ? ', pura' : '') + ': ' + s); });
       }
       if (quandoTexto(e)) L.push('Intervalo: ' + quandoTexto(e));
       if (nebula(e) && D.hora) L.push('Nebulização contínua; não vai na veia.');
