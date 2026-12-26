@@ -220,7 +220,8 @@ footer span{max-width:62ch}
 footer a{flex:none;margin-top:-.7rem}
 /* Quando os 4 botões trocam o design, cada par fundo/texto vem do próprio modelo, para nada ficar ilegível. */
 :root[data-ivac-design] :is(nav a,.source a.caixa,#theme,#menu-toggle){background:var(--ivac-elevado)!important;color:var(--ivac-texto)!important;border-color:var(--ivac-linha)!important}
-:root[data-ivac-design] .mast{border-block-end:0;border-inline-end:1px solid var(--ivac-linha)}
+:root[data-ivac-design] .mast{background:var(--ivac-superficie)!important;color:var(--ivac-texto)!important;border-block-end:0;border-inline-end:4px solid var(--ivac-destaque)}
+:root[data-ivac-design] .mast :is(h1,h1 span,.mark,.mark p,.contagem){color:var(--ivac-texto)!important;opacity:1}
 :root[data-ivac-design] .mast h1{animation:none;translate:none}
 :root[data-ivac-design] .search-box svg{color:var(--ivac-texto)}
 :root[data-ivac-design] .source{color:var(--ivac-texto)}
@@ -231,7 +232,7 @@ footer a{flex:none;margin-top:-.7rem}
   .finder{flex-wrap:wrap}
   .contagem{margin:0}
   .linha{gap:.5rem 1rem}
-  :root[data-ivac-design] .mast{border-inline-end:0;padding-bottom:1rem}
+  :root[data-ivac-design] .mast{border-inline-end:0;border-block-end:4px solid var(--ivac-destaque);padding-bottom:1rem}
 }
 /* Toque: a descrição fica sempre visível, então o cartão ganha altura para a interface do site continuar aparecendo. */
 @media(hover:none),(max-width:58rem){
