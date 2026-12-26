@@ -1,6 +1,6 @@
 :root{color-scheme:light;--ink:#152c37;--muted:#48606b;--accent:#087165;--dark:#09544c;--border:#cbdadf;--surface:#fff;--bg:#f2f7f7;--radius:16px;font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:var(--ink);background:var(--bg);font-size:100%;line-height:1.5}
 *{box-sizing:border-box}body{margin:0}button,input,textarea,select{font:inherit}button,select,summary{cursor:pointer}a{color:var(--dark)}a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid #097b73;outline-offset:3px}a:hover{text-decoration-thickness:2px}
-.wrap{max-width:1240px;margin:auto;padding-inline:clamp(16px,4vw,52px)}.top{background:#102f35;color:#fff}.topinner{display:flex;justify-content:space-between;align-items:center;gap:10px;min-height:68px}.brand{display:flex;align-items:center;gap:10px;font-weight:730;color:#fff;text-decoration:none}.brandmark{display:grid;place-items:center;color:#b7f1e4;background:#20474c;border:1px solid #40636b;border-radius:10px;width:36px;height:36px}.brandmark svg{width:26px;height:26px}.tag{font-size:.82rem;color:#d2e9e8;padding:.28rem .6rem;border:1px solid #46676a;border-radius:6px;text-align:center}
+.wrap{width:100%;max-width:none;margin:auto;padding-inline:clamp(16px,4vw,52px)}.top{background:#102f35;color:#fff}.topinner{display:flex;justify-content:space-between;align-items:center;gap:10px;min-height:68px}.brand{display:flex;align-items:center;gap:10px;font-weight:730;color:#fff;text-decoration:none}.brandmark{display:grid;place-items:center;color:#b7f1e4;background:#20474c;border:1px solid #40636b;border-radius:10px;width:36px;height:36px}.brandmark svg{width:26px;height:26px}.tag{font-size:.82rem;color:#d2e9e8;padding:.28rem .6rem;border:1px solid #46676a;border-radius:6px;text-align:center}
 .hero{padding:36px 0 22px}.eyebrow,.step{font-size:.76rem;letter-spacing:.15em;color:var(--dark);font-weight:750;margin:0 0 6px}.hero h1{font-size:clamp(1.95rem,4vw,3.15rem);line-height:1.08;margin:0;letter-spacing:-.045em}.hero p:last-child{margin:.72rem 0 0;color:var(--muted);font-size:1.05rem}
 .privacy{display:flex;gap:12px;align-items:flex-start;border:1px solid #b9ddd5;border-radius:12px;background:#e9f7f2;padding:13px 16px;color:#184b43;margin-bottom:21px}.privacy p{font-size:.91rem;margin:3px 0 0}.privacy-icon{flex:none;width:27px;height:27px;color:#0a6457}.privacy-icon svg{width:100%;height:100%}
 .desk{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;align-items:start}.card{padding:clamp(15px,2.25vw,26px);background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);box-shadow:0 8px 24px #173e3f08;min-width:0}.cardhead,.fieldhead,.actions{display:flex;justify-content:space-between;gap:10px;align-items:center}.cardhead{margin-bottom:20px}.cardhead h2{font-size:1.35rem;line-height:1.3;margin:3px 0 0;letter-spacing:-.025em}.badge{white-space:nowrap;font-size:.76rem;font-weight:725;border:1px solid #bad9d2;color:#145c52;background:#e8f6f3;padding:4px 8px;border-radius:7px}.fieldhead{margin-top:13px}label{display:block;font-weight:650;font-size:.92rem;margin-bottom:6px}
@@ -21,7 +21,7 @@ select,textarea,input[type="search"]{width:100%;min-width:0;color:var(--ink);bac
   --serif:Georgia,"Times New Roman",serif;--mono:ui-monospace,"SFMono-Regular",Consolas,monospace;
   background:var(--bg)
  }
- .wrap{max-width:1320px;padding-inline:clamp(14px,4vw,58px)}
+ .wrap{width:100%;max-width:none;padding-inline:clamp(14px,4vw,58px)}
  .top{background:#0a0a09;border-bottom:1px solid #393733}
  .topinner{min-height:70px}
  .brand{font:400 clamp(1.1rem,2.15vw,1.42rem)/1.16 var(--serif);color:var(--ink);gap:12px}
@@ -109,3 +109,8 @@ select,textarea,input[type="search"]{width:100%;min-width:0;color:var(--ink);bac
 .model-row select{text-overflow:ellipsis}
 .model-row select:disabled{opacity:.68}
 @media(max-width:520px){.model-row{grid-template-columns:minmax(0,1fr);gap:9px}}
+
+/* Encaixe visual do módulo IVAC: controles em fluxo, sem sobrepor o relatório. */
+.ivac-visual-slot{flex:0 0 auto;display:flex;align-items:center;margin-inline-start:auto}.ivac-visual-slot>ivac-aparencia{position:static!important;inset:auto!important;z-index:auto!important}
+@media(max-width:420px){.topinner{gap:4px}.brand{min-inline-size:0;flex:1}.ivac-visual-slot{margin:0}}
+@media print{.ivac-visual-slot{display:none!important}}

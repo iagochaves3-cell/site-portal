@@ -26,7 +26,7 @@ search.addEventListener('input',refreshModels);
 search.addEventListener('keydown',e=>{if(e.key==='Escape'&&search.value){e.preventDefault();search.value='';refreshModels();}});
 refreshModels();
 for(const f of Report.formats){const o=document.createElement('option');o.value=f.id;o.textContent=f.label;format.append(o);}
-format.value='estruturado';
+format.value='livre';
 const example=['Paciente: Criança Exemplo (caso fictício)','Idade: 6 anos','Data do atendimento: 14/02/2026','Destino: Hospital de Referência (fictício)','Motivo da transferência: necessidade de avaliação hospitalar após atendimento inicial.','História clínica: tosse e febre referidas desde ontem.','Exame físico: alerta, hidratado.','Sinais vitais: FC 105 bpm, FR 24 irpm, SpO₂ 97% em ar ambiente.','Hipóteses: quadro respiratório em investigação.','Evolução: mantém-se alerta em observação.','Conduta: reavaliado pela equipe.','Pendências: avaliação da equipe receptora.'].join('\n');
 function readActive(){return Report.templates.find(t=>t.id===selectedId);}
 function setOptions(){
@@ -56,7 +56,7 @@ el('generate').addEventListener('click',()=>{
  try{
  const t=readActive();const r=Report.formatChronological(src.value,t.id,{format:format.value,includeCid:cid.checked,includeCpf:cpf.checked,includeUnclassified:raw.checked,manual:manual.value});
  out.value=ReportFiles.clean(r.text);current=true;out.disabled=false;rev.disabled=false;rev.checked=false;status('Minuta');buttons();
- const issues=[];if(r.omitted)issues.push('No formato resumido, '+r.omitted+' trecho(s) complementares não foram incluídos.');if(r.undated)issues.push('Os registros sem data explícita aparecem separados, na ordem do texto original.');if(r.missing.length)issues.push('Antes de emitir, confira: '+r.missing.join('; ')+'.');if(r.review&&r.review.length)issues.push('Se pertinente à finalidade e documentado, confira também: '+r.review.join('; ')+'.');if(r.unclassified)issues.push('O trecho não classificado não entrou na minuta. Revise o original ou acrescente o que for necessário.');if(r.kind==='externo'||r.kind==='restrito')issues.push('Confirme quais informações podem ser entregues ao destinatário.');
+ const issues=[],clinical=r.kind==='assistencial';if(r.empty)issues.push('O texto colado não tem trecho que caiba neste tipo de documento. Nada foi acrescentado.');if(r.omitted)issues.push('No formato resumido, '+r.omitted+' trecho(s) complementares não foram incluídos.');if(r.leftOut.length&&!r.empty)issues.push('Ficou fora, por não fazer parte deste modelo: '+r.leftOut.join('; ')+'.');if(r.unclassified)issues.push('Um trecho sem título do texto colado não entrou neste documento.');if(r.hiddenCid)issues.push('O CID informado só entra com a opção marcada.');if(!clinical&&r.formalBlanks.length)issues.push('Campos formais para o médico preencher: '+r.formalBlanks.join('; ')+'.');if(!clinical)issues.push('Confirme quais informações podem ser entregues ao destinatário.');
  msg(issues.length?issues.join(' '):'Minuta organizada. Confira os achados, a finalidade e o destinatário.',issues.length>0);out.focus();
  }catch(e){invalidate(true);msg(e.message,true);src.focus();}
 });
