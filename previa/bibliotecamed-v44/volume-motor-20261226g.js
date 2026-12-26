@@ -1,6 +1,6 @@
 /* Volume por apresentação (24/12/2026).
  * A dose é a massa escrita na fonte; o mL é só a conta dose ÷ concentração.
- * Não cria dose, teto, intervalo ou diluição: tudo vem de volume-dados-20261226f.js.
+ * Não cria dose, teto, intervalo ou diluição: tudo vem de volume-dados-20261226g.js.
  * Alertas avisam e nunca travam; ficam só na tela (data-alerta sai da impressão e da cópia). */
 (function (raiz) {
   'use strict';
@@ -52,6 +52,15 @@
    * (diz “< 5 anos” e “> 5 anos”, por exemplo). Ali o esquema aparece junto do vizinho, com o aviso só na tela: o site não escolhe.
    * e.soRN = esquema da sala de parto ou do recém-nascido que não aparece enquanto a idade não for informada. */
   function meses(idade) { return idade === '' || idade == null ? null : Number(idade); }
+  /* Recém-nascido: cada opção do campo Idade cobre um trecho de dias, em meses (dia × 12 ÷ 365):
+   * 0 = 0 a 28 dias; 0.1 = até 7 dias; 0.5 = 8 a 28 dias. Quando o trecho só cabe em parte na faixa da fonte, a ficha pede os dias de vida. */
+  var RN = {'0':[0, 0.92], '0.1':[0, 0.2295], '0.5':[0.263, 0.92]};
+  function recem(idade) { var i = meses(idade); return i !== null && i < 1 ? RN[String(i)] || [i, i] : null; }
+  function cabeRN(lim, j) {               // 1 o trecho todo cabe, 0 nada cabe, null só uma parte
+    if (!lim) return 1;
+    var a = lim[0] == null ? 0 : lim[0], b = lim[1] == null ? Infinity : lim[1];
+    return j[1] < a || j[0] >= b ? 0 : j[0] >= a && j[1] < b ? 1 : null;
+  }
   function duvida(e, peso, idade, campo) {
     var i = meses(idade);
     return (e.amb || []).filter(function (q) {
@@ -62,8 +71,7 @@
   function serve(e, peso, idade) {
     var i = meses(idade);
     if (e.soRN && i === null) return 0;
-    // a opção "recém-nascido" cobre 0 a 28 dias inteiros
-    var a = cabe(e.id, i, i === 0 ? 0.919 : null), p = cabe(e.ps, pos(peso) ? peso : null);
+    var j = recem(idade), a = j ? cabeRN(e.id, j) : cabe(e.id, i), p = cabe(e.ps, pos(peso) ? peso : null);
     if (a === 0 && duvida(e, peso, idade, 'id').length) a = 1;
     if (p === 0 && duvida(e, peso, idade, 'ps').length) p = 1;
     return a === 0 || p === 0 ? 0 : a === null || p === null ? null : 1;
@@ -299,7 +307,9 @@
   }
   function quandoTexto(e) { return e['int'] || (e.n && e.t !== 'dia' ? faixa(e.n[0], e.n[1]) + (e.n[1] > 1 ? ' vezes ao dia' : ' vez ao dia') : ''); }
   // Esquema de outra fonte para o mesmo fim: o título diz, e por isso sai também na impressão e na cópia.
-  function tituloEsquema(e) { return vias(e.via) + (e.r ? ' · ' + e.r : '') + (e.alt && /não somar/.test(e.tdn || '') ? ' · alternativa, não somar' : ''); }
+  function tituloEsquema(e, marca) { return vias(e.via) + (e.r ? ' · ' + e.r : '') + (marca ? ' · ' + marca : '') + (e.alt && /não somar/.test(e.tdn || '') ? ' · alternativa, não somar' : ''); }
+  // q.m = marca que vai no título (tela, impressão e cópia) quando a fonte não define a idade ou o peso informado.
+  function marca(e, peso, idade) { return duvida(e, peso, idade).map(function (q) { return q.m; }).filter(Boolean)[0] || ''; }
   function nebula(e) { return e.via.indexOf('INAL') >= 0; }
   function kpi(k, v, x, hero) { return '<div class="kpi' + (hero ? ' hero' : '') + '"><span class="k">' + esc(k) + '</span><span class="v">' + esc(v) + '</span><span class="n">' + esc(x) + '</span></div>'; }
   function porVez(T, i) { var t = T[i]; return t.rot ? t.rot : t.dia ? 'por dia' : t.v ? 'por tomada (' + t.v + (t.ate ? ' a ' + t.ate : '') + (t.v === 1 && !t.ate ? ' vez ao dia)' : ' vezes ao dia)') : 'por tomada'; }
@@ -349,6 +359,7 @@
     if (D.semDivisao) A.push('Teto por tomada da fonte: ' + tetoTexto(e.td, '') + '.');
     if (D.sc) A.push('Superfície corporal estimada pelo peso: ' + n(D.sc) + ' m² (fórmula da Planilha Anvisa: (4 × peso + 7) ÷ (peso + 90)).');
     if (e.tdn) A.push(e.tdn);
+    (e.pl || []).forEach(function (x) { A.push(x); });   // o que a planilha-base diz de diferente
     if (e.adapt) A.push('A apresentação injetável é usada por outra via, como a fonte descreve.');
     var min = Infinity;
     R.linhas.forEach(function (l) { (l.m || []).forEach(function (m) { if (m && m.nome === 'mL' && !m.direto) min = Math.min(min, m.a); }); });
@@ -410,10 +421,21 @@
     if (A.compara) P.push('Para comparar: a manutenção para ' + n(peso) + ' kg é de ' + n(A.man) + ' mL/h, e cada alíquota de expansão tem 10 a 20 mL/kg (Catálogo Pediátrico 548, pasta FONTES). São referências, não limites desta dose.');
     return '<div class="warnbox" data-alerta data-volume-alto><strong>Alerta: volume de líquido alto para o peso</strong><ul class="tight">' + P.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul></div>';
   }
+  /* e.im = [idade mínima em meses, onde está]: a planilha-base só traz dose desta via a partir dessa idade.
+   * Só avisa e só na tela: a dose da ficha segue na conta. */
+  function idadeTexto(m) { return m >= 24 ? n(m / 12) + ' anos' : m === 12 ? '1 ano' : m === 1 ? '1 mês' : m < 1 ? Math.round(m * 365 / 12) + ' dias de vida' : n(m) + ' meses'; }
+  function idadeDaFonte(e, idade) {
+    if (!e.im) return '';
+    var i = meses(idade), j = recem(idade), t = 'A planilha-base (pasta FONTES) só traz dose por esta via a partir de ' + idadeTexto(e.im[0]) + ' (' + e.im[1] + ').';
+    if (i === null) return '<p class="muted" data-alerta data-idade-fonte>' + esc(t) + '</p>';
+    if ((j ? j[1] : i) >= e.im[0]) return '';
+    return '<div class="warnbox" data-alerta data-idade-fonte><strong>Alerta: idade abaixo da fonte</strong><p>' + esc(t + ' Para a idade marcada, não achei fonte que confirme esta dose. Confirmar antes de usar.') + '</p></div>';
+  }
   function htmlEsquema(R, estado, peso, idade) {
-    var e = R.e, D = R.dose, h = '<div data-esquema style="border-top:1px solid var(--line);padding-top:12px;margin-top:4px"><h3>' + esc(tituloEsquema(e)) + '</h3>', c = '', inj;
-    if (estado === null) h += '<p class="muted">' + confirmar(e, peso) + '</p>';
+    var e = R.e, D = R.dose, h = '<div data-esquema style="border-top:1px solid var(--line);padding-top:12px;margin-top:4px"><h3>' + esc(tituloEsquema(e, marca(e, peso, idade))) + '</h3>', c = '', inj;
+    if (estado === null) h += '<p class="muted">' + confirmar(e, peso, idade) + '</p>';
     if (e.idn) h += '<p class="muted" data-alerta>' + esc(e.idn) + '</p>';
+    h += idadeDaFonte(e, idade);
     duvida(e, peso, idade).forEach(function (q) { h += '<div class="warnbox" data-alerta data-faixa-no-limite>' + esc(q.t) + '</div>'; });
     if (e.lim) return h + '<div class="note"><strong>' + esc(maiuscula(formula(e))) + '</strong>: ' + LIMIAR + '</div>' + alerta(e.tdn ? [e.tdn] : []) + '</div>';
     if (!D.ok) {
@@ -495,8 +517,11 @@
     return conflito ? L : [];
   }
   function semDado(q) { return q === 'o peso' ? 'Peso não informado. ' : q === 'a idade' ? 'Idade não confirmada. ' : 'Idade não confirmada e peso não informado. '; }
-  function confirmar(e, peso) { return semDado(e.id && e.ps && !pos(peso) ? 'a idade e o peso' : e.id ? 'a idade' : 'o peso') + (e.id && e.ps && !pos(peso) ? 'Informe a idade e o peso' : e.id ? 'Informe a idade' : 'Informe o peso') + ' para confirmar se esta é a faixa do paciente.'; }
-  function pedido(L, peso) {
+  var DIAS = 'Dias de vida não confirmados. ';
+  function porDias(e, idade) { var j = recem(idade); return !!(j && e.id && cabeRN(e.id, j) === null); }
+  function confirmar(e, peso, idade) { return porDias(e, idade) ? DIAS + 'A idade marcada junta mais de uma faixa da fonte. Conferir os dias de vida antes de usar esta.' : semDado(e.id && e.ps && !pos(peso) ? 'a idade e o peso' : e.id ? 'a idade' : 'o peso') + (e.id && e.ps && !pos(peso) ? 'Informe a idade e o peso' : e.id ? 'Informe a idade' : 'Informe o peso') + ' para confirmar se esta é a faixa do paciente.'; }
+  function pedido(L, peso, idade) {
+    if (L.some(function (x) { return porDias(x.R.e, idade); })) return DIAS + 'A dose muda com os dias de vida. ' + (meses(idade) === 0 ? 'Marcar no campo Idade se o bebê tem até 7 dias ou de 8 a 28 dias. ' : '') + 'Faixas da fonte:';
     var i = L.some(function (x) { return x.R.e.id && !(x.R.e.ps && !pos(peso)); }), p = L.some(function (x) { return x.R.e.ps && !pos(peso) && !x.R.e.id; });
     var d = L.some(function (x) { return x.R.e.id && x.R.e.ps && !pos(peso); });
     var q = d || i && p ? 'a idade e o peso' : p ? 'o peso' : 'a idade';
@@ -508,12 +533,12 @@
     if (A.f.falta) h += '<div class="warnbox"><strong>Sem conta automática nesta ficha.</strong> ' + esc(A.f.falta.charAt(0).toUpperCase() + A.f.falta.slice(1)) + '.</div>';
     else if (!A.sim.length) h += '<div class="warnbox"><strong>A fonte desta ficha não traz dose para a idade ou o peso informados.</strong> Veja abaixo as faixas que ela traz.</div>';
     if (A.f.rev) h += '<div class="note" data-alerta><strong>Dose revista</strong><p>' + esc(A.f.rev) + '</p></div>';
-    if (A.f.rn && meses(idade) === 0) h += '<div class="warnbox" data-alerta data-recem-nascido><strong>Recém-nascido</strong><p>' + esc(A.f.rn) + '</p></div>';
+    if (A.f.rn && recem(idade)) h += '<div class="warnbox" data-alerta data-recem-nascido><strong>Recém-nascido</strong><p>' + esc(A.f.rn) + '</p></div>';
     if (A.f.rnSem && meses(idade) === null) h += '<p class="muted" data-alerta data-recem-nascido>' + esc(A.f.rnSem) + '</p>';
     if (A.f.comp) h += '<p class="muted">A dose se refere a: ' + esc(A.f.comp) + '.</p>';
     var pend = pendentes(A);
     A.sim.forEach(function (x) { if (pend.indexOf(x) < 0) h += htmlEsquema(x.R, x.s, peso, idade); });
-    if (pend.length) h += '<div class="note" role="status"><strong>' + esc(pedido(pend, peso)) + '</strong>' + (A.f.semIdade ? '<p>' + esc(A.f.semIdade) + '</p>' : '') + (A.f.semIdadeTela ? '<p data-alerta>' + esc(A.f.semIdadeTela) + '</p>' : '') + '<ul class="tight">' + pend.map(function (x) { return '<li>' + esc(linhaFonte(x.R.e)) + '</li>'; }).join('') + '</ul></div>' +
+    if (pend.length) h += '<div class="note" role="status"><strong>' + esc(pedido(pend, peso, idade)) + '</strong>' + (A.f.semIdade ? '<p>' + esc(A.f.semIdade) + '</p>' : '') + (A.f.semIdadeTela ? '<p data-alerta>' + esc(A.f.semIdadeTela) + '</p>' : '') + '<ul class="tight">' + pend.map(function (x) { return '<li>' + esc(linhaFonte(x.R.e)) + '</li>'; }).join('') + '</ul></div>' +
       '<details data-sem-faixa><summary>Ver a conta de cada faixa mesmo assim</summary>' + pend.map(function (x) { return htmlEsquema(x.R, x.s, peso, idade); }).join('') + '</details>';
     if (A.nao.length) h += '<details' + (A.sim.length ? '' : ' open') + '><summary>Outras faixas da fonte, fora da idade ou do peso informado</summary><ul class="tight">' + A.nao.map(function (e) { return '<li>' + esc(linhaFonte(e)) + '</li>'; }).join('') + '</ul></details>';
     var o = outras(r, A.f);
@@ -526,12 +551,12 @@
     if (!A.f.falta && !A.sim.length) return ['', 'A fonte desta ficha não traz dose para a idade ou o peso informados.'];
     if (A.f.falta) { L.push(A.f.falta.charAt(0).toUpperCase() + A.f.falta.slice(1) + '.'); return L; }
     var pend = pendentes(A);
-    if (pend.length) { L.push('', pedido(pend, peso)); if (A.f.semIdade) L.push(A.f.semIdade); pend.forEach(function (x) { L.push('- ' + linhaFonte(x.R.e)); }); }
+    if (pend.length) { L.push('', pedido(pend, peso, idade)); if (A.f.semIdade) L.push(A.f.semIdade); pend.forEach(function (x) { L.push('- ' + linhaFonte(x.R.e)); }); }
     A.sim.forEach(function (x) {
       if (pend.indexOf(x) >= 0) return;
       var R = x.R, e = R.e, D = R.dose;
-      L.push('', tituloEsquema(e));
-      if (x.s === null) L.push(confirmar(e, peso));
+      L.push('', tituloEsquema(e, marca(e, peso, idade)));
+      if (x.s === null) L.push(confirmar(e, peso, idade));
       if (e.lim) { L.push(maiuscula(formula(e)) + ': ' + LIMIAR); return; }
       if (!D.ok) { L.push('Dose da fonte: ' + formula(e)); return; }
       if (D.hora) {
@@ -577,7 +602,7 @@
     var k = Object.keys(t).sort(function (a, b) { return g(a) - g(b); });
     return k.slice(0, 2).join(' · ');
   }
-  function idadeServe(id, m) { var f = ficha(id); return !!f && f.e.some(function (e) { return e.id && serve({id:e.id, amb:e.amb}, null, m) === 1; }); }
+  function idadeServe(id, m) { var f = ficha(id); return !!f && f.e.some(function (e) { return e.id && serve({id:e.id, amb:e.amb}, null, m) !== 0; }); }
 
   raiz.BIBLIOTECA_VOLUME = {versao:'2026-12-24', dados:DADOS, ficha:ficha, analisar:analisar, resolver:resolver, dose:dose, medir:medir, concentracao:concentracao, conv:conv, superficie:superficie, tempoMinimo:tempoMinimo, volumeAlto:volumeAlto, manutencao:manutencao, pendentes:pendentes, duvida:duvida, serve:serve, dosavel:dosavel, html:html, texto:texto, via:viaFicha, viaPaciente:viaPaciente, resumoLista:resumoLista, etiqueta:etiqueta, idadeServe:idadeServe, formula:formula, n:n};
 })(typeof window !== 'undefined' ? window : globalThis);

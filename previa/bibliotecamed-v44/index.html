@@ -149,7 +149,7 @@ footer p{margin:0 0 6px}
  @media(max-width:370px){main>section:first-of-type .grid{grid-template-columns:minmax(0,1fr)}}
 }
 </style>
-<link rel="stylesheet" href="/ivac-legibilidade-receita.css"><link rel="stylesheet" href="/biblioteca-canva-padrao.css"><link rel="stylesheet" href="/biblioteca-estruturas.css"><script defer src="/biblioteca-estruturas.js"></script><script defer src="/novo-tema.js"></script><script src="/volume-dados-20261226f.js"></script><script src="/volume-motor-20261226f.js"></script><script src="/fontes-20261223.js?v=44"></script><script src="/fontes-residuais-66.js"></script><script src="/fontes-aditivas-20261223.js"></script><script src="/fontes-aditivas-soros-20261223.js"></script><script src="/fontes-aditivas-preparo2-20261223.js"></script><script src="/fontes-aditivas-preparo3-20261223.js"></script><script src="/fontes-aditivas-preparo4-20261223.js"></script><script src="/fontes-aditivas-furosemida-20261223.js"></script><script src="/fontes-aditivas-igiv-20261223.js"></script><script src="/lactulose-posologia.js"></script><style media="screen">body{width:100%;max-width:none}</style><style media="screen">:root[data-ivac-design] body,:root[data-ivac-design] main{max-inline-size:none!important;max-width:none!important}</style></head>
+<link rel="stylesheet" href="/ivac-legibilidade-receita.css"><link rel="stylesheet" href="/biblioteca-canva-padrao.css"><link rel="stylesheet" href="/biblioteca-estruturas.css"><script defer src="/biblioteca-estruturas.js"></script><script defer src="/novo-tema.js"></script><script src="/volume-dados-20261226g.js"></script><script src="/volume-motor-20261226g.js"></script><script src="/fontes-20261223.js?v=44"></script><script src="/fontes-residuais-66.js"></script><script src="/fontes-aditivas-20261223.js"></script><script src="/fontes-aditivas-soros-20261223.js"></script><script src="/fontes-aditivas-preparo2-20261223.js"></script><script src="/fontes-aditivas-preparo3-20261223.js"></script><script src="/fontes-aditivas-preparo4-20261223.js"></script><script src="/fontes-aditivas-furosemida-20261223.js"></script><script src="/fontes-aditivas-igiv-20261223.js"></script><script src="/lactulose-posologia.js"></script><style media="screen">body{width:100%;max-width:none}</style><style media="screen">:root[data-ivac-design] body,:root[data-ivac-design] main{max-inline-size:none!important;max-width:none!important}</style></head>
 <body>
 
 <header>
@@ -171,6 +171,8 @@ footer p{margin:0 0 6px}
       <select id="idade">
         <option value="">— informar —</option>
         <option value="0">Recém-nascido (0–28 dias)</option>
+        <option value="0.1">Recém-nascido, até 7 dias</option>
+        <option value="0.5">Recém-nascido, 8 a 28 dias</option>
         <option value="1">1 mês</option>
         <option value="2">2 meses</option>
         <option value="3">3 meses</option>
@@ -231,7 +233,7 @@ footer p{margin:0 0 6px}
   'use strict';
 
   var CAT = JSON.parse(document.getElementById('dados').textContent);
-  // Volume por apresentação: posologia transcrita da fonte e apresentações do Brasil (volume-motor-20261226f.js).
+  // Volume por apresentação: posologia transcrita da fonte e apresentações do Brasil (volume-motor-20261226g.js).
   // Se o arquivo não carregar, a página volta ao comportamento anterior.
   var VOL = typeof window !== 'undefined' && window.BIBLIOTECA_VOLUME || null;
   function temVolume(r) { return !!(VOL && r && VOL.ficha(r.i)); }
@@ -943,7 +945,7 @@ footer p{margin:0 0 6px}
     var cartoes = [], notas = [];
     var contexto = [];
     if (positivo(peso)) contexto.push('Peso de ' + fmt(peso, 6) + ' kg');
-    if (idade !== '') contexto.push('idade selecionada de ' + (idade === '0' ? '0 a 28 dias' : idade === '1' ? '1 mês' : idade + ' meses'));
+    if (idade !== '') contexto.push('idade selecionada de ' + (idade === '0' ? '0 a 28 dias' : idade === '0.1' ? 'até 7 dias de vida' : idade === '0.5' ? '8 a 28 dias de vida' : idade === '1' ? '1 mês' : idade + ' meses'));
     if (!c.ok) return {cartoes:[],notas:[],contexto:contexto.join(' · '),alerta:c.motivo,reversa:''};
     var u = c.i.base;
     var aviso = 'Conferência aritmética. Não usar como prescrição. Verifique indicação, faixa etária, apresentação, limites e ajustes na fonte.';
