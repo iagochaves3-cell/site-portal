@@ -5,11 +5,11 @@
    Todos os elementos de conteúdo devem ter data-ivac-superficie="opaca".
    Sem :has(), scripts, recursos de internet ou alterações de estrutura. */
 @media screen {
-  html[data-ivac-fundo] { --ivac-fundo-img: none; --ivac-fundo-base:var(--ivac-bg,#e8e8e2); }
+  html[data-ivac-fundo][data-ivac-colecao] { --ivac-fundo-img: none; --ivac-fundo-base:var(--ivac-bg,#e8e8e2); }
   /* Fallback sem pintura decorativa se color-mix não estiver disponível. */
-  html[data-ivac-fundo] body { background-color: var(--ivac-fundo-base); }
+  html[data-ivac-fundo][data-ivac-colecao] body { background-color: var(--ivac-fundo-base); }
   @supports (color:color-mix(in srgb,white,transparent)) {
-    html[data-ivac-fundo] body {
+    html[data-ivac-fundo][data-ivac-colecao] body {
       background-color: var(--ivac-fundo-base);
       background-image: linear-gradient(color-mix(in srgb,var(--ivac-fundo-base) 84%,transparent),color-mix(in srgb,var(--ivac-fundo-base) 84%,transparent)),var(--ivac-fundo-img) !important;
       background-position: center center;
@@ -17,7 +17,7 @@
       background-size: cover;
     }
   }
-  html[data-ivac-fundo] [data-ivac-superficie="opaca"] {
+  html[data-ivac-fundo][data-ivac-colecao] [data-ivac-superficie="opaca"] {
     background-color:var(--ivac-superficie,#fff) !important;
     background-image:none !important;
     color:var(--ivac-texto,#14202b) !important;
@@ -72,4 +72,4 @@
   html[data-ivac-fundo="colagem-vellum"] { --ivac-fundo-img: url("assets/47-colagem-vellum.svg"); }
   html[data-ivac-fundo="pediatria-barquinhos"] { --ivac-fundo-img: url("assets/48-pediatria-barquinhos.svg"); }
 }
-@media print{html[data-ivac-fundo] body{background-image:none!important}}
+@media print{html[data-ivac-fundo][data-ivac-colecao] body{background-image:none!important}}

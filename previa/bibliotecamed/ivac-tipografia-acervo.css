@@ -53,7 +53,7 @@
   html[data-ivac-fundo="pediatria-arco-iris"] { --ivac-tipo-titulo:"Nunito Sans", "Segoe UI", Arial, sans-serif; --ivac-tipo-apoio:"Source Sans Pro", "Segoe UI", Arial, sans-serif; --ivac-tipo-corpo:"Source Sans Pro", "Segoe UI", Arial, sans-serif; }
   html[data-ivac-fundo="colagem-vellum"] { --ivac-tipo-titulo:Lora, Georgia, serif; --ivac-tipo-apoio:Raleway, "Segoe UI", Arial, sans-serif; --ivac-tipo-corpo:"Source Sans Pro", "Segoe UI", Arial, sans-serif; }
   html[data-ivac-fundo="pediatria-barquinhos"] { --ivac-tipo-titulo:"Nunito Sans", "Segoe UI", Arial, sans-serif; --ivac-tipo-apoio:"Source Sans Pro", "Segoe UI", Arial, sans-serif; --ivac-tipo-corpo:"Source Sans Pro", "Segoe UI", Arial, sans-serif; }
-  html[data-ivac-fundo] [data-ivac-tipo="titulo"]{font-family:var(--ivac-tipo-titulo,Georgia,serif)}
-  html[data-ivac-fundo] [data-ivac-tipo="apoio"]{font-family:var(--ivac-tipo-apoio,"Segoe UI",Arial,sans-serif)}
-  html[data-ivac-fundo] [data-ivac-tipo="corpo"]{font-family:var(--ivac-tipo-corpo,"Segoe UI",Arial,sans-serif)}
+  html[data-ivac-fundo][data-ivac-colecao] [data-ivac-tipo="titulo"]{font-family:var(--ivac-tipo-titulo,Georgia,serif)}
+  html[data-ivac-fundo][data-ivac-colecao] [data-ivac-tipo="apoio"]{font-family:var(--ivac-tipo-apoio,"Segoe UI",Arial,sans-serif)}
+  html[data-ivac-fundo][data-ivac-colecao] [data-ivac-tipo="corpo"]{font-family:var(--ivac-tipo-corpo,"Segoe UI",Arial,sans-serif)}
 }
