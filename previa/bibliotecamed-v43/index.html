@@ -600,8 +600,8 @@ footer p{margin:0 0 6px}
     if (r.i === 'parada-adrenalina-im-anafilaxia') return 'Fonte descreve via intramuscular (IM), face anterolateral da coxa; cadastro inalatória divergente. Não utilizar esta ficha para cálculo ou administração.';
     return '';
   }
-  function viaDescrita(r) {
-    if (temVolume(r) && VOL.via(r.i)) return VOL.via(r.i);
+  function viaDescrita(r, peso, idade) {
+    if (temVolume(r) && VOL.via(r.i)) return idade === undefined ? VOL.via(r.i) : VOL.viaPaciente(r, peso, idade);
     var conflito = divergenciaVia(r);
     if (conflito) return 'Via em revisão · ' + conflito;
     var data=typeof window!=='undefined' && window.RECEITA_FONTES_20261223;
@@ -643,6 +643,7 @@ footer p{margin:0 0 6px}
     var p=preparoDocumental(r);if(!p)return '';
     var label=p.status==='documental'?'Preparo/diluição — referência da ficha':'Preparo/diluição — conferir fonte';
     var note=p.status==='documental'?'Texto documental da indicação, sem novo cálculo ou validação automática. ':'';
+    if(temVolume(r)&&/^EV\b/i.test(p.text)&&/\(IV\)/.test(VOL.via(r.i))&&!/\(IV\)/.test(viaDescrita(r,num($('peso')),$('idade').value)))note+='Vale só para a via intravenosa, que a ficha não indica para este peso e idade: ';
     return '<div class="note" data-preparo-status="'+esc(p.status)+'"><strong>'+esc(label)+'</strong><p>'+esc(note+p.text)+'</p><small>'+esc(p.source || ((r.fa||'Fonte de origem')+(r.fl?' · '+r.fl:'')))+'</small></div>';
   }
   // Complemento documental por ID nativo: jamais retorna opções de cálculo.
@@ -1093,7 +1094,7 @@ footer p{margin:0 0 6px}
     var h = '';
 
     h += '<h3>' + esc(r.pa) + ': ' + esc(r.di) + (r.np ? ' <span class="muted" style="font-weight:400;font-size:14px">· ' + esc(r.np) + '</span>' : '') + '</h3>';
-    h += '<p class="sub" style="margin-bottom:12px"><strong>' + esc(viaDescrita(r)) + '</strong>' + (r.ci ? ' <span class="muted">(CID ' + esc(r.ci) + ')</span>' : '') + '</p>';
+    h += '<p class="sub" style="margin-bottom:12px"><strong>' + esc(viaDescrita(r, peso, $('idade').value)) + '</strong>' + (r.ci ? ' <span class="muted">(CID ' + esc(r.ci) + ')</span>' : '') + '</p>';
 
     if (m.contexto) h += '<p class="sub">' + esc(m.contexto) + '</p>';
     var vol = temVolume(r) && !lactuloseConst(r) ? volumeDaFicha(r, peso, $('idade').value) : '';
@@ -1128,7 +1129,7 @@ footer p{margin:0 0 6px}
     linha('Teto por tomada', naoEstab(r.tt) ? null : medida(r.tt) + ' ' + esc(r.tu || ''));
     linha('Teto por dia', naoEstab(r.dt) ? null : medida(r.dt) + ' ' + esc(r.dnu || ''));
     }
-    linha('Via', esc(viaDescrita(r)));
+    linha('Via', esc(viaDescrita(r, peso, $('idade').value)));
     if (vol || !bloqueioPrometazinaIM(r)) {
       if (!vol) linha('Forma', r.fo ? esc(r.fo) : null);
       linha('Apresentação', r.ap ? esc(r.ap) : null);
@@ -1216,7 +1217,7 @@ footer p{margin:0 0 6px}
     if(lactuloseConst(r)){var x=lactuloseCalculo(r,num($('peso')),$('idade').value,lactuloseEscolha,lactuloseFracoes);if(!x)return 'RECEITA PED · CONSULTA · Lactulose. Escolha explicitamente o esquema por idade ou por peso. Nenhuma prescrição emitida.';return 'RECEITA PED · CONFERÊNCIA ARITMÉTICA · Lactulose\nConstipação intestinal funcional\n'+lactuloseTexto(x)+'\nFonte: '+window.ReceitaLactulose.fontes[lactuloseEscolha].nome+' — '+window.ReceitaLactulose.fontes[lactuloseEscolha].local+'\nManutenção individualizada, reavaliar resposta e contraindicações. Não é prescrição.';}
     if (temVolume(r)) {
       var idv = $('idade').value, pv = num($('peso')), ctx = lerCalculo(r).m.contexto;
-      return ['RECEITA PED · CONSULTA · ' + r.pa, 'Indicação · ' + r.di + (r.ci ? ' · CID ' + r.ci : ''), 'Via · ' + viaDescrita(r)]
+      return ['RECEITA PED · CONSULTA · ' + r.pa, 'Indicação · ' + r.di + (r.ci ? ' · CID ' + r.ci : ''), 'Via · ' + viaDescrita(r, pv, idv)]
         .concat(ctx ? [ctx] : [], contraindicadaNaIdade(r, idv) ? ['Contraindicada para menores de 2 anos.'] : VOL.texto(r, pv, idv),
           ['', 'Fonte · ' + (r.fa || '—') + (r.rd ? ' (' + r.rd + ')' : ''), 'Ficha · ' + r.i]).join('\n');
     }

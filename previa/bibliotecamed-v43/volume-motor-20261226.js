@@ -387,6 +387,12 @@
     f.e.forEach(function (e) { e.via.forEach(function (x) { if (v.indexOf(x) < 0) v.push(x); }); });
     return v.length ? vias(v) : '';
   }
+  /* Só as vias dos esquemas que valem para este peso e esta idade; sem esquema para eles, as vias da ficha. */
+  function viaPaciente(r, peso, idade) {
+    var A = analisar(r, peso, idade), v = [];
+    if (A) A.sim.forEach(function (x) { x.R.e.via.forEach(function (y) { if (v.indexOf(y) < 0) v.push(y); }); });
+    return v.length ? vias(v) : viaFicha(r.i);
+  }
   function resumoLista(id) {
     var f = ficha(id); if (!f) return '';
     if (!f.e.length) return 'sem conta automática, ver ficha';
@@ -402,5 +408,5 @@
   }
   function idadeServe(id, meses) { var f = ficha(id); return !!f && f.e.some(function (e) { return e.id && serve({id:e.id}, null, meses) === 1; }); }
 
-  raiz.BIBLIOTECA_VOLUME = {versao:'2026-12-24', dados:DADOS, ficha:ficha, analisar:analisar, resolver:resolver, dose:dose, medir:medir, concentracao:concentracao, conv:conv, superficie:superficie, serve:serve, dosavel:dosavel, html:html, texto:texto, via:viaFicha, resumoLista:resumoLista, etiqueta:etiqueta, idadeServe:idadeServe, formula:formula, n:n};
+  raiz.BIBLIOTECA_VOLUME = {versao:'2026-12-24', dados:DADOS, ficha:ficha, analisar:analisar, resolver:resolver, dose:dose, medir:medir, concentracao:concentracao, conv:conv, superficie:superficie, serve:serve, dosavel:dosavel, html:html, texto:texto, via:viaFicha, viaPaciente:viaPaciente, resumoLista:resumoLista, etiqueta:etiqueta, idadeServe:idadeServe, formula:formula, n:n};
 })(typeof window !== 'undefined' ? window : globalThis);
