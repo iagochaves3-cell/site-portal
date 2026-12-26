@@ -1,0 +1,15 @@
+export const reviewLabel="Consultei a referência aplicável para este exame.";
+export const reviewRequired="Consulte a referência aplicável e confirme a revisão antes de gerar o laudo.";
+export const reviewRule="Antes de cada laudo, consulte as fontes aplicáveis do acervo ECG (Google Drive e Biblioteca ChatGPT, conforme seu acesso) e confira na web a publicação original adequada à idade e ao contexto. Diretrizes têm prioridade sobre apostilas, atlas e compilações.";
+export const reviewAvailability="O acervo é privado. Use as fontes abertas abaixo se não tiver acesso às pastas. O site não abre as bibliotecas, não faz pesquisas na web e não executa plugins automaticamente. O roteiro Laudar ECG já está integrado nesta aba. A revisão segue no navegador, sem enviar o exame a serviços externos.";
+export const sources=Object.freeze([
+ Object.freeze({id:"rch",kind:"Diretriz",label:"RCH Melbourne — interpretação de ECG pediátrico",url:"https://www.rch.org.au/clinicalguide/guideline_index/Basic_Paediatric_ECG_interpretation/",scope:"Revisão pediátrica por idade, técnica e contexto."}),
+ Object.freeze({id:"sbc",kind:"Diretriz",label:"SBC — análise e emissão de laudos eletrocardiográficos",url:"https://abccardiol.org/article/diretriz-da-sociedade-brasileira-de-cardiologia-sobre-a-analise-e-emissao-de-laudos-eletrocardiograficos-2022/",scope:"Diretriz brasileira e seção específica de ECG pediátrico."}),
+ Object.freeze({id:"esc-qt",kind:"Referência técnica",label:"ESC — como medir o intervalo QT",url:"https://www.escardio.org/communities/councils/genomics/scientific-documents-and-publications/cardiogenomics-insights/volume-9/how-to-measure-the-qt-interval/",scope:"Conferência do método de medida e de correção."}),
+ Object.freeze({id:"qt-neonatal",kind:"Estudo primário",label:"Copenhagen Baby Heart Study — QT nas primeiras quatro semanas",url:"https://pubmed.ncbi.nlm.nih.gov/32940668/",scope:"Aplicar apenas à população e ao método estudados."}),
+ Object.freeze({id:"vitals",kind:"Consulta de contexto",label:"RCH Melbourne — variáveis fisiológicas",url:"https://www.rch.org.au/clinicalguide/guideline_index/normal_ranges_for_physiological_variables/",scope:"Sinais vitais em crianças doentes; não são limites de normalidade do ECG."}),
+ Object.freeze({id:"litfl",kind:"Apoio didático",label:"LITFL — ECG pediátrico passo a passo",url:"https://litfl.com/paediatric-ecg-stepwise-approach/",scope:"Apoio à leitura; não substitui a diretriz."}),
+ Object.freeze({id:"litfl-acervo",kind:"Apoio didático",label:"LITFL — biblioteca original de ECG",url:"https://litfl.com/ecg-library/basics/",scope:"Originais para conferir temas da compilação."}),
+ Object.freeze({id:"elias",kind:"Revisão complementar",label:"Elias e Bosisio — aplicações do ECG na criança",url:"https://docs.bvsalud.org/biblioref/2021/08/428750/aplicacoes-clinicas-do-eletrocardiograma-na-crianca.pdf",scope:"Revisão histórica; não substitui a diretriz vigente."}),
+]);
+export function reviewedReferences(value){return value===true;}
