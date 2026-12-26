@@ -189,6 +189,8 @@ const handoffIds=new Set(['transferencia','transferencia-interna','referencia-ho
 function relevantSections(t){
  const out=new Set(t.sections);
  if(t.kind==='restrito'||t.kind==='coletivo')return out;
+ // A história da moléstia informada entra em todo relatório assistencial, em qualquer formato.
+ if(t.kind==='assistencial')for(const k of ['history','complaint'])out.add(k);
  const extend=(ifAny,more)=>{if(ifAny.some(k=>out.has(k)))for(const k of more)out.add(k);};
  extend(['history','complaint'],['chiefSource','onset','baseline','negatives']);
  extend(['history','exam','vitals'],['weight']);
@@ -565,7 +567,7 @@ function formatChronological(raw,id,options={}){
  const essential=new Set([...t.required,...detailedKeys,'weight','systems','neuro','injury','consent','author','origin','regulation','transport','resource','findingLocal','companion','equipment','alternatives','goals','oncology','reason','destination','encounter','admission','examDate','discharge','dx','course','treatment','support','instructions','follow','pending','alarms','function','prognosis','authorized','cid','allergies','background','vitals','meds','history','exam','manual','sourceNote','procedure','findings','labs','urgency','response','medicationsGiven','examReport','logistics']);
  let omitted=0;
  const presented=attributable.filter(e=>{
-  const keep=mode!=='resumido'||essential.has(e.key);
+  const keep=mode!=='resumido'||essential.has(e.key)||(clinicalReport&&e.key==='complaint');
   if(!keep)omitted++;return keep;
  });
  const compare=(a,b)=>a.stamp.dayKey.localeCompare(b.stamp.dayKey)||(a.stamp.time===null)-(b.stamp.time===null)||(a.stamp.time||'').localeCompare(b.stamp.time||'')||a.index-b.index;
@@ -577,7 +579,8 @@ function formatChronological(raw,id,options={}){
  const labelDate=s=>s.display+(s.time?' às '+s.time:'');
  const groups=[];
  for(const e of dated){const stamp=labelDate(e.stamp);if(groups.at(-1)?.label===stamp)groups.at(-1).rows.push(e);else groups.push({label:stamp,rows:[e]});}
- if(nondated.length)groups.push({label:'Registros sem data explícita',rows:nondated,undated:true});
+ // Assistencial: a falta de data não vira texto. Só separa quando há registros datados antes, para não herdarem a data deles.
+ if(nondated.length)groups.push({label:!clinicalReport?'Registros sem data explícita':dated.length?'Demais registros':'',rows:nondated,undated:true});
  if(letter&&(presented.length||who('patient')||who('age')||who('birth')))parts.push(...transferLetter(presented.map(e=>sexOf(raw)&&e.key==='sourceNote'&&sexLine.test(e.text)?{...e,text:e.text.split('\n').filter(l=>!sexLine.test(l)).join('\n').trim()}:e).filter(e=>e.text),raw,{sex:sexOf(raw),patient:who('patient')?.replace(/[.;,]+$/,''),age:who('age')?.replace(/[.;,]+$/,''),birth:who('birth')?.replace(/[.;,]+$/,''),cpf:options.includeCpf&&/[0-9]/.test(who('cpf')||'')?who('cpf').replace(/[^0-9.\- ]/g,'').trim():''}));
  else for(const g of groups){
   const attribution=!internal||clinicalReport?'':g.undated
@@ -605,8 +608,8 @@ function formatChronological(raw,id,options={}){
    for(const row of rows){const k=theme(row.key),line=textLine(row);if(paragraphs.length&&(!k||paragraphs.at(-1).k===k))paragraphs.at(-1).text+=' '+line;else paragraphs.push({k,text:line});}
    parts.push(lead+paragraphs.map(p=>p.text).join('\n\n'));
   }
-  else if(mode==='topicos')parts.push(g.rows.map(e=>'• '+(g.undated?'Sem data explícita':g.label)+' | '+topicLabel(e.key)+': '+e.text.replace(/\s*\n\s*/g,' ')).join('\n')+(attribution?'\n'+attribution:''));
-  else parts.push(g.label+'\n'+g.rows.map(e=>topicLabel(e.key)+':\n'+e.text).join('\n\n')+(attribution?'\n\n'+attribution:''));
+  else if(mode==='topicos')parts.push(g.rows.map(e=>'• '+(!g.undated?g.label+' | ':clinicalReport?'':'Sem data explícita | ')+topicLabel(e.key)+': '+e.text.replace(/\s*\n\s*/g,' ')).join('\n')+(attribution?'\n'+attribution:''));
+  else parts.push((g.label?g.label+'\n':'')+g.rows.map(e=>topicLabel(e.key)+':\n'+e.text).join('\n\n')+(attribution?'\n\n'+attribution:''));
  }
  const documentedValue=e=>e.text.split('\n').some(l=>{
   const colon=l.indexOf(':');
