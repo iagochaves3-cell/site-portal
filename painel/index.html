@@ -195,7 +195,9 @@ footer a:hover{text-decoration:underline}
 .mark h1{font-size:2.95rem;line-height:.96}
 .mark p{max-width:24ch}
 .painting{background:#393329 center top/cover no-repeat}
-[data-project]{border:0}
+[data-project]{border:0;background:#12100c}
+/* Faixa mais escura que a da referência: aqui o fundo é tela com texto, não pintura. */
+.caption{background:linear-gradient(transparent,rgba(12,10,6,.86) 78px,rgba(12,10,6,.95))}
 .kick{display:none}
 .caption h3,.caption p{color:#fff}
 .caption .o{padding-top:.35rem;font-size:.8125rem;opacity:.86}
@@ -230,6 +232,11 @@ footer a{flex:none;margin-top:-.7rem}
   .contagem{margin:0}
   .linha{gap:.5rem 1rem}
   :root[data-ivac-design] .mast{border-inline-end:0;padding-bottom:1rem}
+}
+/* Toque: a descrição fica sempre visível, então o cartão ganha altura para a interface do site continuar aparecendo. */
+@media(hover:none),(max-width:58rem){
+  [data-project]::before{aspect-ratio:1/1}
+  .painting{background-size:100% auto}
 }
 @media(max-width:42rem){
   .linha{margin-top:.6rem;padding-left:.85rem;min-height:44px}
