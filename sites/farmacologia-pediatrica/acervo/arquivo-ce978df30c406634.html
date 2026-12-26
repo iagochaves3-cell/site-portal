@@ -7,7 +7,38 @@
     <title>Compêndio Pediátrico WB — cálculos</title>
     <link rel="stylesheet" href="styles.css">
     <script type="module" src="src/app.mjs"></script>
-  </head>
+  <script id="virgula-decimal-20261226">
+/* Campo numérico aceita vírgula ou ponto (12,5 nunca vira 125). Não altera nenhuma conta. 26/12/2026 */
+(function () {
+  'use strict';
+  var P = HTMLInputElement.prototype, poe = Object.getOwnPropertyDescriptor(P, 'value').set, bom = new WeakMap();
+  function limites(el) {
+    var n = el.value === '' ? NaN : Number(el.value), a = el.getAttribute('min'), b = el.getAttribute('max'), m = '';
+    if (isFinite(n) && a !== null && a !== '' && n < Number(a)) { m = 'O valor mínimo é ' + a.replace('.', ',') + '.'; }
+    if (isFinite(n) && b !== null && b !== '' && n > Number(b)) { m = 'O valor máximo é ' + b.replace('.', ',') + '.'; }
+    el.setCustomValidity(m);
+  }
+  function troca(e) {
+    var el = e.target;
+    if (!(el instanceof HTMLInputElement) || el.type !== 'number') { return; }
+    var v = el.value;
+    el.type = 'text'; el.inputMode = 'decimal'; el.autocomplete = 'off';
+    if (el.value !== v) { poe.call(el, v); }
+    bom.set(el, v);
+  }
+  window.addEventListener('pointerdown', troca, true);
+  window.addEventListener('focusin', troca, true);
+  window.addEventListener('input', function (e) {
+    var el = e.target;
+    if (!(el instanceof HTMLInputElement) || !bom.has(el)) { return; }
+    var v = el.value, t = v.trim().replace(',', '.'), c = el.selectionStart;
+    if (!/^-?\d*\.?\d*$/.test(t)) { t = bom.get(el); c = t.length; }
+    if (t !== v) { poe.call(el, t); try { el.setSelectionRange(c, c); } catch (x) {} }
+    bom.set(el, t); limites(el);
+  }, true);
+})();
+</script>
+</head>
   <body>
     <header class="site-header">
       <p class="eyebrow">Compêndio Pediátrico WB</p>
