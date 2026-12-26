@@ -606,7 +606,7 @@ a.btn-m { display: inline-flex; align-items: center; text-decoration: none; colo
 </div>
 <div class="pac-edit" id="pacEdit">
 <div class="topbar-grid">
-<div><label for="peso">Peso (kg)</label><input id="peso" type="number" inputmode="decimal" step="0.1" min="0.4" max="250" value="18" aria-describedby="pesoHlp"></div>
+<div><label for="peso">Peso (kg)</label><input id="peso" type="text" inputmode="decimal" autocomplete="off" step="0.1" min="0.4" max="250" value="18" aria-describedby="pesoHlp"></div>
 <div><label for="idade">Idade</label><input id="idade" type="text" value="4 anos" placeholder="4 anos, 18 meses, 20 dias" autocomplete="off" aria-describedby="pacIdade"></div>
 <div><label for="sexo">Sexo</label><select id="sexo"><option value="M">Masculino</option><option value="F">Feminino</option></select></div>
 <div class="fita-campo"><span class="rotulo" id="fitaLbl">Peso rápido, com a cor da faixa na fita de emergência</span><div class="fita" id="wBtns" role="group" aria-labelledby="fitaLbl"></div></div>
@@ -1048,7 +1048,7 @@ a.btn-m { display: inline-flex; align-items: center; text-decoration: none; colo
 <p class="helper">Escolha o fármaco, a dose e o volume final da solução padrão.</p>
 <div class="grid">
 <div class="field"><label for="dvDrug">Fármaco</label><select id="dvDrug"></select></div>
-<div class="field"><label for="dvDose" id="dvDoseLbl">Dose</label><input id="dvDose" type="number" inputmode="decimal" step="any" min="0" value="0.1"><div class="hlp" id="dvDoseHlp">—</div></div>
+<div class="field"><label for="dvDose" id="dvDoseLbl">Dose</label><input id="dvDose" type="text" inputmode="decimal" autocomplete="off" step="any" min="0" value="0,1"><div class="hlp" id="dvDoseHlp">—</div></div>
 <div class="field"><label for="dvVol">Volume final</label><select id="dvVol"><option value="50">50 mL</option><option value="100">100 mL</option></select></div>
 </div>
 <div class="hero-result"><div class="lbl">Vazão</div><div class="val resultado-calculado" id="dvOut">—</div><div class="cap" id="dvCap">—</div></div>
@@ -1129,8 +1129,8 @@ a.btn-m { display: inline-flex; align-items: center; text-decoration: none; colo
 </div>
 <div class="panel"><h3>Receita de soro em SG 5% 500 mL</h3><p class="helper">Informe os mEq a adicionar; a concentração final já considera o volume acrescentado.</p>
 <div class="grid" style="margin-bottom:6px">
-<div class="field"><label for="soNa">NaCl 20% a adicionar (mEq)</label><input id="soNa" type="number" inputmode="decimal" step="1" min="0" value="68"><div class="hlp">NaCl 20% = 3,4 mEq/mL</div></div>
-<div class="field"><label for="soK">KCl 19,1% a adicionar (mEq)</label><input id="soK" type="number" inputmode="decimal" step="1" min="0" value="13"><div class="hlp">KCl 19,1% = 2,56 mEq/mL; KCl 10% = 1,34 mEq/mL</div></div>
+<div class="field"><label for="soNa">NaCl 20% a adicionar (mEq)</label><input id="soNa" type="text" inputmode="decimal" autocomplete="off" step="1" min="0" value="68"><div class="hlp">NaCl 20% = 3,4 mEq/mL</div></div>
+<div class="field"><label for="soK">KCl 19,1% a adicionar (mEq)</label><input id="soK" type="text" inputmode="decimal" autocomplete="off" step="1" min="0" value="13"><div class="hlp">KCl 19,1% = 2,56 mEq/mL; KCl 10% = 1,34 mEq/mL</div></div>
 </div>
 <div class="kv"><span>Volume de NaCl 20% e de KCl 19,1%</span><span id="soVol" class="calc">—</span></div>
 <div class="kv"><span>Sódio final</span><span id="soNaF" class="calc">—</span></div>
@@ -1157,12 +1157,12 @@ a.btn-m { display: inline-flex; align-items: center; text-decoration: none; colo
 <div class="panel"><h3>Plano gradual: manutenção, déficit e perdas</h3><p class="helper">Taxa = manutenção + déficit ÷ prazo + perdas ÷ janela − outros aportes (RCH e NICE). Choque, recém-nascido, cetoacidose, desnutrição grave, queimadura e disnatremia seguem protocolo próprio.</p>
 <div class="grid3">
 <div class="field"><label for="pgDef">Déficit estimado</label><select id="pgDef"><option value="0">Sem déficit</option><option value="3">3% do peso</option><option value="5" selected>5% do peso</option><option value="7">7% do peso</option><option value="10">10% do peso</option></select></div>
-<div class="field"><label for="pgAnt">Peso antes da doença (kg), se conhecido</label><input id="pgAnt" type="number" inputmode="decimal" step="0.1" min="0.5" max="260" placeholder="Opcional"></div>
+<div class="field"><label for="pgAnt">Peso antes da doença (kg), se conhecido</label><input id="pgAnt" type="text" inputmode="decimal" autocomplete="off" step="0.1" min="0.5" max="260" placeholder="Opcional"></div>
 <div class="field"><label for="pgFrac">Manutenção</label><select id="pgFrac"><option value="100" selected>100% (Holliday-Segar)</option><option value="67">2/3, se risco de ADH</option></select></div>
 <div class="field"><label for="pgT">Prazo do déficit</label><select id="pgT"><option value="24" selected>24 h</option><option value="48">48 h (hipernatremia)</option></select></div>
-<div class="field"><label for="pgPerdas">Perdas medidas a repor (mL)</label><input id="pgPerdas" type="number" inputmode="decimal" step="1" min="0" value="0"></div>
+<div class="field"><label for="pgPerdas">Perdas medidas a repor (mL)</label><input id="pgPerdas" type="text" inputmode="decimal" autocomplete="off" step="1" min="0" value="0"></div>
 <div class="field"><label for="pgJan">Repor as perdas em</label><select id="pgJan"><option value="1">1 h</option><option value="4" selected>4 h</option></select></div>
-<div class="field"><label for="pgOutros">Outros aportes contínuos (mL/h)</label><input id="pgOutros" type="number" inputmode="decimal" step="0.1" min="0" value="0"></div>
+<div class="field"><label for="pgOutros">Outros aportes contínuos (mL/h)</label><input id="pgOutros" type="text" inputmode="decimal" autocomplete="off" step="0.1" min="0" value="0"></div>
 <div class="field"><label for="pgGli">Glicose na solução de manutenção e déficit</label><select id="pgGli"><option value="50" selected>Glicose 5%</option><option value="100">Glicose 10%</option><option value="0">Sem glicose</option></select></div>
 </div>
 <label class="marca-check"><input type="checkbox" id="pgRch" checked> Limitar o déficit a 5% do peso nas primeiras 24 h (RCH)</label>
@@ -1200,8 +1200,8 @@ a.btn-m { display: inline-flex; align-items: center; text-decoration: none; colo
 </div>
 <div class="panel"><h3>Déficit de sódio</h3><p class="helper">Déficit = fração de água × peso × (sódio alvo − sódio atual).</p>
 <div class="grid" style="margin-bottom:6px">
-<div class="field"><label for="coNa">Sódio atual (mEq/L)</label><input id="coNa" type="number" inputmode="decimal" step="1" value="122"></div>
-<div class="field"><label for="coNaAlvo">Sódio alvo (mEq/L)</label><input id="coNaAlvo" type="number" inputmode="decimal" step="1" value="130"></div>
+<div class="field"><label for="coNa">Sódio atual (mEq/L)</label><input id="coNa" type="text" inputmode="decimal" autocomplete="off" step="1" value="122"></div>
+<div class="field"><label for="coNaAlvo">Sódio alvo (mEq/L)</label><input id="coNaAlvo" type="text" inputmode="decimal" autocomplete="off" step="1" value="130"></div>
 </div>
 <div class="kv"><span>Déficit total</span><span id="coDef" class="calc resultado-calculado">—</span></div>
 <div class="kv"><span>Volume de NaCl 3% para esse déficit</span><span id="coVol3" class="calc resultado-calculado">—</span></div>
@@ -1218,7 +1218,7 @@ a.btn-m { display: inline-flex; align-items: center; text-decoration: none; colo
 <!-- ============ 17. VENTILAÇÃO INVASIVA ============ -->
 <section class="tab" id="t-vm" data-title="ventilação mecânica invasiva volume corrente peso predito PEEP SARA SDRA driving pressure PALICC prona ECMO asma bronquiolite parâmetros iniciais" data-copiar="Copiar parâmetros">
 <div class="hero-head"><div><h1>Ventilação mecânica invasiva</h1><p class="sub">Parâmetros iniciais pela faixa etária, peso para o volume corrente, ajustes por doença e proteção pulmonar.</p></div></div>
-<div class="panel"><div class="field" style="max-width:260px;margin:0"><label for="vmAlt">Altura (cm), para o peso predito do adolescente e do adulto</label><input id="vmAlt" type="number" inputmode="decimal" step="1" min="100" max="230" placeholder="Ex.: 170"></div></div>
+<div class="panel"><div class="field" style="max-width:260px;margin:0"><label for="vmAlt">Altura (cm), para o peso predito do adolescente e do adulto</label><input id="vmAlt" type="text" inputmode="decimal" autocomplete="off" step="1" min="100" max="230" placeholder="Ex.: 170"></div></div>
 <div class="grid">
 <div class="hero-result"><div class="lbl">Peso para calcular o volume corrente</div><div class="val resultado-calculado" id="vmPeso">—</div><div class="cap" id="vmPesoCap">—</div></div>
 <div class="hero-result"><div class="lbl">Volume corrente a 6 mL/kg</div><div class="val resultado-calculado" id="vmVt">—</div><div class="cap" id="vmVtCap">—</div></div>
@@ -1386,10 +1386,10 @@ a.btn-m { display: inline-flex; align-items: center; text-decoration: none; colo
 </ol></div>
 <div class="panel"><h3>Calculadora de gasometria</h3>
 <div class="grid" style="margin-bottom:6px">
-<div class="field"><label for="gaNa">Na⁺ (mEq/L)</label><input id="gaNa" type="number" inputmode="decimal" step="any" value="138"></div>
-<div class="field"><label for="gaCl">Cl⁻ (mEq/L)</label><input id="gaCl" type="number" inputmode="decimal" step="any" value="102"></div>
-<div class="field"><label for="gaHco">HCO₃⁻ (mEq/L)</label><input id="gaHco" type="number" inputmode="decimal" step="any" value="16"></div>
-<div class="field"><label for="gaGlic">Glicose (mg/dL)</label><input id="gaGlic" type="number" inputmode="decimal" step="any" value="320"></div>
+<div class="field"><label for="gaNa">Na⁺ (mEq/L)</label><input id="gaNa" type="text" inputmode="decimal" autocomplete="off" step="any" value="138"></div>
+<div class="field"><label for="gaCl">Cl⁻ (mEq/L)</label><input id="gaCl" type="text" inputmode="decimal" autocomplete="off" step="any" value="102"></div>
+<div class="field"><label for="gaHco">HCO₃⁻ (mEq/L)</label><input id="gaHco" type="text" inputmode="decimal" autocomplete="off" step="any" value="16"></div>
+<div class="field"><label for="gaGlic">Glicose (mg/dL)</label><input id="gaGlic" type="text" inputmode="decimal" autocomplete="off" step="any" value="320"></div>
 </div>
 <div class="kv"><span>Ânion gap</span><span id="gaAG" class="calc">—</span></div>
 <div class="kv"><span>Delta-delta</span><span id="gaDD" class="calc">—</span></div>
@@ -3612,7 +3612,7 @@ function semAcento(s) {
   s = String(s).toLowerCase();
   return s.normalize ? s.normalize("NFD").replace(/[̀-ͯ]/g, "") : s;
 }
-function valorDe(id) { var v = parseFloat(String($(id).value).replace(",", ".")); return v; }
+function valorDe(id) { var t = String($(id).value).replace(/^\s+|\s+$/g, ""); return /^[+-]?(\d+([.,]\d*)?|[.,]\d+)$/.test(t) ? parseFloat(t.replace(",", ".")) : NaN; }
 var toastT;
 function toast(msg) {
   var t = $("toast"); t.textContent = msg; mostra(t, true);
@@ -4032,7 +4032,7 @@ function infSel() {
 }
 function aoTrocarFarmaco() {
   var inf = infSel();
-  $("dvDose").value = !inf || infusaoEmConsulta(inf) || inf.n === "Propofol" ? "" : String(inf.f[0]);
+  $("dvDose").value = !inf || infusaoEmConsulta(inf) || inf.n === "Propofol" ? "" : String(inf.f[0]).replace(".", ",");
   cDil();
 }
 function cDil() {
@@ -4613,7 +4613,7 @@ function editou() {
 }
 function pesoRapido(kg) {
   P.idadeConfirmada = false;
-  $("peso").value = String(kg);
+  $("peso").value = String(kg).replace(".", ",");
   var antes = $("idade").value, id = parseIdade(antes), tmp = { peso: kg, idade: id.anos, idadeOk: id.ok, sexo: $("sexo").value };
   if (P.exemplo || !id.ok || incoerencia(tmp)) {
     var tip = idadeTipica(kg);
@@ -4780,7 +4780,7 @@ function montar() {
     h += '<option value="' + i + '">' + esc(INFUSOES[i].n + (infusaoEmConsulta(INFUSOES[i]) ? " (somente consulta)" : "")) + "</option>";
   }
   setH("dvDrug", h + "</optgroup>");
-  $("dvDose").value = String(INFUSOES[0].f[0]);
+  $("dvDose").value = String(INFUSOES[0].f[0]).replace(".", ",");
   h = "";
   for (i = 0; i < SIND_ORDEM.length; i++) h += '<option value="' + SIND_ORDEM[i] + '">' + esc(SINDROMES[SIND_ORDEM[i]].t) + "</option>";
   setH("atbSind", h);
