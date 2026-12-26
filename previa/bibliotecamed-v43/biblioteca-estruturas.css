@@ -1,0 +1,543 @@
+/* Biblioteca editorial profissional — 30 referências públicas selecionadas.
+   Somente aparência. Os três painéis existentes, campos, textos, cálculos e impressão permanecem intactos.
+   Arte própria original: nenhuma fotografia/imagem/fontes/elementos de terceiros importados. */
+@media screen and (forced-colors:none){
+:root{--prof-pad:clamp(17px,2.15vw,30px);--prof-gap:clamp(13px,1.45vw,24px);--prof-radius:14px}
+html body{max-width:none!important;width:100%;padding:clamp(12px,2.5vw,36px) clamp(12px,2.8vw,44px) 36px}
+html:root main{display:grid;grid-template-areas:"paciente registro" "catalogo registro";grid-template-columns:minmax(310px,.88fr) minmax(0,1.75fr);align-items:start;gap:var(--prof-gap)}
+html:root main>section:first-of-type{grid-area:paciente}
+html:root main>section:nth-of-type(2){grid-area:catalogo}
+html:root #detalhe{grid-area:registro}
+html:root main>section{min-width:0;min-inline-size:0;align-self:start;padding:var(--prof-pad);margin:0!important;border-radius:var(--prof-radius)!important;box-shadow:0 5px 18px #1727290d!important;overflow-wrap:anywhere}
+html:root main>section:first-of-type .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+html:root main>section h2{font-family:system-ui,-apple-system,"Segoe UI",Arial,sans-serif!important;font-size:13px!important;font-weight:680!important;line-height:1.4;letter-spacing:.1em!important;margin:0 0 15px!important}
+html:root main>section h2::before{display:inline-block;content:"01";font-variant-numeric:tabular-nums;margin-right:9px;padding-right:9px;border-right:1px solid currentColor;letter-spacing:.02em;font-weight:500;opacity:.85}
+html:root main>section:nth-of-type(2) h2::before{content:"02"}
+html:root #detalhe h2::before{content:"03"}
+html:root main>section:first-of-type .hint{font-size:12px;line-height:1.45;min-height:0}
+html:root main label{font-size:13px!important;line-height:1.4;font-weight:650!important}
+html:root main :is(input,select){font-size:16px!important;min-height:45px;border-radius:8px!important;padding:10px 12px}
+html:root main #busca{font-size:16px!important}
+html:root #lista{max-height:clamp(240px,36vh,385px);margin:14px 0 0;padding:0 0 2px;border-top:0}
+html:root #lista .item{box-sizing:border-box;margin:0 0 7px;padding:13px 12px;border:1px solid var(--rp-linha)!important;border-radius:9px!important;gap:10px;line-height:1.38;align-items:center}
+html:root #lista .item .nm{font-size:14px!important;line-height:1.38;font-weight:680!important}
+html:root #lista .item .dos{font-size:12px!important;line-height:1.45;margin-top:4px}
+html:root #lista .item .tag{font-size:11px!important;align-self:center;padding:4px 9px;border-radius:99px!important;white-space:nowrap}
+html:root #corpo{min-width:0;overflow-wrap:anywhere}
+html:root #corpo h3{font-size:clamp(18px,1.45vw,23px)!important;line-height:1.3;font-weight:650!important;margin:0 0 12px}
+html:root #corpo :is(p,li,td){font-size:14px;line-height:1.55}
+html:root #corpo .note{padding:14px 16px}
+html:root footer{font-size:12px;border-radius:10px;display:block;margin-top:var(--prof-gap);padding:13px 18px}
+html:root footer p{margin:0}
+/* Default terracotta/marble: an asymmetric editorial masthead rather than an oversized block.
+   Preserve original marble art, terracotta body surface, warm neutral panels. */
+html:root:not([data-ivac-design]) header{min-height:132px!important;padding:28px clamp(17px,3vw,44px)!important;display:grid!important;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"title tools";align-items:center;gap:16px;margin:0 0 var(--prof-gap)!important;border-radius:16px!important}
+html:root:not([data-ivac-design]) header h1{grid-area:title;max-width:100%!important;font-size:clamp(28px,3.25vw,48px)!important;line-height:1.08!important;font-weight:500!important;letter-spacing:-.045em!important;margin:0}
+html:root:not([data-ivac-design]) header::before{width:28%}
+html:root:not([data-ivac-design]) header .ivac-prop-slot{grid-area:tools;padding:0;align-self:start}
+html:root:not([data-ivac-design]) main>section:first-of-type{background:var(--panel)!important;color:var(--txt)!important}
+html:root:not([data-ivac-design]) main>section:first-of-type h2{color:var(--txt)!important}
+html:root:not([data-ivac-design]) #lista .item{background:var(--panel2)!important;color:var(--txt)!important}
+html:root:not([data-ivac-design]) #lista .item[aria-current="true"]{background:#e8d5b9!important;border-inline-start:4px solid #88452f!important}
+html:root[data-ivac-paleta-original="escuro"]:not([data-ivac-design]) #lista .item[aria-current="true"]{background:#44352c!important;border-inline-start-color:#dcab8c!important;color:#fff4e8!important}
+html:root[data-ivac-paleta-original="escuro"]:not([data-ivac-design]) #lista .item[aria-current="true"] :is(.nm,.dos){color:#fff4e8!important}
+/* Curated design materials. Theme/mode change tokens, never this geometry or assigned artwork. */
+html:root[data-biblioteca-estrutura]{--prof-ink:var(--ivac-texto);--prof-surface:var(--ivac-superficie);--prof-raised:var(--ivac-elevado);--prof-accent:var(--ivac-destaque);--prof-edge:var(--ivac-linha)}
+html:root[data-biblioteca-estrutura] body{background:var(--ivac-bg)!important;color:var(--prof-ink)!important;font-family:system-ui,-apple-system,"Segoe UI",Arial,sans-serif!important}
+html:root[data-biblioteca-estrutura] :is(main>.panel,footer){background:var(--prof-surface)!important;color:var(--prof-ink)!important;border-color:color-mix(in srgb,var(--prof-edge) 65%,var(--prof-surface))!important}
+html:root[data-biblioteca-estrutura] main>section h2{color:var(--prof-ink)!important}
+html:root:root:root[data-biblioteca-estrutura] #lista .item{background:var(--prof-surface)!important;color:var(--prof-ink)!important}
+html:root:root:root[data-biblioteca-estrutura] #lista .item:is(:hover,[aria-current="true"]){background:var(--prof-raised)!important}
+html:root:root:root[data-biblioteca-estrutura] #lista .item[aria-current="true"]{border-inline-start:4px solid var(--prof-accent)!important;box-shadow:none!important}
+html:root:root:root[data-biblioteca-estrutura] #lista .item :is(.nm,.dos){color:var(--prof-ink)!important;-webkit-text-fill-color:currentColor!important}
+html:root[data-biblioteca-estrutura] header{position:relative;isolation:isolate;display:grid!important;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"title tools";align-items:center;gap:16px;min-height:148px;padding:28px clamp(18px,3vw,44px)!important;margin:0 0 var(--prof-gap)!important;background:var(--prof-surface)!important;color:var(--prof-ink)!important;border:0!important;border-radius:16px!important;overflow:hidden;box-shadow:0 10px 25px #22323d14!important}
+html:root[data-biblioteca-estrutura] header>h1{grid-area:title;max-width:100%;font-family:var(--biblioteca-fonte-titulo,Georgia,serif)!important;font-size:clamp(28px,3.15vw,50px)!important;font-weight:520!important;line-height:1.08!important;letter-spacing:-.044em!important;color:var(--prof-ink)!important;overflow-wrap:anywhere;margin:0}
+html:root[data-biblioteca-estrutura] header>.ivac-prop-slot{grid-area:tools;justify-self:end;align-self:start;padding:0;min-width:0}
+html:root[data-biblioteca-estrutura] header::before{content:"";position:absolute;z-index:-1;pointer-events:none;inset:0 0 0 auto;width:38%;height:auto;border:0;border-radius:0;mask-image:none;background-image:var(--prof-art)!important;background-size:cover!important;background-position:center!important;background-repeat:no-repeat!important}
+html:root[data-biblioteca-estrutura] header::after{content:"";position:absolute;inset:auto 30px 0 30px;height:3px;border-radius:4px;background:var(--prof-accent);opacity:.9;pointer-events:none}
+/* Corporate cover: centered editorial block on continuous dark/light blue image silhouette. */
+html:root[data-prof-familia="cover"] header{background:var(--prof-ink)!important;color:var(--prof-surface)!important;grid-template-columns:minmax(0,1fr);grid-template-areas:"tools" "title";min-height:184px;text-align:center;padding:18px 24px 32px!important}
+html:root[data-prof-familia="cover"] header::before{inset:0;width:100%;background-image:linear-gradient(90deg,color-mix(in srgb,var(--prof-ink) 89%,transparent) 0%,color-mix(in srgb,var(--prof-ink) 72%,transparent) 100%),var(--prof-art)!important}
+html:root[data-prof-familia="cover"] header h1{color:var(--prof-surface)!important;max-width:80%;margin:auto;font-weight:550!important}
+html:root[data-prof-familia="cover"] header::after{inset:auto calc(50% - 26px) 15px;height:4px;background:var(--prof-accent)}
+/* Split healthcare: pronounced two-part composition, original artwork on right. */
+html:root[data-prof-familia="split"] header{grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);grid-template-areas:"title tools";min-height:174px;background:color-mix(in srgb,var(--prof-accent) 11%,var(--prof-surface))!important}
+html:root[data-prof-familia="split"] header::before{width:42%;inset:0 0 0 auto}
+html:root[data-prof-familia="split"] header h1{font-weight:650!important;max-inline-size:95%}
+html:root[data-prof-familia="split"] header::after{inset:auto auto 18px 37px;width:45px}
+html:root[data-biblioteca-estrutura="prof-15"] header{background:color-mix(in srgb,#c2d700 28%,var(--prof-surface))!important}
+/* Soft hospital band: illustration as a top strip, title on solid tinted lower strip. */
+html:root[data-prof-familia="band"] header{grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"visual tools" "title title";min-height:184px;padding:16px 30px 22px!important;align-content:end;background:color-mix(in srgb,var(--prof-accent) 11%,var(--prof-surface))!important;row-gap:38px}
+html:root[data-prof-familia="band"] header::before{inset:0 0 auto;width:100%;height:53%;background-position:center 42%!important}
+html:root[data-prof-familia="band"] header h1{font-weight:490!important;font-size:clamp(28px,3.3vw,49px)!important}
+html:root[data-prof-familia="band"] header::after{height:1px;inset:52% 0 auto;background:var(--prof-edge)}
+/* Warm editorial: image strip left, large editorial heading in neutral area. */
+html:root[data-prof-familia="editorial"] header{grid-template-columns:minmax(0,1fr) minmax(0,1.35fr) auto;grid-template-areas:"visual title tools";min-height:160px;padding:25px 30px!important}
+html:root[data-prof-familia="editorial"] header::before{inset:0 auto 0 0;width:39%;background-position:66% center!important}
+html:root[data-prof-familia="editorial"] header h1{font-weight:500!important;font-size:clamp(28px,3.05vw,46px)!important}
+html:root[data-prof-familia="editorial"] header::after{inset:auto auto 18px 42%;width:50px;background:#b48b47}
+html:root[data-biblioteca-estrutura="prof-19"] header{grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"visual tools" "title title";min-height:182px;padding:16px 28px 22px!important;align-content:end;row-gap:40px}
+html:root[data-biblioteca-estrutura="prof-19"] header::before{inset:0 0 auto;width:100%;height:53%;background-position:70% 50%!important}
+html:root[data-biblioteca-estrutura="prof-19"] header::after{inset:auto auto 13px 29px}
+html:root[data-prof-familia="soft"] header{grid-template-columns:minmax(0,1fr) minmax(0,.7fr);grid-template-areas:"title tools";min-height:158px;background:var(--prof-surface)!important}
+html:root[data-prof-familia="soft"] header::before{inset:9px 9px 9px auto;width:32%;border-radius:10px}
+html:root[data-prof-familia="soft"] header::after{inset:auto auto 20px 33px;width:36px}
+html:root[data-prof-familia="purple"] header{grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"title tools";min-height:151px;background:color-mix(in srgb,var(--prof-accent) 8%,var(--prof-surface))!important}
+html:root[data-prof-familia="purple"] header::before{inset:0 0 0 auto;width:45%;clip-path:polygon(22% 0,100% 0,100% 100%,0 100%)}
+html:root[data-prof-familia="purple"] header::after{inset:auto 15px 0 15px;height:5px}
+/* Independent workspace structures. Reading order remains patient, catalog, record. */
+html:root[data-prof-geometria="sidebar"] main{grid-template-areas:"paciente registro" "catalogo registro";grid-template-columns:minmax(300px,.86fr) minmax(0,1.78fr)}
+html:root[data-prof-geometria="top"] main{grid-template-areas:"paciente paciente" "catalogo registro";grid-template-columns:minmax(320px,.88fr) minmax(0,1.55fr)}
+html:root[data-prof-geometria="top"] main>section:first-of-type .grid{grid-template-columns:minmax(130px,.45fr) minmax(170px,.8fr);max-width:720px}
+html:root[data-prof-geometria="wide"] main{grid-template-areas:"paciente catalogo" "registro registro";grid-template-columns:minmax(275px,.7fr) minmax(0,1.4fr)}
+html:root[data-prof-geometria="wide"] #corpo{max-width:none}
+html:root[data-prof-geometria="stack"] main{grid-template-areas:"paciente" "catalogo" "registro";grid-template-columns:minmax(0,1fr)}
+html:root[data-prof-geometria="stack"] main>section:first-of-type .grid{grid-template-columns:minmax(150px,.65fr) minmax(180px,1fr);max-width:760px}
+html:root[data-prof-geometria="triple"] main{grid-template-areas:"paciente catalogo" "registro registro";grid-template-columns:minmax(260px,.72fr) minmax(0,1.6fr)}
+@media(min-width:1200px){
+html:root[data-prof-geometria="triple"] main{grid-template-areas:"paciente catalogo registro";grid-template-columns:minmax(215px,.62fr) minmax(305px,.88fr) minmax(0,1.6fr)}
+html:root[data-prof-geometria="triple"] main>section:first-of-type .grid{grid-template-columns:minmax(0,1fr)}
+}
+html:root[data-biblioteca-passo="a"] header{min-height:calc(148px + 18px)}
+html:root[data-biblioteca-passo="b"] header{min-height:calc(148px + 4px)}
+html:root[data-biblioteca-passo="a"] main{column-gap:clamp(15px,2vw,29px)}
+html:root[data-biblioteca-passo="b"] main{column-gap:clamp(13px,1.2vw,19px)}
+@media(max-width:960px){
+html:root main,html:root[data-prof-geometria] main{grid-template-areas:"paciente" "catalogo" "registro";grid-template-columns:minmax(0,1fr)}
+html:root main>section:first-of-type .grid{max-width:none!important}
+html:root[data-prof-familia="editorial"] header{grid-template-columns:minmax(0,.7fr) minmax(0,1.2fr) auto}
+html:root[data-biblioteca-estrutura="prof-19"] header{grid-template-columns:minmax(0,1fr) auto}
+}
+@media(max-width:620px){
+html body{padding:12px 12px 28px}
+html:root header,html:root:not([data-ivac-design]) header,html:root[data-biblioteca-estrutura] header{min-height:130px!important;padding:16px 16px 19px!important;grid-template-columns:minmax(0,1fr);grid-template-areas:"tools" "title";gap:10px;align-content:center}
+html:root header h1,html:root:not([data-ivac-design]) header h1,html:root[data-biblioteca-estrutura] header h1{font-size:clamp(28px,7.5vw,38px)!important;max-width:100%!important}
+html:root[data-biblioteca-estrutura] header::before{width:36%;opacity:.24}
+html:root[data-prof-familia="cover"] header::before{width:100%;opacity:1}
+html:root[data-prof-familia="cover"] header h1{margin:0;max-width:100%}
+html:root[data-prof-familia="band"] header::before,html:root[data-biblioteca-estrutura="prof-19"] header::before{height:42%;width:100%;opacity:.45}
+html:root[data-prof-familia="band"] header h1,html:root[data-biblioteca-estrutura="prof-19"] header h1{margin-top:18px}
+html:root[data-prof-familia="editorial"] header::before{width:28%;inset:0 0 0 auto;opacity:.16}
+html:root[data-prof-familia="split"] header::before{width:37%;opacity:.23}
+html:root[data-biblioteca-passo="a"] header{padding-bottom:25px!important}
+html:root[data-biblioteca-passo="b"] header{padding-bottom:13px!important}
+html:root main>section{padding:17px!important}
+html:root[data-biblioteca-passo="a"] main>section:first-of-type .grid{grid-template-columns:minmax(0,1fr)!important}
+html:root[data-biblioteca-passo="b"] main>section:first-of-type .grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+html:root main>section h2{font-size:12.5px!important}
+html:root #lista .item{padding:11px 9px;gap:7px}
+html:root footer{padding:12px}
+}
+:root[data-ivac-fundo="clinical-blue"]{--prof-art:url("/images/prof/clinical-blue.svg")}
+:root[data-ivac-fundo="clinic-green"]{--prof-art:url("/images/prof/clinic-green.svg")}
+:root[data-ivac-fundo="clinic-soft"]{--prof-art:url("/images/prof/clinic-soft.svg")}
+:root[data-ivac-fundo="clinic-editorial"]{--prof-art:url("/images/prof/clinic-editorial.svg")}
+:root[data-ivac-fundo="clinical-purple"]{--prof-art:url("/images/prof/clinical-purple.svg")}
+}
+@media screen and (forced-colors:none){
+/* Spanning record must not distribute its height into a blank above the search. */
+@media(min-width:961px){
+html:root:not([data-ivac-design]) main,html:root[data-prof-geometria="sidebar"] main{grid-template-rows:max-content 1fr;align-content:start}
+html:root[data-prof-geometria="top"] main{grid-template-rows:max-content auto}
+html:root[data-prof-geometria="top"] main>section:first-of-type .grid{max-width:none;grid-template-columns:minmax(180px,.55fr) minmax(220px,1fr)}
+}
+html:root[data-prof-familia="band"] header{background:color-mix(in srgb,var(--prof-accent) 28%,var(--prof-surface))!important}
+html:root[data-biblioteca-estrutura="prof-13"][data-biblioteca-passo="a"] header::before{background-image:linear-gradient(90deg,color-mix(in srgb,var(--prof-ink) 76%,transparent),color-mix(in srgb,var(--prof-ink) 57%,transparent)),var(--prof-art)!important}
+html:root[data-biblioteca-estrutura="prof-13"][data-biblioteca-passo="b"] header::before{background-image:linear-gradient(90deg,color-mix(in srgb,var(--prof-ink) 76%,transparent),color-mix(in srgb,var(--prof-ink) 57%,transparent)),var(--prof-art)!important}
+}
+@media screen and (forced-colors:none){
+/* Added families are visually and structurally separate, not palette variants.
+   Photograph-like artwork is a deterministic generic 3D render, no third-party imagery. */
+:root[data-ivac-fundo="pediatric-illustrated"]{--prof-art:url("/images/prof/pediatric-illustrated.svg")}
+:root[data-ivac-fundo="academic-plate"]{--prof-art:url("/images/prof/academic-plate.svg")}
+:root[data-ivac-fundo="dashboard-geometry"]{--prof-art:url("/images/prof/dashboard-geometry.svg")}
+:root[data-ivac-fundo="medical-still-life"]{--prof-art:url("/images/prof/medical-still-life.webp")}
+:root[data-ivac-fundo="paper-texture"]{--prof-art:url("/images/prof/paper-texture.svg")}
+:root[data-ivac-fundo="rich-mosaic"]{--prof-art:url("/images/prof/rich-mosaic.svg")}
+html:root[data-prof-familia="dashboard"] header{
+ grid-template-columns:minmax(0,1fr) minmax(0,.6fr) auto;grid-template-areas:"title visual tools";min-height:112px!important;
+ background:var(--prof-ink)!important;color:var(--prof-surface)!important;padding:25px 28px!important;border-radius:10px!important;
+}
+html:root[data-prof-familia="dashboard"] header h1{font-size:clamp(24px,2.4vw,37px)!important;letter-spacing:-.034em!important;color:var(--prof-surface)!important;font-weight:680!important}
+html:root[data-prof-familia="dashboard"] header::before{width:41%;inset:8px 8px 8px auto;border-radius:9px;background-position:right 50%!important;opacity:.8}
+html:root[data-prof-familia="dashboard"] header::after{height:4px;inset:auto 0 0;background:var(--prof-accent)}
+html:root[data-prof-geometria="dashboard"] main{grid-template-columns:minmax(300px,.78fr) minmax(0,1.85fr);grid-template-areas:"paciente paciente" "catalogo registro";grid-template-rows:max-content auto}
+html:root[data-prof-geometria="dashboard"] main>section:first-of-type{display:grid;align-items:center;grid-template-columns:minmax(100px,.3fr) minmax(0,1.7fr);gap:18px}
+html:root[data-prof-geometria="dashboard"] main>section:first-of-type h2{margin:0!important}
+html:root[data-prof-geometria="dashboard"] main>section:first-of-type .grid{grid-template-columns:minmax(130px,1fr) minmax(170px,1.2fr);max-width:680px}
+html:root[data-prof-familia="dashboard"] main>.panel{border-radius:10px!important;box-shadow:0 3px 9px #22333c12!important}
+html:root[data-prof-familia="minimal"] header{min-height:105px!important;padding:24px 29px!important;background:var(--prof-surface)!important;border-radius:0!important;border-bottom:1px solid var(--prof-edge)!important;box-shadow:none!important;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"title tools"}
+html:root[data-prof-familia="minimal"] header h1{font-size:clamp(26px,2.8vw,42px)!important;font-weight:530!important;letter-spacing:-.05em!important}
+html:root[data-prof-familia="minimal"] header::before{display:none}
+html:root[data-prof-familia="minimal"] header::after{inset:auto 30px 0 30px;height:1px;background:var(--prof-edge)}
+html:root[data-prof-familia="minimal"] main>.panel{border-radius:0!important;box-shadow:none!important}
+html:root[data-prof-geometria="minimal"] main{grid-template-columns:minmax(280px,.72fr) minmax(0,1.5fr);grid-template-areas:"paciente catalogo" "registro registro"}
+html:root[data-prof-geometria="minimal"] main>section:first-of-type .grid{grid-template-columns:minmax(0,1fr)}
+html:root[data-prof-familia="illustrated"] header{grid-template-columns:minmax(0,1fr) minmax(0,.75fr);grid-template-areas:"title tools";min-height:202px!important;padding:32px 36px!important;background:color-mix(in srgb,var(--prof-accent) 8%,var(--prof-surface))!important;border-radius:26px!important}
+html:root[data-prof-familia="illustrated"] header h1{font-size:clamp(30px,3.4vw,51px)!important;font-weight:680!important;letter-spacing:-.05em!important}
+html:root[data-prof-familia="illustrated"] header::before{width:43%;inset:10px 10px 10px auto;border-radius:22px;background-position:54% 46%!important}
+html:root[data-prof-familia="illustrated"] header::after{width:66px;height:7px;inset:auto auto 21px 38px;background:var(--prof-accent)}
+html:root[data-prof-familia="illustrated"] main>.panel{border-radius:26px!important;border-top:4px solid var(--prof-accent)!important}
+html:root[data-prof-geometria="illustrated"] main{grid-template-columns:minmax(310px,1fr) minmax(0,1.5fr);grid-template-areas:"paciente paciente" "catalogo registro";grid-template-rows:max-content auto}
+html:root[data-prof-geometria="illustrated"] main>section:first-of-type .grid{grid-template-columns:minmax(160px,.55fr) minmax(220px,1fr);max-width:850px}
+html:root[data-prof-familia="scientific"] body{background:var(--prof-surface)!important}
+html:root[data-prof-familia="scientific"] header{min-height:115px!important;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"title tools";padding:22px 28px!important;border-radius:0!important;border-block:2px solid var(--prof-edge)!important;box-shadow:none!important}
+html:root[data-prof-familia="scientific"] header h1{font-size:clamp(28px,2.65vw,42px)!important;font-weight:540!important;letter-spacing:-.035em!important}
+html:root[data-prof-familia="scientific"] header::before{width:28%;inset:0 0 0 auto;background-position:right 50%!important;opacity:.4}
+html:root[data-prof-familia="scientific"] header::after{height:1px;inset:auto 0 6px;background:var(--prof-edge)}
+html:root[data-prof-familia="scientific"] main>.panel{border-radius:0!important;box-shadow:none!important;border-width:0 0 1px!important;padding:19px 22px!important}
+html:root[data-prof-familia="scientific"] main>section h2{font-family:Cambria,Georgia,"Times New Roman",serif!important;font-size:15px!important;letter-spacing:.02em!important;text-transform:none}
+html:root[data-prof-geometria="scientific"] main{grid-template-columns:minmax(280px,.66fr) minmax(0,1.7fr);grid-template-areas:"paciente registro" "catalogo registro";grid-template-rows:max-content 1fr;align-content:start}
+html:root[data-prof-geometria="scientific"] #detalhe{border-inline-start:1px solid var(--prof-edge)!important}
+html:root[data-prof-geometria="scientific"] main>section:first-of-type .grid{grid-template-columns:minmax(0,1fr)}
+html:root[data-prof-familia="photo"] header{grid-template-columns:minmax(0,1fr) minmax(0,1.18fr) auto;grid-template-areas:"visual title tools";min-height:204px!important;padding:25px 29px!important;border-radius:5px!important;background:var(--prof-surface)!important}
+html:root[data-prof-familia="photo"] header h1{font-size:clamp(29px,3.1vw,49px)!important;font-weight:520!important;letter-spacing:-.045em!important}
+html:root[data-prof-familia="photo"] header::before{width:44%;inset:0 auto 0 0;background-position:49% 53%!important;background-size:cover!important}
+html:root[data-prof-familia="photo"] header::after{width:55px;height:3px;inset:auto auto 24px 48%;background:var(--prof-accent)}
+html:root[data-prof-geometria="photo"] main{grid-template-columns:minmax(300px,.72fr) minmax(0,1.55fr);grid-template-areas:"paciente catalogo" "registro registro"}
+html:root[data-prof-geometria="photo"] main>section:first-of-type .grid{grid-template-columns:minmax(0,1fr)}
+html:root[data-prof-familia="photo"] main>.panel{border-radius:6px!important;box-shadow:0 8px 22px #27221b13!important}
+html:root[data-prof-familia="rich"] header{grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-areas:"title tools";min-height:216px!important;padding:32px 39px!important;border-radius:18px 4px 18px 4px!important;background:color-mix(in srgb,var(--prof-accent) 15%,var(--prof-surface))!important}
+html:root[data-prof-familia="rich"] header h1{font-size:clamp(30px,3.45vw,54px)!important;font-weight:680!important;letter-spacing:-.05em!important}
+html:root[data-prof-familia="rich"] header::before{inset:13px 13px 13px auto;width:47%;border-radius:13px 3px 13px 3px;background-position:67% 50%!important}
+html:root[data-prof-familia="rich"] header::after{inset:auto auto 26px 40px;height:7px;width:66px}
+html:root[data-prof-familia="rich"] main>.panel{border-radius:18px 4px 18px 4px!important;border-inline-start:5px solid color-mix(in srgb,var(--prof-accent) 55%,var(--prof-edge))!important}
+html:root[data-prof-geometria="rich"] main{grid-template-columns:minmax(255px,.65fr) minmax(300px,.95fr) minmax(0,1.5fr);grid-template-areas:"paciente catalogo registro"}
+html:root[data-prof-geometria="rich"] main>section:first-of-type .grid{grid-template-columns:minmax(0,1fr)}
+html:root[data-prof-familia="texture"] body{background-image:linear-gradient(color-mix(in srgb,var(--ivac-bg) 68%,transparent),color-mix(in srgb,var(--ivac-bg) 82%,transparent)),var(--prof-art)!important;background-size:cover!important;background-attachment:fixed!important}
+html:root[data-prof-familia="texture"] header{grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"title tools";min-height:150px!important;padding:30px 40px!important;border-radius:5px!important;border:1px solid var(--prof-edge)!important;background:linear-gradient(90deg,var(--prof-surface),color-mix(in srgb,var(--prof-surface) 65%,transparent)),var(--prof-art)!important;background-size:cover!important}
+html:root[data-prof-familia="texture"] header h1{font-size:clamp(30px,3.2vw,49px)!important;font-weight:500!important}
+html:root[data-prof-familia="texture"] header::before{display:none}
+html:root[data-prof-familia="texture"] header::after{height:1px;inset:auto 40px 12px}
+html:root[data-prof-familia="texture"] main>.panel{border-radius:5px!important;border:1px solid var(--prof-edge)!important;box-shadow:0 2px 5px #322f2417!important}
+html:root[data-prof-geometria="texture"] main{grid-template-columns:minmax(0,1fr);grid-template-areas:"paciente" "catalogo" "registro"}
+html:root[data-prof-geometria="texture"] main>section:first-of-type{display:grid;grid-template-columns:minmax(120px,.38fr) minmax(0,1.6fr);align-items:center;gap:20px}
+html:root[data-prof-geometria="texture"] main>section:first-of-type .grid{grid-template-columns:minmax(180px,1fr) minmax(200px,1fr)}
+html:root[data-prof-geometria="editorial"] main{grid-template-columns:minmax(310px,.75fr) minmax(0,1.4fr);grid-template-areas:"paciente catalogo" "registro registro"}
+html:root[data-prof-geometria="editorial"] main>section:first-of-type .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+html:root[data-prof-geometria="editorial"] #detalhe{border-top:3px solid var(--prof-accent)!important}
+@media(max-width:1199px) and (min-width:961px){
+html:root[data-prof-geometria="rich"] main{grid-template-columns:minmax(280px,.8fr) minmax(0,1.4fr);grid-template-areas:"paciente catalogo" "registro registro"}
+}
+@media(max-width:960px){
+html:root[data-prof-geometria] main{grid-template-areas:"paciente" "catalogo" "registro";grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto auto}
+html:root[data-prof-geometria="dashboard"] main>section:first-of-type,html:root[data-prof-geometria="texture"] main>section:first-of-type{display:block}
+html:root[data-prof-geometria="dashboard"] main>section:first-of-type h2{margin:0 0 15px!important}
+html:root[data-prof-geometria="dashboard"] main>section:first-of-type .grid,html:root[data-prof-geometria="texture"] main>section:first-of-type .grid{grid-template-columns:repeat(2,minmax(0,1fr));max-width:none}
+html:root[data-prof-geometria="scientific"] #detalhe{border-inline-start:0!important}
+}
+@media(max-width:620px){
+html:root[data-prof-familia] header{min-height:128px!important;grid-template-columns:minmax(0,1fr);grid-template-areas:"tools" "title";padding:16px 16px 19px!important;gap:10px}
+html:root[data-prof-familia] header h1{font-size:clamp(28px,7.2vw,38px)!important}
+html:root[data-prof-familia="dashboard"] header::before{opacity:.33}
+html:root[data-prof-familia="minimal"] header::before{display:none}
+html:root[data-prof-familia="scientific"] header::before{width:48%;opacity:.16}
+html:root[data-prof-familia="illustrated"] header::before{width:44%;opacity:.23}
+html:root[data-prof-familia="photo"] header::before{width:42%;inset:0 0 0 auto;opacity:.25}
+html:root[data-prof-familia="rich"] header::before{width:42%;opacity:.23}
+html:root[data-prof-familia="texture"] header::before{display:none}
+html:root[data-prof-familia] header::after{inset:auto auto 9px 18px;width:34px;height:2px}
+html:root[data-prof-familia="cover"] header::after{inset:auto calc(50% - 17px) 9px}
+html:root[data-biblioteca-passo="a"] main>section:first-of-type .grid{grid-template-columns:minmax(0,1fr)!important}
+html:root[data-biblioteca-passo="b"] main>section:first-of-type .grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+}
+}
+/* 17:07 refinamento visual: composição interna encorpada e leitura acima da dobra.
+   Camadas, divisores, títulos e superfícies diferem por família; nenhuma mudança de DOM clínico. */
+@media screen and (forced-colors:none){
+html:root[data-prof-familia="photo"] header{
+ grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"title tools";min-height:190px!important;
+ padding:29px 34px!important;background:var(--prof-surface)!important;border-radius:8px!important;
+}
+html:root[data-prof-familia="photo"] header h1{max-inline-size:45%;margin:0!important;font-size:clamp(30px,3.4vw,51px)!important}
+html:root[data-prof-familia="photo"] header::before{width:100%;inset:0;background-image:linear-gradient(90deg,var(--prof-surface) 0%,color-mix(in srgb,var(--prof-surface) 96%,transparent) 42%,color-mix(in srgb,var(--prof-surface) 18%,transparent) 66%,transparent 100%),var(--prof-art)!important;background-position:right 50%!important;background-size:cover,cover!important}
+html:root[data-prof-familia="photo"] header::after{inset:auto auto 20px 34px;width:45px}
+html:root[data-prof-geometria="photo"] main{grid-template-columns:minmax(300px,.9fr) minmax(0,1.65fr);grid-template-areas:"paciente registro" "catalogo registro";grid-template-rows:max-content 1fr;align-content:start}
+html:root[data-prof-geometria="photo"] main>section:first-of-type .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+html:root[data-prof-familia="photo"] main>section:first-of-type{
+ background:var(--prof-raised)!important;border-radius:7px!important;border:0!important;border-left:7px solid var(--prof-accent)!important;
+}
+html:root[data-prof-familia="photo"] main>section:nth-of-type(2){border-radius:7px!important;border:0!important;border-left:3px solid var(--prof-accent)!important}
+html:root[data-prof-familia="photo"] #detalhe{border-radius:7px!important;border:0!important;box-shadow:0 10px 28px #302d2815!important}
+html:root[data-prof-familia="photo"] #detalhe h2{padding-bottom:12px;border-bottom:1px solid var(--prof-edge);font-family:Georgia,"Times New Roman",serif!important;letter-spacing:.045em!important}
+html:root[data-prof-familia="photo"] #corpo h3{font-family:Georgia,"Times New Roman",serif;font-size:clamp(19px,1.6vw,25px)!important}
+html:root[data-prof-familia="photo"] #lista .item{border-radius:4px!important;border-width:0 0 1px!important}
+html:root[data-prof-familia="photo"] #lista .item[aria-current="true"]{border-inline-start:3px solid var(--prof-accent)!important}
+/* Dashboard: opaque high-contrast bands and a true compact patient control bar. */
+html:root[data-prof-familia="dashboard"] main>section:first-of-type{background:var(--prof-raised)!important;border:0!important;border-radius:10px!important;min-height:92px}
+html:root[data-prof-familia="dashboard"] main>section:nth-of-type(2){padding:0 20px 18px!important;background:var(--prof-raised)!important;border:0!important;overflow:hidden}
+html:root[data-prof-familia="dashboard"] main>section:nth-of-type(2) h2{
+ background:var(--prof-ink)!important;color:var(--prof-surface)!important;margin:0 -20px 18px!important;padding:13px 20px!important;letter-spacing:.085em!important;
+}
+html:root[data-prof-familia="dashboard"] #detalhe{padding-top:0!important;overflow:hidden;border:0!important}
+html:root[data-prof-familia="dashboard"] #detalhe h2{margin:0 calc(-1 * var(--prof-pad)) 18px!important;padding:13px var(--prof-pad)!important;background:var(--prof-raised)!important;border-bottom:1px solid var(--prof-edge)}
+html:root[data-prof-familia="dashboard"] #corpo>.note{border-radius:7px;padding:20px}
+html:root[data-prof-familia="dashboard"] #lista .item{border-radius:6px!important;border:0!important;border-bottom:1px solid var(--prof-edge)!important}
+/* Academic: journal page, flat full-height notes, ruled source headings. */
+html:root[data-prof-familia="scientific"] main>section:nth-of-type(2) h2{padding:11px 0;border-block:1px solid var(--prof-edge);margin-bottom:17px!important}
+html:root[data-prof-familia="scientific"] #lista .item{border-radius:0!important;border:0!important;border-bottom:1px solid var(--prof-edge)!important}
+html:root[data-prof-familia="scientific"] #lista .item[aria-current="true"]{border-inline-start:2px solid var(--prof-accent)!important}
+html:root[data-prof-familia="scientific"] #detalhe>h2{border-bottom:3px double var(--prof-edge);padding-bottom:14px}
+html:root[data-prof-familia="scientific"] #corpo>h3{font-family:Cambria,Georgia,serif!important;font-size:clamp(21px,2vw,30px)!important;line-height:1.2!important}
+html:root:root:root:root:root:root:root[data-prof-familia="scientific"] #corpo .note{
+ background:var(--prof-surface)!important;color:var(--prof-ink)!important;border:1px solid var(--prof-edge);border-left:3px solid var(--prof-accent);border-radius:1px!important;padding:16px 21px;
+}
+html:root:root:root:root:root:root:root[data-prof-familia="scientific"] #corpo .note :is(p,span,strong,h3,small,a,li){color:var(--prof-ink)!important}
+html:root[data-prof-familia="scientific"] #corpo .note h3{font-family:Cambria,Georgia,serif!important;border-block-start:1px solid var(--prof-edge);padding-top:12px;margin-top:17px!important}
+/* Warm editorial: compact patient ribbon; catalog as editorial list; result as paper article.
+   Do not allocate a blank column under the short patient card. */
+html:root[data-prof-geometria="editorial"] main{grid-template-columns:minmax(320px,.85fr) minmax(0,1.65fr);grid-template-areas:"paciente paciente" "catalogo registro";grid-template-rows:max-content auto}
+html:root[data-prof-geometria="editorial"] main>section:first-of-type{
+ display:grid;grid-template-columns:minmax(110px,.25fr) minmax(0,1.75fr);gap:14px;align-items:center;
+ background:var(--prof-raised)!important;border-width:1px 0!important;border-radius:2px!important;padding:16px 24px!important;
+}
+html:root[data-prof-geometria="editorial"] main>section:first-of-type h2{margin:0!important;font-family:Georgia,"Times New Roman",serif!important;font-size:15px!important;letter-spacing:.04em!important}
+html:root[data-prof-geometria="editorial"] main>section:first-of-type .grid{max-width:none;grid-template-columns:minmax(160px,.6fr) minmax(220px,1fr)}
+html:root[data-prof-familia="editorial"] main>section:nth-of-type(2){background:var(--prof-surface)!important;border:0!important;border-radius:2px!important;box-shadow:none!important;border-top:3px solid var(--prof-accent)!important}
+html:root[data-prof-familia="editorial"] main>section:nth-of-type(2) h2{font-family:Georgia,"Times New Roman",serif!important;font-size:16px!important;letter-spacing:.03em!important;text-transform:none}
+html:root[data-prof-familia="editorial"] #lista .item{border-radius:0!important;border:0!important;border-block-end:1px solid var(--prof-edge)!important;padding:15px 2px!important}
+html:root[data-prof-familia="editorial"] #lista .item[aria-current="true"]{padding-inline-start:12px!important;border-inline-start:3px solid var(--prof-accent)!important}
+html:root[data-prof-familia="editorial"] #detalhe{border-radius:2px!important;border:0!important;border-top:3px solid var(--prof-accent)!important}
+html:root[data-prof-familia="editorial"] #detalhe>h2{font-family:Georgia,"Times New Roman",serif!important;font-size:15.5px!important;letter-spacing:.03em!important;text-transform:none;padding-bottom:14px;border-bottom:1px solid var(--prof-edge)}
+html:root[data-prof-familia="editorial"] #corpo>h3{font-family:Georgia,"Times New Roman",serif!important;font-size:clamp(20px,1.8vw,27px)!important;font-weight:560!important}
+html:root:root:root:root:root:root:root[data-prof-familia="editorial"] #corpo .note{
+ background:var(--prof-raised)!important;color:var(--prof-ink)!important;border:0!important;border-top:4px solid var(--prof-accent)!important;border-radius:0 0 5px 5px!important;padding:18px 22px;
+}
+html:root:root:root:root:root:root:root[data-prof-familia="editorial"] #corpo .note :is(p,span,strong,h3,small,a,li){color:var(--prof-ink)!important}
+html:root[data-prof-familia="editorial"] #corpo .note h3{font-family:Georgia,"Times New Roman",serif!important;border-bottom:1px solid var(--prof-edge);padding-bottom:9px;margin-top:18px!important}
+/* Hospital soft: distinct welcoming patient surface and filled form row; record has layered title. */
+html:root[data-prof-familia="band"] main>section:first-of-type{background:var(--prof-raised)!important;border:0!important;box-shadow:0 5px 15px #31586913!important;border-radius:20px!important}
+html:root[data-prof-familia="band"] main>section:first-of-type h2{font-size:14px!important}
+html:root[data-prof-familia="band"] main>section:first-of-type .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+html:root[data-prof-familia="band"] main>section:nth-of-type(2){border-radius:20px!important;border:0!important;border-top:4px solid var(--prof-accent)!important}
+html:root[data-prof-familia="band"] #detalhe{border:0!important;border-radius:20px!important;border-top:4px solid var(--prof-accent)!important}
+html:root[data-prof-familia="band"] #detalhe>h2{padding:10px 13px;background:var(--prof-raised);border-radius:7px}
+html:root[data-prof-familia="band"] #lista .item{border-radius:15px!important;border:1px solid color-mix(in srgb,var(--prof-edge) 70%,var(--prof-surface))!important}
+html:root[data-prof-familia="band"] #lista .item[aria-current="true"]{border-inline-start:4px solid var(--prof-accent)!important}
+html:root[data-prof-familia="band"] #corpo>.note{padding:21px 24px;border-radius:15px!important}
+/* Illustrated pediatric: different foreground surfaces, not decoration under critical text. */
+html:root[data-prof-familia="illustrated"] body{background-image:linear-gradient(90deg,color-mix(in srgb,var(--ivac-bg) 89%,transparent),color-mix(in srgb,var(--ivac-bg) 90%,transparent)),var(--prof-art)!important;background-size:cover!important;background-attachment:fixed!important}
+html:root[data-prof-familia="illustrated"] main>section:first-of-type{background:var(--prof-raised)!important}
+html:root[data-prof-familia="illustrated"] main>section:nth-of-type(2) h2,html:root[data-prof-familia="illustrated"] #detalhe>h2{background:var(--prof-raised);border-radius:99px;padding:10px 14px}
+html:root[data-prof-familia="illustrated"] #lista .item{border-radius:19px!important;padding:15px!important}
+html:root[data-prof-familia="illustrated"] #corpo>.note{border-radius:18px!important;padding:22px}
+/* Rich bento uses neutral readable panels, forcefully different silhouettes. */
+html:root[data-prof-familia="rich"] main>section:first-of-type{background:var(--prof-raised)!important;border-width:0 0 0 5px!important}
+html:root[data-prof-familia="rich"] main>section:nth-of-type(2){background:var(--prof-surface)!important;border-width:0 0 0 5px!important}
+html:root[data-prof-familia="rich"] #detalhe{border:0!important;border-inline-start:5px solid var(--prof-accent)!important;padding-top:0!important;overflow:hidden}
+html:root[data-prof-familia="rich"] #detalhe>h2{margin:0 calc(-1 * var(--prof-pad)) 19px!important;padding:15px var(--prof-pad)!important;background:var(--prof-raised);border-radius:0 3px 0 0;letter-spacing:.075em!important}
+html:root[data-prof-familia="rich"] #lista .item{border-radius:13px 4px 13px 4px!important;border:0!important;border-bottom:1px solid var(--prof-edge)!important}
+html:root[data-prof-familia="rich"] #lista .item[aria-current="true"]{border-inline-start:4px solid var(--prof-accent)!important}
+html:root[data-prof-familia="rich"] #corpo>.note{padding:20px;border-radius:13px 4px 13px 4px!important}
+html:root[data-prof-familia="texture"] main>.panel{background:var(--prof-surface)!important;border-block:1px solid var(--prof-edge)!important;border-inline:0!important;border-radius:0!important}
+html:root[data-prof-familia="texture"] main>section h2{font-family:Georgia,serif!important;font-size:15px!important;padding-bottom:10px;border-bottom:1px solid var(--prof-edge);letter-spacing:.045em!important}
+html:root[data-prof-familia="texture"] #lista .item{border-radius:0!important;border:0!important;border-bottom:1px solid var(--prof-edge)!important}
+html:root[data-prof-familia="texture"] #lista .item[aria-current="true"]{border-inline-start:4px solid var(--prof-accent)!important}
+html:root[data-prof-familia="texture"] #corpo>h3{font-family:Georgia,serif!important;font-size:23px!important;font-weight:540!important}
+html:root[data-prof-familia="texture"] #corpo>.note{border-radius:2px!important;padding:19px 22px}
+html:root[data-prof-familia="cover"] main>section:first-of-type{background:var(--prof-raised)!important;border:0!important;border-radius:11px!important;box-shadow:0 4px 15px #152e4011!important}
+html:root[data-prof-familia="cover"] main>section:nth-of-type(2){border:0!important;border-top:4px solid var(--prof-accent)!important}
+html:root[data-prof-familia="cover"] #detalhe{border:0!important;border-top:4px solid var(--prof-accent)!important}
+html:root[data-prof-familia="split"] main>section:first-of-type{background:var(--prof-raised)!important;border:0!important;border-top:5px solid var(--prof-accent)!important;border-radius:13px!important}
+html:root[data-prof-familia="split"] main>section:nth-of-type(2){border:0!important;border-left:4px solid var(--prof-accent)!important;border-radius:13px!important}
+html:root[data-prof-familia="split"] #detalhe{border:0!important;border-top:5px solid var(--prof-accent)!important}
+html:root[data-prof-familia="split"] #detalhe>h2{background:var(--prof-raised);padding:11px 13px;border-radius:6px}
+html:root[data-prof-familia="purple"] main>.panel{border-width:0 0 0 6px!important;border-radius:8px!important;border-color:var(--prof-accent)!important}
+html:root[data-prof-familia="purple"] main>section:first-of-type{background:var(--prof-raised)!important}
+html:root[data-prof-familia="purple"] #detalhe>h2{background:var(--prof-raised);padding:11px 16px;border-radius:4px}
+@media(max-width:960px){
+html:root[data-prof-geometria] main{grid-template-areas:"paciente" "catalogo" "registro";grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto auto}
+html:root[data-prof-geometria="editorial"] main>section:first-of-type{display:block}
+html:root[data-prof-geometria="editorial"] main>section:first-of-type h2{margin:0 0 15px!important}
+html:root[data-prof-geometria="editorial"] main>section:first-of-type .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:620px){
+html:root[data-prof-familia="photo"] header{min-height:130px!important;grid-template-columns:minmax(0,1fr);grid-template-areas:"tools" "title";padding:16px 16px 19px!important}
+html:root[data-prof-familia="photo"] header h1{max-width:100%!important;font-size:clamp(28px,7.2vw,38px)!important}
+html:root[data-prof-familia="photo"] header::before{opacity:.4;width:47%;inset:0 0 0 auto;background-image:var(--prof-art)!important}
+html:root[data-prof-familia="photo"] header::after{inset:auto auto 9px 18px;width:34px;height:2px}
+html:root[data-prof-familia="dashboard"] #detalhe>h2,html:root[data-prof-familia="rich"] #detalhe>h2{margin-inline:-17px!important;padding-inline:17px!important}
+html:root[data-prof-familia="dashboard"] main>section:nth-of-type(2) h2{margin-inline:-17px!important;padding-inline:17px!important}
+html:root[data-prof-familia="dashboard"] main>section:nth-of-type(2){padding:0 17px 17px!important}
+html:root[data-prof-familia="dashboard"] #detalhe,html:root[data-prof-familia="rich"] #detalhe{padding-top:0!important}
+html:root[data-prof-familia="scientific"] #corpo>.note,html:root[data-prof-familia="editorial"] #corpo>.note{padding:14px 13px!important}
+html:root[data-biblioteca-passo="a"] main>section:first-of-type .grid{grid-template-columns:minmax(0,1fr)!important}
+html:root[data-biblioteca-passo="b"] main>section:first-of-type .grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+}
+}
+/* Revisão estrutural efetiva 17:13: seis arquiteturas distintas (as variantes
+   semelhantes não estão mais no catálogo ativo). Mantém a ordem DOM paciente, busca, ficha. */
+@media screen and (forced-colors:none){
+/* Minimalista único — um L funcional: ficha à esquerda sob paciente, catálogo
+   à direita abrangendo ambas as linhas, sem repositionar foco ou esconder texto. */
+html:root[data-prof-geometria="minimal"] main{
+ grid-template-columns:minmax(0,1.58fr) minmax(300px,.82fr);
+ grid-template-areas:"paciente catalogo" "registro catalogo";grid-template-rows:max-content 1fr;align-content:start;
+}
+html:root[data-prof-geometria="minimal"] main>section:first-of-type .grid{grid-template-columns:minmax(140px,.45fr) minmax(180px,1fr);max-width:none}
+html:root[data-prof-familia="minimal"] main>section:nth-of-type(2){border:0!important;border-inline-start:1px solid var(--prof-edge)!important;padding-inline-start:22px!important}
+html:root[data-prof-familia="minimal"] #detalhe{border:0!important;border-top:2px solid var(--prof-ink)!important}
+html:root[data-prof-familia="minimal"] #lista .item{border-radius:0!important;border-width:0 0 1px!important}
+html:root[data-prof-familia="minimal"] #lista .item[aria-current="true"]{border-inline-start:3px solid var(--prof-accent)!important}
+/* Editorial: patient and catalog visually share one top rail. Catalog's two
+   existing controls side by side, results arranged in two readable columns.
+   Record is a full-width article below; independent details form a two-column index. */
+html:root[data-prof-geometria="editorial"] main{
+ grid-template-columns:minmax(310px,.62fr) minmax(0,1.54fr);
+ grid-template-areas:"paciente catalogo" "registro registro";grid-template-rows:max-content auto;
+ column-gap:0!important;border:0;
+}
+html:root[data-prof-geometria="editorial"] main>section:first-of-type{
+ display:block;align-self:stretch;padding:19px 24px!important;border:0!important;border-radius:8px 0 0 8px!important;
+ background:var(--prof-raised)!important;border-inline-end:1px solid var(--prof-edge)!important;
+ box-shadow:0 4px 16px #2d352511!important;
+}
+html:root[data-prof-geometria="editorial"] main>section:first-of-type h2{margin:0 0 15px!important}
+html:root[data-prof-geometria="editorial"] main>section:first-of-type .grid{grid-template-columns:minmax(0,1fr);gap:13px}
+html:root[data-prof-geometria="editorial"] main>section:nth-of-type(2){
+ display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);grid-template-areas:"title title" "busca filtros" "lista lista" "contagem contagem";gap:11px 18px;
+ align-self:stretch;border:0!important;border-radius:0 8px 8px 0!important;padding:19px 24px!important;
+ background:var(--prof-raised)!important;box-shadow:0 4px 16px #2d352511!important;
+}
+html:root[data-prof-geometria="editorial"] main>section:nth-of-type(2)>h2{grid-area:title;margin:0!important}
+html:root[data-prof-geometria="editorial"] #busca-wrap{grid-area:busca;align-self:end}
+html:root[data-prof-geometria="editorial"] .filtros{grid-area:filtros;margin:0;align-self:end}
+html:root[data-prof-geometria="editorial"] #lista{grid-area:lista;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:start;gap:10px;margin:0;max-height:235px}
+html:root[data-prof-geometria="editorial"] #lista .item{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;margin:0;padding:11px 10px!important;background:var(--prof-surface)!important;border-radius:4px!important;border-width:0 0 1px!important}
+html:root[data-prof-geometria="editorial"] #lista .item[aria-current="true"]{border-inline-start:4px solid var(--prof-accent)!important}
+html:root[data-prof-geometria="editorial"] #contagem{grid-area:contagem;margin:0}
+html:root[data-prof-geometria="editorial"] #detalhe{padding:22px clamp(20px,4vw,58px)!important}
+html:root[data-prof-geometria="editorial"] #detalhe #corpo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:20px;align-items:start}
+html:root[data-prof-geometria="editorial"] #detalhe #corpo>*{grid-column:1/-1}
+html:root[data-prof-geometria="editorial"] #detalhe #corpo>details{grid-column:auto}
+html:root[data-prof-geometria="editorial"] #detalhe #corpo>details[open]{grid-column:1/-1}
+html:root[data-prof-geometria="editorial"] #detalhe #corpo>.note{padding:20px 26px;max-width:none}
+html:root[data-biblioteca-estrutura="prof-19"] header{min-height:194px!important;row-gap:42px;background:var(--prof-surface)!important}
+html:root[data-biblioteca-estrutura="prof-19"] header::before{height:56%;width:100%;background-image:linear-gradient(90deg,#21403599,transparent 65%),var(--prof-art)!important;background-position:68% 53%!important}
+html:root[data-biblioteca-estrutura="prof-19"] header h1{font-size:clamp(30px,3.25vw,49px)!important}
+/* Texture: one-column reading flow; search and clinical filter share a row,
+   list becomes multi-card grid with stable complete data, without clipping. */
+html:root[data-prof-geometria="texture"] main>section:nth-of-type(2){
+ display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-areas:"title title" "busca filtros" "lista lista" "contagem contagem";gap:11px 18px;
+}
+html:root[data-prof-geometria="texture"] main>section:nth-of-type(2)>h2{grid-area:title;margin:0!important}
+html:root[data-prof-geometria="texture"] #busca-wrap{grid-area:busca;align-self:end}
+html:root[data-prof-geometria="texture"] .filtros{grid-area:filtros;margin:0;align-self:end}
+html:root[data-prof-geometria="texture"] #lista{grid-area:lista;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:11px;max-height:240px;margin:0}
+html:root[data-prof-geometria="texture"] #lista .item{margin:0;display:grid;grid-template-columns:minmax(0,1fr) auto;min-height:76px;align-items:center;border:1px solid var(--prof-edge)!important;border-radius:2px!important;padding:11px!important}
+html:root[data-prof-geometria="texture"] #lista .item[aria-current="true"]{border-inline-start:4px solid var(--prof-accent)!important}
+html:root[data-prof-geometria="texture"] #contagem{grid-area:contagem;margin:0}
+html:root[data-prof-geometria="texture"] #detalhe #corpo>h3{border-bottom:1px solid var(--prof-edge);padding-bottom:12px}
+/* At narrow widths, all architectures preserve accessible natural vertical order. */
+@media(max-width:960px){
+html:root[data-prof-geometria="minimal"] main,html:root[data-prof-geometria="editorial"] main{grid-template-areas:"paciente" "catalogo" "registro";grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto auto;gap:var(--prof-gap)!important}
+html:root[data-prof-geometria="minimal"] main>section:nth-of-type(2){border:0!important;padding-inline-start:var(--prof-pad)!important}
+html:root[data-prof-geometria="editorial"] main>section:first-of-type,html:root[data-prof-geometria="editorial"] main>section:nth-of-type(2){border-radius:8px!important;border:0!important;align-self:start}
+html:root[data-prof-geometria="editorial"] main>section:first-of-type .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+html:root[data-prof-geometria="texture"] #lista{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:620px){
+html:root[data-prof-geometria="editorial"] main>section:nth-of-type(2),html:root[data-prof-geometria="texture"] main>section:nth-of-type(2){
+ grid-template-columns:minmax(0,1fr);grid-template-areas:"title" "busca" "filtros" "lista" "contagem";gap:10px
+}
+html:root[data-prof-geometria="editorial"] #lista,html:root[data-prof-geometria="texture"] #lista{grid-template-columns:minmax(0,1fr);max-height:385px}
+html:root[data-prof-geometria="editorial"] #detalhe #corpo{display:block}
+html:root[data-prof-geometria="editorial"] #detalhe #corpo>.note{padding:14px 13px!important}
+html:root[data-prof-geometria="minimal"] main>section:first-of-type .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+html:root[data-biblioteca-estrutura="prof-19"] header{min-height:135px!important;row-gap:8px}
+html:root[data-biblioteca-estrutura="prof-19"] header::before{height:41%;opacity:.45}
+html:root[data-biblioteca-estrutura="prof-19"] header h1{font-size:clamp(28px,7.2vw,38px)!important}
+html:root[data-biblioteca-passo="a"] main>section:first-of-type .grid{grid-template-columns:minmax(0,1fr)!important}
+html:root[data-biblioteca-passo="b"] main>section:first-of-type .grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+}
+}
+
+@media screen and (forced-colors:none){@media(min-width:621px){html:root[data-prof-geometria="texture"] #lista{grid-template-columns:repeat(auto-fit,minmax(min(235px,100%),1fr))}html:root[data-prof-geometria="editorial"] #lista{grid-template-columns:repeat(auto-fit,minmax(min(220px,100%),1fr))}}}
+@media screen and (forced-colors:none) and (min-width:1200px){
+/* Deliberate background rail for compact left/central bento cards; no artificial
+   equal-height clinical boxes and no inserted content. The record remains full height. */
+html:root[data-prof-familia="rich"] main{position:relative;isolation:isolate}
+html:root[data-prof-familia="rich"] main::before{content:"";position:absolute;inset:0 auto 0 0;width:51%;z-index:-1;border-radius:18px 4px 18px 4px;pointer-events:none;
+ background:linear-gradient(color-mix(in srgb,var(--ivac-bg) 97%,transparent),color-mix(in srgb,var(--ivac-bg) 88%,transparent)),var(--prof-art);
+ background-position:left top,left bottom;background-size:cover,520px auto;background-repeat:no-repeat,repeat-y;
+}
+}
+/* Modo noturno: conservar a identidade escura do masthead e das faixas do
+   dashboard; não inverter para componentes brancos. Suavizar a luminância
+   do desenho acadêmico sem alterar sua geometria, título ou controles. */
+@media screen and (forced-colors:none){
+html:root[data-prof-familia="dashboard"][style*="color-scheme: dark"] header{
+ background:color-mix(in srgb,var(--prof-surface) 86%,#122839)!important;color:var(--prof-ink)!important;
+}
+html:root[data-prof-familia="dashboard"][style*="color-scheme: dark"] header h1{color:var(--prof-ink)!important}
+html:root[data-prof-familia="dashboard"][style*="color-scheme: dark"] header::before{
+ background-image:linear-gradient(color-mix(in srgb,var(--prof-surface) 55%,transparent),color-mix(in srgb,var(--prof-surface) 55%,transparent)),var(--prof-art)!important;
+}
+html:root[data-prof-familia="dashboard"][style*="color-scheme: dark"] main>section:nth-of-type(2) h2{
+ background:var(--ivac-bg)!important;color:var(--prof-ink)!important;box-shadow:inset 0 -1px var(--prof-edge);
+}
+html:root[data-prof-familia="scientific"][style*="color-scheme: dark"] header::before{
+ background-image:linear-gradient(color-mix(in srgb,var(--prof-surface) 81%,transparent),color-mix(in srgb,var(--prof-surface) 81%,transparent)),var(--prof-art)!important;opacity:.22;
+}
+}
+/* Original warm marble in night mode: preserve artwork and shape, but all
+   surfaces must actually stay dark. Theme tokens continue to drive the colors. */
+@media screen and (forced-colors:none){
+html:root:root:root:root:root:root[data-ivac-paleta-original="escuro"]:not([data-ivac-design]){
+ --prof-marble-night-surface:color-mix(in srgb,var(--ivac-superficie,#272320) 79%,#50382e);
+ --prof-marble-night-raised:color-mix(in srgb,var(--ivac-superficie,#272320) 67%,#5a4136);
+ --prof-marble-night-text:var(--ivac-texto,#f4ede5);
+}
+html:root:root:root:root:root:root[data-ivac-paleta-original="escuro"]:not([data-ivac-design]) header{
+ background:var(--prof-marble-night-surface)!important;color:var(--prof-marble-night-text)!important;
+}
+html:root:root:root:root:root:root[data-ivac-paleta-original="escuro"]:not([data-ivac-design]) main>.panel,
+html:root:root:root:root:root:root[data-ivac-paleta-original="escuro"]:not([data-ivac-design]) footer{
+ background:var(--prof-marble-night-surface)!important;color:var(--prof-marble-night-text)!important;
+}
+html:root:root:root:root:root:root[data-ivac-paleta-original="escuro"]:not([data-ivac-design]) #lista .item{
+ background:var(--prof-marble-night-surface)!important;color:var(--prof-marble-night-text)!important;
+}
+html:root:root:root:root:root:root[data-ivac-paleta-original="escuro"]:not([data-ivac-design]) #lista .item:is(:hover,[aria-current="true"]){
+ background:var(--prof-marble-night-raised)!important;color:var(--prof-marble-night-text)!important;border-inline-start-color:#dcab8c!important;
+}
+html:root:root:root:root:root:root[data-ivac-paleta-original="escuro"]:not([data-ivac-design]) #lista .item :is(.nm,.dos){
+ color:var(--prof-marble-night-text)!important;-webkit-text-fill-color:currentColor!important;
+}
+html:root:root:root:root:root:root[data-ivac-paleta-original="escuro"]:not([data-ivac-design]) :is(header h1,main h2,main label,main .hint,#corpo>h3,#corpo>.sub,footer p){
+ color:var(--prof-marble-night-text)!important;
+}
+}
+/* No mobile default, preserve the two-part marble header. Title stays within
+   the cream/graphite reading panel, not under the terracotta artwork. */
+@media screen and (forced-colors:none) and (max-width:620px){
+ html:root:root:root:not([data-ivac-design]) header h1{
+  max-inline-size:calc(74% - 4px)!important;width:auto!important;
+  font-size:clamp(25px,7.1vw,31px)!important;line-height:1.08!important;
+  white-space:normal!important;overflow-wrap:normal!important;word-break:normal!important;
+ }
+ html:root:root:root:not([data-ivac-design]) header{min-height:144px!important}
+}
+
+/* Piloto v34: agrupamentos móveis fixos por arquitetura, preservando a ordem DOM. */
+@media screen and (forced-colors:none) and (max-width:620px){
+html:root[data-prof-geometria] main>section:first-of-type .grid{display:grid;grid-template-columns:minmax(0,1fr)!important;gap:13px;max-width:none}
+html:root[data-prof-geometria] main>section:first-of-type .field{min-width:0;min-inline-size:0}
+html:root[data-prof-geometria] main>section:first-of-type .field :is(input,select){min-width:0;width:100%!important;max-width:100%!important}
+html:root[data-prof-geometria] main>section:first-of-type .field .hint{overflow-wrap:anywhere}
+html:root:is([data-prof-geometria="scientific"],[data-prof-geometria="rich"]) main>section:first-of-type .field:first-child{display:grid;grid-template-columns:minmax(0,68px) minmax(0,1fr);grid-template-areas:'rotulo valor' 'aviso aviso';align-items:center;gap:6px 10px}
+html:root:is([data-prof-geometria="scientific"],[data-prof-geometria="rich"]) main>section:first-of-type .field:first-child>label{grid-area:rotulo}
+html:root:is([data-prof-geometria="scientific"],[data-prof-geometria="rich"]) main>section:first-of-type .field:first-child>input{grid-area:valor}
+html:root:is([data-prof-geometria="scientific"],[data-prof-geometria="rich"]) main>section:first-of-type .field:first-child>.hint{grid-area:aviso}
+html:root:is([data-prof-geometria="editorial"],[data-prof-geometria="texture"]) main>section:first-of-type{display:grid;grid-template-columns:minmax(0,70px) minmax(0,1fr);grid-template-areas:'titulo peso' 'idade idade';align-items:start;gap:14px 10px}
+html:root:is([data-prof-geometria="editorial"],[data-prof-geometria="texture"]) main>section:first-of-type>.grid{display:contents}
+html:root:is([data-prof-geometria="editorial"],[data-prof-geometria="texture"]) main>section:first-of-type>h2{grid-area:titulo;letter-spacing:0!important;overflow-wrap:normal;font-size:12px!important;margin:0!important}
+html:root:is([data-prof-geometria="editorial"],[data-prof-geometria="texture"]) main>section:first-of-type>h2::before{display:block;margin:0 0 5px;border:0;padding:0}
+html:root:is([data-prof-geometria="editorial"],[data-prof-geometria="texture"]) main>section:first-of-type>.grid>.field:first-child{grid-area:peso}
+html:root:is([data-prof-geometria="editorial"],[data-prof-geometria="texture"]) main>section:first-of-type>.grid>.field:nth-child(2){grid-area:idade}
+html:root[data-prof-geometria] #lista .item{display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,38%);grid-template-areas:'dados apresentacao';align-items:center;gap:8px;min-width:0;overflow-wrap:anywhere}
+html:root[data-prof-geometria] #lista .item>span:first-child{grid-area:dados;min-width:0}
+html:root[data-prof-geometria] #lista .item>.tag{grid-area:apresentacao;max-inline-size:100%;white-space:normal!important;overflow-wrap:anywhere;min-width:0;text-align:center;justify-self:end}
+html:root:is([data-prof-geometria="minimal"],[data-prof-geometria="scientific"],[data-prof-geometria="editorial"]) #lista .item{grid-template-columns:minmax(0,1fr);grid-template-areas:'dados' 'apresentacao';align-items:start}
+html:root:is([data-prof-geometria="minimal"],[data-prof-geometria="scientific"],[data-prof-geometria="editorial"]) #lista .item>.tag{justify-self:start;text-align:left}
+}
