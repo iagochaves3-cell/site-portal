@@ -7,6 +7,7 @@
   var CSS = '[data-obs-peso]{display:block!important;position:static!important;float:none!important;width:auto!important;max-width:100%!important;min-width:0!important;height:auto!important;margin:4px 0 0!important;padding:0!important;border:0!important;background:none!important;grid-column:1/-1!important;flex:0 0 auto!important;text-align:left!important;user-select:none!important;-webkit-user-select:none!important;pointer-events:none!important}' +
     '[data-obs-peso]::before{content:"' + TXT + '";display:block;font:600 12px/1.35 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:normal;text-transform:none;color:inherit;opacity:.9;white-space:normal}' +
     '[data-obs-peso=estreito]{width:0!important;min-width:100%!important}' +
+    '[data-obs-peso][data-antes]{margin:0 0 6px!important}' +
     '[data-obs-peso=linha]::before{content:"Peso: ' + TXT.charAt(0).toLowerCase() + TXT.slice(1) + '"}' +
     '@media print{[data-obs-peso]{display:none!important}}';
   var FORA = /^\S*(o )?peso\s+(molecular|espec[ií]fico|predito|relativo)/i, feitos = new WeakMap(), t = 0;
@@ -58,18 +59,21 @@
     var v = vizinhos(e), m = medida(e, v), b = lugar(e), op = [], k = e, l, u;
     if (b) {
       while (k.parentElement !== b) k = k.parentElement;
-      op.push(['', 0, function () { k.insertAdjacentElement('afterend', o); }], ['', 6, function () { k.insertAdjacentElement('beforebegin', o); }], ['', 3, function () { b.appendChild(o); }]);
+      op.push(['', 0, function () { k.insertAdjacentElement('afterend', o); }], ['', 6, function () { k.insertAdjacentElement('beforebegin', o); }, 1], ['', 3, function () { b.appendChild(o); }]);
       u = b.lastElementChild;
       if (u && u !== k && !u.contains(e) && /^(SMALL|SPAN|P|EM)$/.test(u.tagName) && getComputedStyle(u).position !== 'absolute') op.push(['', 4, function () { u.insertAdjacentElement('afterbegin', o); }]);
     }
-    op.slice().forEach(function (x) { op.push(['estreito', x[1] + 8, x[2]]); });
+    op.slice().forEach(function (x) { op.push(['estreito', x[1] + 8, x[2], x[3]]); });
     /* Reserva: logo abaixo da linha inteira de campos. */
     l = b || e; while (l.parentElement && l.parentElement !== document.body && linha(l.parentElement)) l = l.parentElement;
     if (v.length) while (l.parentElement && l.parentElement !== document.body && !v.every(function (x) { return l.contains(x); })) l = l.parentElement;
     op.push(['linha', 20, function () { l.insertAdjacentElement('afterend', o); }]);
     var melhor = null, menor = 1e9;
-    op.forEach(function (x) { o.setAttribute('data-obs-peso', x[0]); x[2](); var c = custo(e, o, v, m) + x[1]; if (c < menor) { menor = c; melhor = x; } o.remove(); });
-    o.setAttribute('data-obs-peso', melhor[0]); melhor[2]();
+    function aplica(x) { o.setAttribute('data-obs-peso', x[0]); if (x[3]) o.setAttribute('data-antes', ''); else o.removeAttribute('data-antes'); x[2](); }
+    op.forEach(function (x) { aplica(x); var c = custo(e, o, v, m) + x[1]; if (c < menor) { menor = c; melhor = x; } o.remove(); });
+    aplica(melhor);
+    /* Mesma cor do rótulo do campo, para ler bem em qualquer tema. */
+    var rt = e.labels && e.labels[0]; if (rt) { rt = [].find.call(rt.querySelectorAll('span,strong,b'), function (x) { return x !== o && !x.contains(e) && /^\s*peso/i.test(x.textContent); }) || rt; o.style.color = ''; if (melhor[0] !== 'linha') o.style.color = getComputedStyle(rt).color; }
   }
   function estilo() {
     if (window.__obsPesoCss) return; window.__obsPesoCss = 1;
