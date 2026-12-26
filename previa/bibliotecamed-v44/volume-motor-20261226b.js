@@ -307,9 +307,9 @@
   }
   // Maior vazão que respeita o tempo mínimo das duas pontas da dose; arredonda para baixo.
   function bombaMax(R, x) { var m = x.m[0]; return Math.floor(Math.min(m.a / R.tmin[0], m.b / R.tmin[1]) * 600 + 1e-6) / 10; }
-  function htmlEsquema(R, estado) {
+  function htmlEsquema(R, estado, peso) {
     var e = R.e, D = R.dose, h = '<div data-esquema style="border-top:1px solid var(--line);padding-top:12px;margin-top:4px"><h3>' + esc(tituloEsquema(e)) + '</h3>', c = '', inj;
-    if (estado === null) h += '<p class="muted">' + (e.id && e.ps ? 'Informe idade e peso' : e.id ? 'Informe a idade' : 'Informe o peso') + ' para confirmar se esta é a faixa do paciente.</p>';
+    if (estado === null) h += '<p class="muted">' + confirmar(e, peso) + '</p>';
     if (e.idn) h += '<p class="muted" data-alerta>' + esc(e.idn) + '</p>';
     if (!D.ok) {
       h += '<div class="note" role="status">Informe o peso para ver a dose e o volume. Dose da fonte: ' + esc(formula(e)) + '.</div>';
@@ -374,7 +374,19 @@
     });
   }
   function linhaFonte(e) { return tituloEsquema(e) + ': ' + formula(e) + (limites(e) ? ' (máx. ' + limites(e) + ')' : ''); }
-  // Sem a idade (ou o peso) que escolhe a faixa, nenhuma conta aparece como se fosse a do paciente.
+  // Sem a idade (ou o peso) que escolhe entre faixas que se excluem, nenhuma conta aparece como se fosse a do paciente.
+  // Com uma faixa só, a conta segue na tela com o pedido para confirmar a idade ou o peso.
+  function separadas(a, b) {
+    if (!a || !b) return false;
+    var ini = Math.max(a[0] == null ? -Infinity : a[0], b[0] == null ? -Infinity : b[0]), fim = Math.min(a[1] == null ? Infinity : a[1], b[1] == null ? Infinity : b[1]);
+    return ini >= fim;
+  }
+  function pendentes(A) {
+    var L = A.sim.filter(function (x) { return x.s === null; });
+    var conflito = !!A.f.semIdade || L.some(function (x, i) { return L.some(function (y, k) { return k > i && (separadas(x.R.e.id, y.R.e.id) || separadas(x.R.e.ps, y.R.e.ps)); }); });
+    return conflito ? L : [];
+  }
+  function confirmar(e, peso) { return (e.id && e.ps && !pos(peso) ? 'Informe a idade e o peso' : e.id ? 'Informe a idade' : 'Informe o peso') + ' para confirmar se esta é a faixa do paciente.'; }
   function pedido(L, peso) {
     var i = L.some(function (x) { return x.R.e.id && !(x.R.e.ps && !pos(peso)); }), p = L.some(function (x) { return x.R.e.ps && !pos(peso) && !x.R.e.id; });
     var d = L.some(function (x) { return x.R.e.id && x.R.e.ps && !pos(peso); });
@@ -384,13 +396,13 @@
     var A = analisar(r, peso, idade); if (!A) return '';
     var h = '';
     if (A.f.falta) h += '<div class="warnbox"><strong>Sem conta automática nesta ficha.</strong> ' + esc(A.f.falta.charAt(0).toUpperCase() + A.f.falta.slice(1)) + '.</div>';
-    else if (!A.sim.length) h += alerta(['A fonte desta ficha não traz dose para a idade ou o peso informados. Veja abaixo as faixas que ela traz.'], true);
+    else if (!A.sim.length) h += '<div class="warnbox"><strong>A fonte desta ficha não traz dose para a idade ou o peso informados.</strong> Veja abaixo as faixas que ela traz.</div>';
     if (A.f.rev) h += '<div class="note" data-alerta><strong>Dose revista</strong><p>' + esc(A.f.rev) + '</p></div>';
     if (A.f.comp) h += '<p class="muted">A dose se refere a: ' + esc(A.f.comp) + '.</p>';
-    var pend = A.sim.filter(function (x) { return x.s === null; });
-    A.sim.forEach(function (x) { if (x.s !== null) h += htmlEsquema(x.R, x.s); });
+    var pend = pendentes(A);
+    A.sim.forEach(function (x) { if (pend.indexOf(x) < 0) h += htmlEsquema(x.R, x.s, peso); });
     if (pend.length) h += '<div class="note" role="status"><strong>' + esc(pedido(pend, peso)) + '</strong>' + (A.f.semIdade ? '<p>' + esc(A.f.semIdade) + '</p>' : '') + (A.f.semIdadeTela ? '<p data-alerta>' + esc(A.f.semIdadeTela) + '</p>' : '') + '<ul class="tight">' + pend.map(function (x) { return '<li>' + esc(linhaFonte(x.R.e)) + '</li>'; }).join('') + '</ul></div>' +
-      '<details data-sem-faixa><summary>Ver a conta de cada faixa mesmo assim</summary>' + pend.map(function (x) { return htmlEsquema(x.R, x.s); }).join('') + '</details>';
+      '<details data-sem-faixa><summary>Ver a conta de cada faixa mesmo assim</summary>' + pend.map(function (x) { return htmlEsquema(x.R, x.s, peso); }).join('') + '</details>';
     if (A.nao.length) h += '<details' + (A.sim.length ? '' : ' open') + '><summary>Outras faixas da fonte, fora da idade ou do peso informado</summary><ul class="tight">' + A.nao.map(function (e) { return '<li>' + esc(linhaFonte(e)) + '</li>'; }).join('') + '</ul></details>';
     var o = outras(r, A.f);
     if (o.length) h += '<details data-outras-apresentacoes><summary>Outras apresentações deste medicamento, sem volume aqui</summary><ul class="tight">' + o.map(function (x) { return '<li>' + esc(x.n) + ': ' + esc(x.por) + '</li>'; }).join('') + '</ul></details>';
@@ -401,12 +413,13 @@
     var A = analisar(r, peso, idade), L = []; if (!A) return L;
     if (!A.f.falta && !A.sim.length) return ['', 'A fonte desta ficha não traz dose para a idade ou o peso informados.'];
     if (A.f.falta) { L.push(A.f.falta.charAt(0).toUpperCase() + A.f.falta.slice(1) + '.'); return L; }
-    var pend = A.sim.filter(function (x) { return x.s === null; });
+    var pend = pendentes(A);
     if (pend.length) { L.push('', pedido(pend, peso)); if (A.f.semIdade) L.push(A.f.semIdade); pend.forEach(function (x) { L.push('- ' + linhaFonte(x.R.e)); }); }
     A.sim.forEach(function (x) {
-      if (x.s === null) return;
+      if (pend.indexOf(x) >= 0) return;
       var R = x.R, e = R.e, D = R.dose;
       L.push('', tituloEsquema(e));
+      if (x.s === null) L.push(confirmar(e, peso));
       if (!D.ok) { L.push('Dose da fonte: ' + formula(e)); return; }
       if (D.hora) {
         L.push('Dose: ' + faixa(D.bruto[0], D.bruto[1]) + ' ' + e.u + (e.t === 'min' ? '/min' : '/h'));
@@ -453,5 +466,5 @@
   }
   function idadeServe(id, meses) { var f = ficha(id); return !!f && f.e.some(function (e) { return e.id && serve({id:e.id}, null, meses) === 1; }); }
 
-  raiz.BIBLIOTECA_VOLUME = {versao:'2026-12-24', dados:DADOS, ficha:ficha, analisar:analisar, resolver:resolver, dose:dose, medir:medir, concentracao:concentracao, conv:conv, superficie:superficie, tempoMinimo:tempoMinimo, serve:serve, dosavel:dosavel, html:html, texto:texto, via:viaFicha, viaPaciente:viaPaciente, resumoLista:resumoLista, etiqueta:etiqueta, idadeServe:idadeServe, formula:formula, n:n};
+  raiz.BIBLIOTECA_VOLUME = {versao:'2026-12-24', dados:DADOS, ficha:ficha, analisar:analisar, resolver:resolver, dose:dose, medir:medir, concentracao:concentracao, conv:conv, superficie:superficie, tempoMinimo:tempoMinimo, pendentes:pendentes, serve:serve, dosavel:dosavel, html:html, texto:texto, via:viaFicha, viaPaciente:viaPaciente, resumoLista:resumoLista, etiqueta:etiqueta, idadeServe:idadeServe, formula:formula, n:n};
 })(typeof window !== 'undefined' ? window : globalThis);
