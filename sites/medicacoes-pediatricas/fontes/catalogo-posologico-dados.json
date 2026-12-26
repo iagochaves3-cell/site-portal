@@ -21338,7 +21338,7 @@
         {
           "id": "pdf-135-row-01",
           "row_index": 0,
-          "indication": "Dor moderada a intensa",
+          "indication": "Dor moderada a intensa — bula brasileira (Codein)",
           "population": "Adolescentes ≥12 anos - uso restrito",
           "dose_text": "CODEÍNA solução oral: 0,5-1 mg/kg/dose VO a cada 4-6 h, reduzindo a dose calculada/omitindo tomadas para NÃO ultrapassar 60 mg no total de 24 h, teto pediátrico da bula brasileira consultada. Dor aguda: menor período possível, com reavaliação e retirada à melhora; bula descreve até cerca de 4 dias.",
           "route": null,
@@ -21382,6 +21382,24 @@
               "respiratória. O teto 60 mg/DIA não é 60 mg/dose."
             ]
           }
+        },
+        {
+          "id": "pdf-135-row-02",
+          "row_index": 1,
+          "indication": "Dor moderada a intensa — bula britânica (emc 11268)",
+          "population": "12 a 18 anos - uso restrito",
+          "dose_text": "CODEÍNA, bula britânica (emc 11268): 0,5-1 mg/kg/dose (30 a 60 mg) VO de 6 em 6 h, quando necessário, máximo 60 mg por dose e 240 mg por DIA, por no máximo 3 dias.",
+          "route": null,
+          "interval": null,
+          "duration": null,
+          "limits": null,
+          "restrictions": "Passa do teto da bula brasileira (60 mg por DIA); a escolha é do médico. Não usar <12 anos, após tonsilectomia/adenoidectomia em <18 anos, em metabolizador CYP 2D6 ultrarrápido, na amamentação ou com depressão respiratória.",
+          "notes": "Passa do teto da bula brasileira (60 mg por DIA); a escolha é do médico. Não usar <12 anos, após tonsilectomia/adenoidectomia em <18 anos, em metabolizador CYP 2D6 ultrarrápido, na amamentação ou com depressão respiratória.",
+          "status": "restricted",
+          "status_source": "added_2026_12_26_uk_smpc_emc_11268",
+          "source_refs": [
+            "S2"
+          ]
         }
       ],
       "monitoring_and_precautions": "Metabolismo imprevisível em morfina; monitorar ventilação e sedação. Evitar benzodiazepínicos e outros depressores. A apresentação comprimido desta bula não é indicada em pediatria.",
@@ -21391,6 +21409,12 @@
           "title": "Cristália - Codein, bula profissional",
           "url": "https://uploads.consultaremedios.com.br/drug_leaflet/pro/Bula-Codein-Profissional-Consulta-Remedios.pdf",
           "accessed_as_declared": "2026-09-13"
+        },
+        {
+          "id": "S2",
+          "title": "Bula britânica do fosfato de codeína, emc 11268, item 4.2 (revisão de 21/02/2026)",
+          "url": "https://www.medicines.org.uk/emc/product/11268/smpc",
+          "accessed_as_declared": "2026-12-26"
         }
       ],
       "clinical_validation_status": "documentary_extraction_only"
