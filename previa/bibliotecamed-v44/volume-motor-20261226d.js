@@ -1,6 +1,6 @@
 /* Volume por apresentação (24/12/2026).
  * A dose é a massa escrita na fonte; o mL é só a conta dose ÷ concentração.
- * Não cria dose, teto, intervalo ou diluição: tudo vem de volume-dados-20261226c.js.
+ * Não cria dose, teto, intervalo ou diluição: tudo vem de volume-dados-20261226d.js.
  * Alertas avisam e nunca travam; ficam só na tela (data-alerta sai da impressão e da cópia). */
 (function (raiz) {
   'use strict';
@@ -147,6 +147,13 @@
 
   /* Converte uma dose (duas pontas, unidade da dose) para a medida da apresentação. */
   function medir(p, e, d) {
+    var r = medirBase(p, e, d);
+    // Jato e cápsula de inalação não se dividem: a linha diz isso quando a conta não fecha em número inteiro.
+    if (r && /^(jato|inalação)$/.test(r.nome) && !r.obs && [r.a, r.b].some(function (x) { return Math.abs(x - Math.round(x)) > 1e-6; }))
+      r.obs = Math.floor(r.b + 1e-6) < Math.max(1, Math.ceil(r.a - 1e-6)) ? 'não dá ' + r.nome + ' inteir' + (r.nome === 'jato' ? 'o' : 'a') + ' nesta apresentação; ver outra' : r.nome === 'jato' ? 'usar só jatos inteiros' : 'usar só inalações inteiras';
+    return r;
+  }
+  function medirBase(p, e, d) {
     var u = e.u, r;
     if (!dosavel(u)) {                                   // a fonte já dá mL, gotas, jatos…
       r = {a:d[0], b:d[1], nome:u, direto:true};
@@ -474,7 +481,7 @@
         if (R.parte && e.fr) L.push(e.ptr + ': ' + faixa(R.parte[0], R.parte[1]) + ' ' + e.u);
         R.T.forEach(function (t, i) { if (t.parc) return L.push(t.rot + ': ' + faixa(t.d[0], t.d[1]) + ' ' + e.u); L.push((t.dia ? 'Dose total do dia: ' : e.pt ? e.ptr + ': ' : (e.tot || 'Dose') + ': ') + faixa(t.d[0], t.d[1]) + ' ' + (dosavel(e.u) ? base(e.u) : un(t.d[1], e.u)) + (t.dia ? '' : ' ' + porVez(R.T, i))); });
         R.prontos.forEach(function (y) { L.push('Solução a ' + n(y.x.c) + ' ' + y.x.u + '/mL (' + y.x.txt + '): ' + y.m.map(function (m, i) { return lerMedida(m) + (R.T.length > 1 || R.T[i].rot ? ' ' + porVez(R.T, i) : ''); }).join('; ')); });
-        R.linhas.forEach(function (l) { var s = (l.m || []).map(function (m, i) { return m && R.T[i].parc ? R.T[i].rot + ' = ' + lerMedida(m) : m ? lerMedida(m) + (R.T.length > 1 || R.T[i].dia || R.T[i].rot ? ' ' + porVez(R.T, i) : '') : ''; }).filter(Boolean).join('; '); if (s) L.push((R.prontos.length && /^inj/.test(l.p.k) ? 'Aspirar de ' : '') + l.p.n + (e.puro && /^inj/.test(l.p.k) ? ', pura' : '') + ': ' + s); });
+        R.linhas.forEach(function (l) { var s = (l.m || []).map(function (m, i) { return m && R.T[i].parc ? R.T[i].rot + ' = ' + lerMedida(m) : m ? lerMedida(m) + (R.T.length > 1 || R.T[i].dia || R.T[i].rot ? ' ' + porVez(R.T, i) : '') : ''; }).filter(Boolean).join('; '), o = (l.m || []).map(function (m) { return m && /jato|inala/.test(m.nome) && m.obs; }).filter(Boolean)[0]; if (s && o) s += ' (' + o + ')'; if (s) L.push((R.prontos.length && /^inj/.test(l.p.k) ? 'Aspirar de ' : '') + l.p.n + (e.puro && /^inj/.test(l.p.k) ? ', pura' : '') + ': ' + s); });
       }
       if (quandoTexto(e)) L.push('Intervalo: ' + quandoTexto(e));
       if (nebula(e) && D.hora) L.push('Nebulização contínua; não vai na veia.');
