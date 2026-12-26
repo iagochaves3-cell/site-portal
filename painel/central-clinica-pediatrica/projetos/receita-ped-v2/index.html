@@ -7,7 +7,7 @@
   <meta name="description" content="Central Clínica Pediátrica: acesso integrado às ferramentas, referências e projetos de urgência, emergência e terapia intensiva pediátrica do Dr. Iago Vildete Almeida Chaves.">
   <title>Receituário PED | Central Clínica Pediátrica</title>
   <link rel="stylesheet" href="/styles.css">
-  <script type="module" src="/app.js"></script>
+  <script type="module" src="/app.js?v=fusao-20261226"></script>
 <link rel="canonical" href="https://central-clinica-pediatrica.iagovalmeida.chatgpt.site/projetos/receita-ped-v2/">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 </head>
@@ -42,7 +42,8 @@
       <div class="global-search-wrap" role="search">
         <label class="sr-only" for="global-search">Buscar por projeto, tema, medicamento, diagnóstico ou procedimento</label>
         <svg class="search-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 4.5 4.5"/></svg>
-        <input id="global-search" type="search" placeholder="Projeto, tema, medicamento ou diagnóstico" autocomplete="off" spellcheck="false" aria-label="Buscar por projeto, tema, medicamento, diagnóstico ou procedimento">
+        <input id="global-search" type="search" placeholder="Projeto, tema, medicamento ou diagnóstico" autocomplete="off" spellcheck="false" aria-label="Buscar por projeto, tema, medicamento, diagnóstico ou procedimento" list="canonical-diagnoses">
+        <datalist id="canonical-diagnoses"></datalist>
         <button class="search-clear icon-button" id="clear-search" type="button" aria-label="Limpar busca" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m7 7 10 10M17 7 7 17"/></svg></button>
         <kbd class="search-shortcut" aria-hidden="true">/</kbd>
       </div>
