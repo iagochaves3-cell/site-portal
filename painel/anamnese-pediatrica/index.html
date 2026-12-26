@@ -7,6 +7,37 @@
   <meta name="description" content="Anamnese pediátrica com perguntas agrupadas, exame físico unificado e resumo clínico copiável.">
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230b0e14'/%3E%3Cpath d='M18 32h28M32 18v28' stroke='%23e7b76a' stroke-width='7' stroke-linecap='round'/%3E%3C/svg%3E">
   <link rel="stylesheet" href="./styles.css">
+<script id="virgula-decimal-20261226">
+/* Campo numérico aceita vírgula ou ponto (12,5 nunca vira 125). Não altera nenhuma conta. 26/12/2026 */
+(function () {
+  'use strict';
+  var P = HTMLInputElement.prototype, poe = Object.getOwnPropertyDescriptor(P, 'value').set, bom = new WeakMap();
+  function limites(el) {
+    var n = el.value === '' ? NaN : Number(el.value), a = el.getAttribute('min'), b = el.getAttribute('max'), m = '';
+    if (isFinite(n) && a !== null && a !== '' && n < Number(a)) { m = 'O valor mínimo é ' + a.replace('.', ',') + '.'; }
+    if (isFinite(n) && b !== null && b !== '' && n > Number(b)) { m = 'O valor máximo é ' + b.replace('.', ',') + '.'; }
+    el.setCustomValidity(m);
+  }
+  function troca(e) {
+    var el = e.target;
+    if (!(el instanceof HTMLInputElement) || el.type !== 'number') { return; }
+    var v = el.value;
+    el.type = 'text'; el.inputMode = 'decimal'; el.autocomplete = 'off';
+    if (el.value !== v) { poe.call(el, v); }
+    bom.set(el, v);
+  }
+  window.addEventListener('pointerdown', troca, true);
+  window.addEventListener('focusin', troca, true);
+  window.addEventListener('input', function (e) {
+    var el = e.target;
+    if (!(el instanceof HTMLInputElement) || !bom.has(el)) { return; }
+    var v = el.value, t = v.trim().replace(',', '.'), c = el.selectionStart;
+    if (!/^-?\d*\.?\d*$/.test(t)) { t = bom.get(el); c = t.length; }
+    if (t !== v) { poe.call(el, t); try { el.setSelectionRange(c, c); } catch (x) {} }
+    bom.set(el, t); limites(el);
+  }, true);
+})();
+</script>
 </head>
 <body>
   <header class="topbar">
