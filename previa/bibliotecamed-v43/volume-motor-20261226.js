@@ -390,7 +390,8 @@
   function resumoLista(id) {
     var f = ficha(id); if (!f) return '';
     if (!f.e.length) return 'sem conta automática, ver ficha';
-    return formula(f.e[0]) + (f.e.length > 1 ? ' e mais ' + (f.e.length - 1) + (f.e.length > 2 ? ' esquemas' : ' esquema') : '');
+    // Com mais de um esquema, a lista diz de quem é a dose mostrada (a do recém-nascido não pode parecer geral).
+    return (f.e.length > 1 && f.e[0].r ? f.e[0].r + ': ' : '') + formula(f.e[0]) + (f.e.length > 1 ? ' e mais ' + (f.e.length - 1) + (f.e.length > 2 ? ' esquemas' : ' esquema') : '');
   }
   function etiqueta(r) {
     var f = ficha(r.i), t = {}; if (!f) return '';
