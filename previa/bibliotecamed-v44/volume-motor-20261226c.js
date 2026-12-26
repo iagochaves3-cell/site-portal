@@ -1,6 +1,6 @@
 /* Volume por apresentação (24/12/2026).
  * A dose é a massa escrita na fonte; o mL é só a conta dose ÷ concentração.
- * Não cria dose, teto, intervalo ou diluição: tudo vem de volume-dados-20261226b.js.
+ * Não cria dose, teto, intervalo ou diluição: tudo vem de volume-dados-20261226c.js.
  * Alertas avisam e nunca travam; ficam só na tela (data-alerta sai da impressão e da cópia). */
 (function (raiz) {
   'use strict';
@@ -307,7 +307,50 @@
   }
   // Maior vazão que respeita o tempo mínimo das duas pontas da dose; arredonda para baixo.
   function bombaMax(R, x) { var m = x.m[0]; return Math.floor(Math.min(m.a / R.tmin[0], m.b / R.tmin[1]) * 600 + 1e-6) / 10; }
-  function htmlEsquema(R, estado, peso) {
+  /* ── volume de líquido alto para o peso ──
+   * Só avisa, só na tela, sem trava e sem limite inventado: mostra a conta em mL/kg e em mL/kg/h.
+   * Aparece quando o volume de uma vez chega ao de uma alíquota de expansão (10 mL/kg) ou quando a infusão passa
+   * de 4 mL/kg/h, a maior taxa da regra de manutenção. As duas referências são do Catálogo Pediátrico 548 (pasta FONTES), cloreto de sódio, 1 mês a 18 anos.
+   * Dose que a fonte já escreve em mL (soro, glicose, emulsão lipídica) fica fora: ali o volume é a própria dose.
+   * e.dur = [mín, máx, 1 se a fonte diz "pelo menos"] em minutos, quando o texto da fonte dá o tempo; e.volf = o que a fonte da ficha diz do volume. */
+  function manutencao(p) { return Math.min(100, 4 * Math.min(p, 10) + 2 * Math.max(0, Math.min(p - 10, 10)) + Math.max(0, p - 20)); }
+  function volumeAlto(R, peso, idade) {
+    var e = R.e, D = R.dose, i = idade === '' || idade == null ? null : Number(idade), L = [], fora = [];
+    if (!pos(peso) || !D.ok || e.u === 'mL' || !(e.via.indexOf('IV') >= 0 || e.via.indexOf('IO') >= 0)) return null;
+    var compara = i === null || i >= 1 && i <= 216, man = manutencao(peso), dur = e.dur, cont = /cont[ií]nu/.test(quandoTexto(e) + ' ' + (e.tempo || ''));
+    function poe(nome, a, b, hora, dia, vmax) {
+      var x = {nome:nome};
+      if (hora) { x.v = [a, b]; if (dur) x.t = [a * dur[0] / 60, b * dur[1] / 60]; }
+      else { x.t = [a, b]; if (dia && cont) x.v = [a / 24, b / 24]; else if (vmax) x.v = [vmax, vmax]; else if (dur) x.v = [a * 60 / dur[1], b * 60 / dur[0]]; }
+      x.dia = dia; x.max = !!vmax; x.min = !hora && !vmax && !!dur && !!dur[2];
+      ((!(dia && cont) && x.t && x.t[1] >= 10 * peso * (1 - 1e-9)) || ((hora || dia && cont) && compara && x.v[1] > 4 * peso * (1 + 1e-9)) ? L : fora).push(x);
+    }
+    if (D.hora) {
+      R.prontos.forEach(function (y) { poe('Solução a ' + n(y.x.c) + ' ' + y.x.u + '/mL', y.a, y.b, true); });
+      if (!R.prontos.length) R.linhas.forEach(function (l) { var m = l.m && l.m[0]; if (m && m.nome === 'mL' && /^inj/.test(l.p.k)) poe(l.p.n, m.a, m.b, true); });
+    } else {
+      var maior = function (ms) { var k = -1; ms.forEach(function (m, j) { if (m && m.nome === 'mL' && (k < 0 || m.b > ms[k].b)) k = j; }); return k; };
+      R.prontos.forEach(function (y) { var k = maior(y.m); if (k >= 0) poe('Solução a ' + n(y.x.c) + ' ' + y.x.u + '/mL', y.m[k].a, y.m[k].b, false, !!R.T[k].dia, R.tmin && bombaMax(R, y)); });
+      if (!R.prontos.length) R.linhas.forEach(function (l) { if (!l.m || !/^inj/.test(l.p.k)) return; var k = maior(l.m); if (k >= 0) poe(l.p.n, l.m[k].a, l.m[k].b, false, !!R.T[k].dia); });
+    }
+    return L.length ? {L:L, fora:fora, compara:compara, man:man} : null;
+  }
+  function linhaVolume(x, peso) {
+    var s = x.nome + ': ';
+    if (x.t) s += faixa(x.t[0], x.t[1]) + ' mL' + (x.dia ? ' no dia' : ' no total') + ', ou ' + faixa(x.t[0] / peso, x.t[1] / peso) + ' mL/kg';
+    if (x.v) s += (x.t ? '; ' : '') + (x.max ? 'na velocidade máxima, ' : x.min ? 'no tempo mínimo da fonte, ' : '') + faixa(x.v[0], x.v[1]) + ' mL/h, ou ' + faixa(x.v[0] / peso, x.v[1] / peso) + ' mL/kg/h';
+    return s + '.';
+  }
+  function htmlVolume(R, peso, idade) {
+    var A = volumeAlto(R, peso, idade); if (!A) return '';
+    var P = A.L.map(function (x) { return linhaVolume(x, peso); });
+    P.push('Aqui o limite pode passar a ser o líquido, e não só a dose. Avaliar o volume total, somando os outros soros.');
+    if (A.fora.length && R.prontos.length) P.push('Com menos líquido, também da fonte: ' + A.fora.map(function (x) { return linhaVolume(x, peso).replace(/^S/, 's').replace(/\.$/, ''); }).join('; ') + '.');
+    if (R.e.volf) P.push(R.e.volf);
+    if (A.compara) P.push('Para comparar: a manutenção para ' + n(peso) + ' kg é de ' + n(A.man) + ' mL/h, e cada alíquota de expansão tem 10 a 20 mL/kg (Catálogo Pediátrico 548, pasta FONTES). São referências, não limites desta dose.');
+    return '<div class="warnbox" data-alerta data-volume-alto><strong>Alerta: volume de líquido alto para o peso</strong><ul class="tight">' + P.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul></div>';
+  }
+  function htmlEsquema(R, estado, peso, idade) {
     var e = R.e, D = R.dose, h = '<div data-esquema style="border-top:1px solid var(--line);padding-top:12px;margin-top:4px"><h3>' + esc(tituloEsquema(e)) + '</h3>', c = '', inj;
     if (estado === null) h += '<p class="muted">' + confirmar(e, peso) + '</p>';
     if (e.idn) h += '<p class="muted" data-alerta>' + esc(e.idn) + '</p>';
@@ -321,7 +364,7 @@
       if (R.direto) c += kpi('Velocidade', qtd(R.direto[0], R.direto[1], 'mL') + '/h', 'infusão contínua', true);
       else if (e.t === 'min') c += kpi('Dose por hora', faixa(D.hora[0], D.hora[1]) + ' ' + e.u + '/h', 'dose por minuto × 60');
       R.prontos.forEach(function (x) { c += kpi('Velocidade na bomba', faixa(x.a, x.b) + ' mL/h', 'solução a ' + n(x.x.c) + ' ' + x.x.u + '/mL', true); });
-      h += '<div class="kpis">' + c + '</div>';
+      h += '<div class="kpis">' + c + '</div>' + htmlVolume(R, peso, idade);
       if (R.prontos.length) h += '<div class="note"><strong>Preparo da fonte</strong><ul class="tight">' + R.prontos.map(function (x) { return '<li>' + n(x.x.c) + ' ' + esc(x.x.u) + '/mL: ' + esc(x.x.txt) + '</li>'; }).join('') + '</ul></div>';
       var puro = R.linhas.filter(function (l) { return l.m; });
       if (puro.length) h += tabelaHora(puro, e.puro, nebula(e));
@@ -340,7 +383,7 @@
       c += kpi('Tempo mínimo de infusão', tempoTexto(R.tmin), (T.length > 1 ? 'da tomada maior, ' : '') + 'pela velocidade máxima da fonte');
       R.prontos.forEach(function (x) { c += kpi('Velocidade máxima na bomba', n(bombaMax(R, x)) + ' mL/h', 'solução a ' + n(x.x.c) + ' ' + x.x.u + '/mL'); });
     }
-    h += '<div class="kpis">' + c + '</div>';
+    h += '<div class="kpis">' + c + '</div>' + htmlVolume(R, peso, idade);
     if (R.prontos.length) h += '<div class="note"><strong>Preparo da fonte</strong><ul class="tight">' + R.prontos.map(function (x) { return '<li>' + n(x.x.c) + ' ' + esc(x.x.u) + '/mL: ' + esc(x.x.txt) + '</li>'; }).join('') + '</ul></div>';
     if (!R.prontos.length && e.pc && !dosavel(e.u)) h += '<div class="note"><strong>Solução da fonte</strong> · ' + e.pc.map(function (x) { return esc(x.txt); }).join('; ') + '</div>';
     inj = R.linhas.some(function (l) { return /^inj/.test(l.p.k); });
@@ -400,9 +443,9 @@
     if (A.f.rev) h += '<div class="note" data-alerta><strong>Dose revista</strong><p>' + esc(A.f.rev) + '</p></div>';
     if (A.f.comp) h += '<p class="muted">A dose se refere a: ' + esc(A.f.comp) + '.</p>';
     var pend = pendentes(A);
-    A.sim.forEach(function (x) { if (pend.indexOf(x) < 0) h += htmlEsquema(x.R, x.s, peso); });
+    A.sim.forEach(function (x) { if (pend.indexOf(x) < 0) h += htmlEsquema(x.R, x.s, peso, idade); });
     if (pend.length) h += '<div class="note" role="status"><strong>' + esc(pedido(pend, peso)) + '</strong>' + (A.f.semIdade ? '<p>' + esc(A.f.semIdade) + '</p>' : '') + (A.f.semIdadeTela ? '<p data-alerta>' + esc(A.f.semIdadeTela) + '</p>' : '') + '<ul class="tight">' + pend.map(function (x) { return '<li>' + esc(linhaFonte(x.R.e)) + '</li>'; }).join('') + '</ul></div>' +
-      '<details data-sem-faixa><summary>Ver a conta de cada faixa mesmo assim</summary>' + pend.map(function (x) { return htmlEsquema(x.R, x.s, peso); }).join('') + '</details>';
+      '<details data-sem-faixa><summary>Ver a conta de cada faixa mesmo assim</summary>' + pend.map(function (x) { return htmlEsquema(x.R, x.s, peso, idade); }).join('') + '</details>';
     if (A.nao.length) h += '<details' + (A.sim.length ? '' : ' open') + '><summary>Outras faixas da fonte, fora da idade ou do peso informado</summary><ul class="tight">' + A.nao.map(function (e) { return '<li>' + esc(linhaFonte(e)) + '</li>'; }).join('') + '</ul></details>';
     var o = outras(r, A.f);
     if (o.length) h += '<details data-outras-apresentacoes><summary>Outras apresentações deste medicamento, sem volume aqui</summary><ul class="tight">' + o.map(function (x) { return '<li>' + esc(x.n) + ': ' + esc(x.por) + '</li>'; }).join('') + '</ul></details>';
@@ -466,5 +509,5 @@
   }
   function idadeServe(id, meses) { var f = ficha(id); return !!f && f.e.some(function (e) { return e.id && serve({id:e.id}, null, meses) === 1; }); }
 
-  raiz.BIBLIOTECA_VOLUME = {versao:'2026-12-24', dados:DADOS, ficha:ficha, analisar:analisar, resolver:resolver, dose:dose, medir:medir, concentracao:concentracao, conv:conv, superficie:superficie, tempoMinimo:tempoMinimo, pendentes:pendentes, serve:serve, dosavel:dosavel, html:html, texto:texto, via:viaFicha, viaPaciente:viaPaciente, resumoLista:resumoLista, etiqueta:etiqueta, idadeServe:idadeServe, formula:formula, n:n};
+  raiz.BIBLIOTECA_VOLUME = {versao:'2026-12-24', dados:DADOS, ficha:ficha, analisar:analisar, resolver:resolver, dose:dose, medir:medir, concentracao:concentracao, conv:conv, superficie:superficie, tempoMinimo:tempoMinimo, volumeAlto:volumeAlto, manutencao:manutencao, pendentes:pendentes, serve:serve, dosavel:dosavel, html:html, texto:texto, via:viaFicha, viaPaciente:viaPaciente, resumoLista:resumoLista, etiqueta:etiqueta, idadeServe:idadeServe, formula:formula, n:n};
 })(typeof window !== 'undefined' ? window : globalThis);
