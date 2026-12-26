@@ -19,7 +19,37 @@ if (typeof document !== 'undefined') {
  function select(entry, update=true){const reader=byId('reader');reader.replaceChildren(node('h2',entry.number+'. '+entry.title),node('p','Páginas '+entry.startPage+'–'+entry.endPage+' · Importação documental; esquema não habilitado para prescrição automática.','meta'));const actions=node('div',null,'reader-tools');actions.append(link('Consultar página original ↗','/pedwb/PedWB_Consolidado.pdf#page='+entry.startPage));const annex=node('button','Anexos e preparos');annex.type='button';annex.onclick=showAnnex;actions.append(annex);reader.append(actions);const review=reviews.get(entry.number);if(review){reader.append(node('h3','Bloco revisado para consulta'),node('p',review.scope,'meta'),node('p','Revisão clínica documental assistida por IA em '+review.reviewedAt+' · Sem homologação clínica humana · Prescrição automática não habilitada.','meta'),renderReview(document,review.text));if(review.exclusions?.length)reader.append(node('p','Fora deste escopo: '+review.exclusions.join('; '),'meta'));const sources=node('details');sources.append(node('summary','Fontes específicas do bloco revisado'));const list=node('ul');for(const source of review.sources){const item=node('li');item.append(link(source.title||source.url,source.url));list.append(item);}sources.append(list);reader.append(sources);const original=node('details');original.append(node('summary','Texto original — referência histórica'),textBlock(entry.text),references(entry.pageReferences));reader.append(original);}else{if(reviewLoadError)reader.append(node('p','O registro de revisões está indisponível; esta consulta mostra o texto documental original.','meta'));reader.append(textBlock(entry.text),references(entry.pageReferences));}if(update)history.replaceState(null,'','#'+entry.id);document.querySelectorAll('#results button').forEach(b=>b.setAttribute('aria-current',String(b.dataset.id===entry.id)));}
  function showAnnex(){const reader=byId('reader');reader.replaceChildren(node('h2','Anexos e módulos compartilhados'),link('Abrir anexos no PDF ↗','/pedwb/PedWB_Consolidado.pdf#page=168'),node('p','Para tabelas de preparo e alinhamento das colunas, consulte o PDF original.','meta'));for(const page of catalog.appendix){reader.append(node('h3','Página '+page.page),textBlock(page.text),references(page.links));}history.replaceState(null,'','#anexos');}
  function showIntro(){byId('reader').replaceChildren(node('h2','Escopo e conferência de doses'),textBlock(catalog.introduction));history.replaceState(null,'','#escopo');}
- function search(){const entries=searchEntries(catalog.entries.map(e=>({...e,text:e.text+' '+(reviews.get(e.number)?.text||'')})),byId('search').value);byId('count').textContent=entries.length+' de '+catalog.entries.length+' temas · '+reviews.size+(reviews.size===1?' bloco com revisão por escopo':' blocos com revisão por escopo');const fragment=document.createDocumentFragment();for(const entry of entries){const li=node('li');const button=node('button',entry.number+'. '+entry.title);button.type='button';button.dataset.id=entry.id;button.onclick=()=>select(catalog.entries.find(e=>e.number===entry.number));li.append(button);fragment.append(li);}byId('results').replaceChildren(fragment);}
- async function start(){try{const response=await fetch('/pedwb/catalog.json');if(!response.ok)throw Error('HTTP '+response.status);catalog=await response.json();try{const rr=await fetch('/pedwb/reviewed-blocks.json',{cache:'no-store'});if(!rr.ok)throw Error('Revisões indisponíveis');const rd=await rr.json();reviews=await verifiedReviews(rd,async value=>Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(value)))).map(b=>b.toString(16).padStart(2,'0')).join(''));}catch{reviewLoadError=true;}if(catalog.entries.length!==330||catalog.source.pages!==174)throw Error('Conteúdo incompleto');byId('search').value=new URLSearchParams(location.search).get('q')||'';byId('search').addEventListener('input',search);byId('annex').onclick=showAnnex;byId('intro').onclick=showIntro;search();const id=location.hash.slice(1);if(id==='anexos')showAnnex();else if(id==='escopo')showIntro();else{const match=catalog.entries.find(e=>e.id===id);if(match)select(match,false);}}catch{byId('count').textContent='Não foi possível carregar os temas. Recarregue a página ou consulte o PDF integral.';byId('reader').replaceChildren(node('h2','Consulta indisponível'),link('Abrir PDF integral ↗','/pedwb/PedWB_Consolidado.pdf'));}}
+ // As categorias têm IDs independentes dos capítulos do PDF e dos esquemas terapêuticos.
+ const cid=globalThis.CID10;
+ function selectCid(r,update=true){
+  const reader=byId('reader'),id='cid10-'+r.codigo;
+  reader.replaceChildren(node('h2',cid.title(r)),node('p',cid.kind(r),'meta'),
+   node('p',cid.intro(r)),node('p',cid.scope(r)));
+  if(r.nota)reader.append(node('p',r.nota));
+  reader.append(node('p','Consulta de classificação. Esta seleção não ativa cálculos ou prescrições.'),
+   link(cid.source(r)+' ↗',cid.meta.doi),node('p',cid.meta.fonte,'meta'));
+  if(update)history.replaceState(null,'','#'+id);
+  document.querySelectorAll('#results button').forEach(b=>b.setAttribute('aria-current',String(b.dataset.id===id)));
+  reader.scrollTop=0;
+ }
+ function search(){
+  const value=byId('search').value;
+  const entries=searchEntries(catalog.entries.map(e=>({...e,text:e.text+' '+(reviews.get(e.number)?.text||'')})),value);
+  const codes=cid?cid.search(value):[];
+  byId('count').textContent=entries.length+' de '+catalog.entries.length+' temas · '+reviews.size+
+   (reviews.size===1?' bloco com revisão por escopo':' blocos com revisão por escopo')+
+   (cid?' · CID-10, '+codes.length+' de '+cid.meta.total+' categorias':' · Índice CID-10 indisponível');
+  const fragment=document.createDocumentFragment();
+  const add=(label,id,fn)=>{
+   const li=node('li'),button=node('button',label);
+   button.type='button';button.dataset.id=id;button.onclick=fn;li.append(button);fragment.append(li);
+  };
+  const includeCid=()=>{for(const r of codes)add(cid.title(r),'cid10-'+r.codigo,()=>selectCid(r));};
+  if(value.trim())includeCid();
+  for(const entry of entries)add(entry.number+'. '+entry.title,entry.id,()=>select(catalog.entries.find(e=>e.number===entry.number)));
+  if(!value.trim())includeCid();
+  byId('results').replaceChildren(fragment);
+ }
+ async function start(){try{const response=await fetch('/pedwb/catalog.json');if(!response.ok)throw Error('HTTP '+response.status);catalog=await response.json();try{const rr=await fetch('/pedwb/reviewed-blocks.json',{cache:'no-store'});if(!rr.ok)throw Error('Revisões indisponíveis');const rd=await rr.json();reviews=await verifiedReviews(rd,async value=>Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(value)))).map(b=>b.toString(16).padStart(2,'0')).join(''));}catch{reviewLoadError=true;}if(catalog.entries.length!==330||catalog.source.pages!==174)throw Error('Conteúdo incompleto');byId('search').value=new URLSearchParams(location.search).get('q')||'';byId('search').addEventListener('input',search);byId('annex').onclick=showAnnex;byId('intro').onclick=showIntro;search();const id=location.hash.slice(1);if(/^cid10-[A-Z]\d{2}$/.test(id)&&cid?.byCode(id.slice(6)))selectCid(cid.byCode(id.slice(6)),false);else if(id==='anexos')showAnnex();else if(id==='escopo')showIntro();else{const match=catalog.entries.find(e=>e.id===id);if(match)select(match,false);}}catch{byId('count').textContent='Não foi possível carregar os temas. Recarregue a página ou consulte o PDF integral.';byId('reader').replaceChildren(node('h2','Consulta indisponível'),link('Abrir PDF integral ↗','/pedwb/PedWB_Consolidado.pdf'));}}
  start();
 }
