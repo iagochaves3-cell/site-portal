@@ -1,0 +1,35 @@
+<!doctype html><html lang="pt-BR"><meta charset="utf-8"><title>Teste da observação do peso</title>
+<body style="font:14px sans-serif"><h1>Teste da observação do peso</h1><pre id="r">rodando</pre><div id="q"></div>
+<script>
+const W=[320,360,390,768,1000,1280,1440],espera=ms=>new Promise(r=>setTimeout(r,ms)),out=[];
+const cruza=(a,b)=>a.width&&b.width&&a.height&&b.height&&a.left<b.right-1&&b.left<a.right-1&&a.top<b.bottom-1&&b.top<a.bottom-1;
+const cor=s=>{const m=(s.match(/[\d.]+/g)||[]).map(Number);return {c:m.slice(0,3),a:m.length>3?m[3]:1}};
+const lum=c=>{const f=c.map(v=>{v/=255;return v<=.03928?v/12.92:((v+.055)/1.055)**2.4});return .2126*f[0]+.7152*f[1]+.0722*f[2]};
+function contraste(w,el){let e=el,bg=null;while(e){const c=cor(w.getComputedStyle(e).backgroundColor);if(c.a>=.95){bg=c.c;break}e=e.parentElement}if(!bg)return null;const a=lum(cor(w.getComputedStyle(el).color).c),b=lum(bg);return +((Math.max(a,b)+.05)/(Math.min(a,b)+.05)).toFixed(1)}
+async function roda(){
+ for(const larg of W){
+  const f=document.createElement('iframe');f.style.cssText=`width:${larg}px;height:900px;border:1px solid`;document.getElementById('q').replaceChildren(f);
+  await new Promise(r=>{f.onload=r;f.src='/index.html'});await espera(1200);
+  const w=f.contentWindow,d=w.document,botoes=()=>[...(d.querySelector('ivac-aparencia')?.shadowRoot?.querySelectorAll('.barra>button')||[])];
+  const vistos=new Set,falhas=[];let menor=99,n=0,menorCampo=9999;
+  const mede=rot=>{for(const v of ['','12.5','x']){
+    const p=d.getElementById('peso');p.value=v;p.dispatchEvent(new w.Event('input',{bubbles:true}));
+    const R=x=>x.getBoundingClientRect(),o=d.getElementById('peso-obs'),ro=R(o),painel=R(p.closest('section')),h=d.getElementById('h-peso'),campo=p.closest('.field'),idade=d.getElementById('idade').closest('.field');n++;
+    const e=[];if(w.getComputedStyle(o).display==='none'||ro.width<40||ro.height<10)e.push('some');
+    if(ro.left<painel.left-1||ro.right>painel.right+1||ro.bottom>painel.bottom+1)e.push('sai do painel');
+    if(cruza(ro,R(p)))e.push('sobre o campo');if(h.textContent&&cruza(ro,R(h)))e.push('sobre o aviso');if(cruza(ro,R(campo.querySelector('label'))))e.push('sobre o rótulo');if(cruza(R(campo),R(idade)))e.push('sobre a idade');
+    if(o.scrollWidth>o.clientWidth+1)e.push('texto cortado');if(R(p).width<70)e.push('campo estreito '+Math.round(R(p).width));
+    menorCampo=Math.min(menorCampo,Math.round(R(p).width));
+    const c=contraste(w,o);if(c!==null){menor=Math.min(menor,c);if(c<4.5)e.push('contraste '+c)}
+    if(e.length)falhas.push(rot+' ['+v+']: '+e.join(', '));}};
+  const estado=()=>{const g=d.documentElement.dataset;return (g.profGeometria||'original')+'/'+(g.bibliotecaPasso||'-')};
+  botoes()[3]?.click();await espera(150);mede('original');vistos.add(estado());
+  botoes()[2]?.click();await espera(150);mede('original, outro modo');
+  for(let i=0;i<60;i++){botoes()[0].click();await espera(40);const k=estado();vistos.add(k);mede(k+' '+d.documentElement.getAttribute('data-ivac-design'));if(i%2){botoes()[2].click();await espera(30);mede(k+' outro modo')}}
+  out.push(`${larg} px: ${n} medidas, ${falhas.length} falhas, menor contraste ${menor}, campo mais estreito ${menorCampo}px; ${[...vistos].sort().join(' ')}`,...[...new Set(falhas)].slice(0,8).map(x=>'   '+x));
+  botoes()[3]?.click();document.getElementById('r').textContent=out.join('\n');
+ }
+ out.push('FIM');document.getElementById('r').textContent=out.join('\n');
+}
+roda().catch(e=>{document.getElementById('r').textContent=out.join('\n')+'\nERRO '+e});
+</script>
