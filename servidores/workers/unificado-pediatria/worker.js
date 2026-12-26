@@ -17,6 +17,7 @@ function slugDe(c,p){const m=/^\/([a-z0-9-]+)(?:\/|$)/.exec(p);return m&&vis(c.m
 export default{async fetch(req,env,ctx){
 B=env.B;const url=new URL(req.url),p=url.pathname,c=await cfg();
 if(p.endsWith("/ivac-aparencia.js")){const a=await fetch(B+"ivac-aparencia.js",{cf:{cacheTtl:86400,cacheEverything:true}});return new Response(a.body,{headers:{"content-type":T.js,"cache-control":"public, max-age=3600"}})}
+if(p==="/obs-peso.js"){const a=await fetch(B+"obs-peso.js",{cf:{cacheTtl:86400,cacheEverything:true}});return new Response(a.body,{status:a.status,headers:{"content-type":T.js,"cache-control":"public, max-age=300"}})}
 if(p==="/painel-voltar.js")return new Response(VJS,{headers:{"content-type":T.js,"cache-control":"public, max-age=3600"}});
 if(p==="/favicon.ico")return new Response(FAV,{headers:{"content-type":T.svg,"cache-control":"public, max-age=86400"}});
 if(p==="/"||p==="/index.html"){const a=await fetch(B+(PUB?"index.html":"index-previa.html"),{cf:{cacheTtl:300,cacheEverything:true}});return new Response(a.body,{headers:{"content-type":T.html,"cache-control":"no-cache"}})}
@@ -51,7 +52,7 @@ h.delete("content-security-policy");h.delete("x-frame-options");
 if(!(h.get("content-type")||"").includes("text/html"))return new Response(r.body,{status:r.status,headers:h});
 let t=await r.text();
 t=t.replace(OLD,"").replace(/(\s(?:src|href|action|poster|data-src)\s*=\s*["'])\/(?!\/)/g,(_,a)=>a+pref+"/").split('src="'+pref+'/ivac-aparencia.js').join('src="/ivac-aparencia.js');
-t=t.replace(IVAC,"");{const i=t.toLowerCase().lastIndexOf("</body>");const X=(/<meta[^>]+content-security-policy/i.test(t)?'<script src="/painel-voltar.js"><\/script>':BOOT)+(slug==="protocolos"?FICHAS:"");t=i>=0?t.slice(0,i)+X+t.slice(i):t+X}
+t=t.replace(IVAC,"");{const i=t.toLowerCase().lastIndexOf("</body>");const X=(/<meta[^>]+content-security-policy/i.test(t)?'<script src="/painel-voltar.js"><\/script>':BOOT)+(slug==="protocolos"?FICHAS:"")+(CFG&&CFG.mods[slug]&&CFG.mods[slug].obs?'<script defer src="/obs-peso.js"><\/script>':"");t=i>=0?t.slice(0,i)+X+t.slice(i):t+X}
 ["content-length","content-encoding","etag"].forEach(k=>h.delete(k));h.set("cache-control","no-cache");
 h.append("set-cookie","painel_mod="+slug+"; Path=/; SameSite=Lax; Secure");
 return new Response(t,{status:r.status,headers:h})}
