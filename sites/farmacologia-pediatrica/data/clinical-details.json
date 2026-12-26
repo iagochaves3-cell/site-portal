@@ -32590,20 +32590,35 @@
       "name": "Codeína",
       "indications": [
         {
-          "indication": "Dor moderada a intensa",
+          "indication": "Dor moderada a intensa — bula brasileira (Codein)",
           "population": "Adolescentes ≥12 anos - uso restrito",
           "tags": "RESTRIÇÃO / CONTEXTO ESPECÍFICO",
           "regimen_index": 0
+        },
+        {
+          "indication": "Dor moderada a intensa — bula britânica (emc 11268)",
+          "population": "12 a 18 anos - uso restrito",
+          "tags": "RESTRIÇÃO / CONTEXTO ESPECÍFICO",
+          "regimen_index": 1
         }
       ],
       "regimens": [
         {
-          "indication": "Dor moderada a intensa",
+          "indication": "Dor moderada a intensa — bula brasileira (Codein)",
           "population": "Adolescentes ≥12 anos - uso restrito",
           "tags": "RESTRIÇÃO / CONTEXTO ESPECÍFICO",
           "paragraphs": [
             "CODEÍNA solução oral: 0,5-1 mg/kg/dose VO a cada 4-6 h, reduzindo a dose calculada/omitindo tomadas para NÃO ultrapassar 60 mg no total de 24 h, teto pediátrico da bula brasileira consultada. Dor aguda: menor período possível, com reavaliação e retirada à melhora; bula descreve até cerca de 4 dias. [S1]",
             "Não usar <12 anos, após tonsilectomia/adenoidectomia em <18 anos, em metabolizador CYP 2D6 ultrarrápido ou com depressão respiratória. O teto 60 mg/DIA não é 60 mg/dose."
+          ]
+        },
+        {
+          "indication": "Dor moderada a intensa — bula britânica (emc 11268)",
+          "population": "12 a 18 anos - uso restrito",
+          "tags": "RESTRIÇÃO / CONTEXTO ESPECÍFICO",
+          "paragraphs": [
+            "CODEÍNA, bula britânica (emc 11268): 0,5-1 mg/kg/dose (30 a 60 mg) VO de 6 em 6 h, quando necessário, máximo 60 mg por dose e 240 mg por DIA, por no máximo 3 dias. [S2]",
+            "Passa do teto da bula brasileira (60 mg por DIA); a escolha é do médico. Não usar <12 anos, após tonsilectomia/adenoidectomia em <18 anos, em metabolizador CYP 2D6 ultrarrápido, na amamentação ou com depressão respiratória."
           ]
         }
       ],
@@ -32665,13 +32680,24 @@
       ],
       "duration": [
         {
-          "indication": "Dor moderada a intensa",
+          "indication": "Dor moderada a intensa — bula brasileira (Codein)",
           "population": "Adolescentes ≥12 anos - uso restrito",
           "regimen_index": 0,
           "tags": "RESTRIÇÃO / CONTEXTO ESPECÍFICO",
           "items": [
             "CODEÍNA solução oral: 0,5-1 mg/kg/dose VO a cada 4-6 h, reduzindo a dose calculada/omitindo tomadas para NÃO ultrapassar 60 mg no total de 24 h, teto pediátrico da bula brasileira consultada. Dor aguda: menor período possível, com reavaliação e retirada à melhora; bula descreve até cerca de 4 dias. [S1]",
             "Não usar <12 anos, após tonsilectomia/adenoidectomia em <18 anos, em metabolizador CYP 2D6 ultrarrápido ou com depressão respiratória. O teto 60 mg/DIA não é 60 mg/dose."
+          ],
+          "status": "documented"
+        },
+        {
+          "indication": "Dor moderada a intensa — bula britânica (emc 11268)",
+          "population": "12 a 18 anos - uso restrito",
+          "regimen_index": 1,
+          "tags": "RESTRIÇÃO / CONTEXTO ESPECÍFICO",
+          "items": [
+            "CODEÍNA, bula britânica (emc 11268): 0,5-1 mg/kg/dose (30 a 60 mg) VO de 6 em 6 h, quando necessário, máximo 60 mg por dose e 240 mg por DIA, por no máximo 3 dias. [S2]",
+            "Passa do teto da bula brasileira (60 mg por DIA); a escolha é do médico. Não usar <12 anos, após tonsilectomia/adenoidectomia em <18 anos, em metabolizador CYP 2D6 ultrarrápido, na amamentação ou com depressão respiratória."
           ],
           "status": "documented"
         }
@@ -32697,6 +32723,10 @@
         {
           "text": "[S1] Cristália - Codein, bula profissional (uploads.consultaremedios.com.br)",
           "url": "https://uploads.consultaremedios.com.br/drug_leaflet/pro/Bula-Codein-Profissional-Consulta-Remedios.pdf"
+        },
+        {
+          "text": "[S2] Bula britânica do fosfato de codeína, emc 11268, item 4.2 (revisão de 21/02/2026)",
+          "url": "https://www.medicines.org.uk/emc/product/11268/smpc"
         }
       ],
       "supplement_sources": [],
