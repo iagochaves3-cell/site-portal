@@ -1,12 +1,12 @@
 {
-  "portalVersion": "2.0.0",
+  "portalVersion": "2.1.0",
   "checkedAt": "2026-12-12T12:24:00+00:00",
   "stats": {
     "pharmacologyNames": 548,
-    "projects": 36,
+    "projects": 34,
     "entries": 795,
     "institutions": 7,
-    "confirmedPublishedVersions": 36,
+    "confirmedPublishedVersions": 34,
     "groups": 19,
     "libraries": 2,
     "restricted": 3
@@ -100,6 +100,46 @@
         "Emergência & UTI",
         "emergencia-uti"
       ]
+    },
+    {
+      "id": "guia-critico-emergencias",
+      "title": "Guia Crítico de Emergências",
+      "description": "269 protocolos de emergências críticas, adultos e pediatria, em 17 grupos clínicos.",
+      "category": "Urgência e terapia intensiva",
+      "tags": [
+        "Emergências críticas",
+        "Protocolos",
+        "Adultos e pediatria"
+      ],
+      "icon": "pulse",
+      "color": "#9f354a",
+      "ageGroups": null,
+      "weightRange": null,
+      "routes": null,
+      "routesComplete": false,
+      "units": [],
+      "indications": [
+        "emergencia",
+        "protocolos"
+      ],
+      "shortcuts": [],
+      "sourceIds": [],
+      "ageScope": "Adultos e pediatria. Confira a população de cada protocolo na origem.",
+      "warning": "Confira o escopo e a data de revisão na origem antes de utilizar o material.",
+      "groupId": "emergencia-uti",
+      "embedded": false,
+      "restricted": false,
+      "panelPage": true,
+      "url": "https://unificado-pediatria.sites-pediatria.workers.dev/pediatric-flow-cdss/guia-critico.html",
+      "aliases": [
+        "Guia Crítico",
+        "Emergências críticas",
+        "Pediatric Flow"
+      ],
+      "publishedAt": null,
+      "publishedVersion": null,
+      "savedVersion": null,
+      "checkedAt": "2026-12-26T12:00:00+00:00"
     },
     {
       "id": "emergencias-e-terapeutica",
@@ -742,44 +782,6 @@
       "savedVersion": 13
     },
     {
-      "id": "pediatric-flow-cdss",
-      "description": "Organização do caso e das hipóteses na emergência pediátrica.",
-      "category": "Raciocínio diagnóstico",
-      "tags": [
-        "Pediatric Flow",
-        "CDSS",
-        "Diagnóstico diferencial"
-      ],
-      "icon": "search",
-      "color": "#26704f",
-      "ageGroups": null,
-      "weightRange": null,
-      "routes": null,
-      "routesComplete": false,
-      "units": [],
-      "indications": [
-        "avaliacao",
-        "emergencia"
-      ],
-      "shortcuts": [],
-      "sourceIds": [],
-      "ageScope": "Confira a população atendida no projeto de origem.",
-      "warning": "Confira o escopo e a data de revisão na origem antes de utilizar o material.",
-      "groupId": "pediatric-flow-cdss",
-      "embedded": false,
-      "restricted": false,
-      "url": "https://pediatric-flow-cdss.iagovalmeida.chatgpt.site",
-      "title": "Pediatric Flow — Emergência Pediátrica",
-      "aliases": [
-        "Pediatric Flow — Emergência Pediátrica",
-        "pediatric-flow-cdss"
-      ],
-      "checkedAt": "2026-12-12T12:24:00+00:00",
-      "publishedAt": "2026-12-12T12:18:06.972734+00:00",
-      "publishedVersion": 92,
-      "savedVersion": 92
-    },
-    {
       "id": "diagnosticos-diferenciais",
       "description": "Acesso restrito a pessoas autorizadas na origem.",
       "category": "Raciocínio diagnóstico",
@@ -800,7 +802,7 @@
       "sourceIds": [],
       "ageScope": "Confira a população atendida no projeto de origem.",
       "warning": "Confira o escopo e a data de revisão na origem antes de utilizar o material.",
-      "groupId": "pediatric-flow-cdss",
+      "groupId": "diagnosticos-diferenciais",
       "embedded": false,
       "restricted": true,
       "url": "https://diagnosticos-diferenciais.iagovalmeida.chatgpt.site",
@@ -1039,72 +1041,47 @@
       "savedVersion": 342
     },
     {
-      "id": "prescricao-pediatrica-segura",
-      "title": "Prescrição Pediátrica Segura",
-      "category": "Prescrição",
-      "description": "Receituário conforme peso, idade, diagnóstico e seleção das opções terapêuticas.",
-      "shortDescription": "Receituário por diagnóstico, com peso, idade e opções terapêuticas.",
-      "color": "#315b9b",
-      "icon": "rx",
+      "id": "prescricao-integral",
+      "description": "Prescrição pediátrica, acervo de medicamentos e calculadoras.",
+      "category": "Prescrição e receituários",
       "tags": [
-        "Diagnósticos",
-        "Receituário",
-        "Peso e idade"
+        "Prescrição",
+        "Medicamentos",
+        "Receituário"
       ],
-      "featured": true,
-      "quickLabel": "Receituário por diagnóstico",
-      "mode": "ferramenta",
-      "url": "https://prescricao-pediatrica-segura.iagovalmeida.chatgpt.site",
-      "savedVersion": 483,
-      "publishedVersion": 483,
-      "publishedAt": "2026-12-12T12:23:20.653429+00:00",
-      "checkedAt": "2026-12-12T12:24:00+00:00",
-      "ageScope": "Pediatria; validar a elegibilidade por indicação.",
-      "warning": "A disponibilidade de um diagnóstico não comprova validação de todos os regimes.",
+      "icon": "rx",
+      "color": "#315b9b",
       "ageGroups": null,
-      "weightRange": {
-        "min": 0.5,
-        "max": 200
-      },
-      "routes": [
-        "IV",
-        "INAL"
-      ],
+      "weightRange": null,
+      "routes": null,
       "routesComplete": false,
+      "units": [],
       "indications": [
         "prescricao",
         "farmacologia"
       ],
-      "units": [],
-      "sourceIds": [
-        "anvisa-bulario",
-        "sbp",
-        "ms"
-      ],
-      "shortcuts": [
-        {
-          "url": "https://prescricao-pediatrica-segura.iagovalmeida.chatgpt.site/#calculator",
-          "label": "Receituário e seleção de diagnóstico"
-        }
-      ],
-      "metadataScope": {
-        "ageGroups": "Categorias de navegação derivadas do escopo público do módulo; não definem idade permitida de um medicamento.",
-        "weightRange": "Somente faixa de entrada explicitamente declarada pela interface principal. Nulo significa ausência de limite estruturado; não indica contraindicação.",
-        "routes": "Lista parcial de vias mencionadas no módulo, sem associação automática aos medicamentos. Uma via ausente deve permanecer desconhecida, nunca presumida incompatível.",
-        "indications": "Finalidade documental do módulo; não corresponde a indicação terapêutica individual.",
-        "units": "Unidades observadas no conteúdo público, sem certificação do cálculo clínico.",
-        "sourceIds": "Fontes prioritárias para conferência pertinente; não são um selo de validação integral do projeto.",
-        "publishedVersion": "Versão com implantação succeeded observada; nulo quando não houve vínculo de implantação disponível."
-      },
-      "groupId": "prescricao-pediatrica-segura",
+      "shortcuts": [],
+      "sourceIds": [],
+      "ageScope": "Confira a população atendida no projeto de origem.",
+      "warning": "Confira o escopo e a data de revisão na origem antes de utilizar o material.",
+      "groupId": "prescricao-integral",
       "embedded": false,
       "restricted": false,
+      "url": "https://prescricao-integral.iagovalmeida.chatgpt.site",
+      "title": "Prescrição Integral",
       "aliases": [
+        "PRESCRIÇÃO INTEGRAL",
+        "prescricao-integral",
         "PPS",
         "Receita",
         "Prescrição Pediátrica Segura",
         "prescricao-pediatrica-segura"
-      ]
+      ],
+      "checkedAt": "2026-12-12T12:24:00+00:00",
+      "publishedAt": "2026-12-12T12:22:07.848204+00:00",
+      "publishedVersion": 75,
+      "savedVersion": 75,
+      "quickLabel": "Receituário por diagnóstico"
     },
     {
       "id": "receituariopediatrico",
@@ -1154,7 +1131,7 @@
         "sourceIds": "Fontes prioritárias para conferência pertinente; não são um selo de validação integral do projeto.",
         "publishedVersion": "Versão com implantação succeeded observada; nulo quando não houve vínculo de implantação disponível."
       },
-      "groupId": "prescricao-pediatrica-segura",
+      "groupId": "prescricao-integral",
       "embedded": false,
       "restricted": false,
       "aliases": [
@@ -1163,44 +1140,6 @@
         "Receituário Pediátrico",
         "receituariopediatrico"
       ]
-    },
-    {
-      "id": "prescricao-integral",
-      "description": "Prescrição pediátrica, acervo de medicamentos e calculadoras.",
-      "category": "Prescrição e receituários",
-      "tags": [
-        "Prescrição",
-        "Medicamentos",
-        "Receituário"
-      ],
-      "icon": "rx",
-      "color": "#315b9b",
-      "ageGroups": null,
-      "weightRange": null,
-      "routes": null,
-      "routesComplete": false,
-      "units": [],
-      "indications": [
-        "prescricao",
-        "farmacologia"
-      ],
-      "shortcuts": [],
-      "sourceIds": [],
-      "ageScope": "Confira a população atendida no projeto de origem.",
-      "warning": "Confira o escopo e a data de revisão na origem antes de utilizar o material.",
-      "groupId": "prescricao-pediatrica-segura",
-      "embedded": false,
-      "restricted": false,
-      "url": "https://prescricao-integral.iagovalmeida.chatgpt.site",
-      "title": "Prescrição Integral",
-      "aliases": [
-        "PRESCRIÇÃO INTEGRAL",
-        "prescricao-integral"
-      ],
-      "checkedAt": "2026-12-12T12:24:00+00:00",
-      "publishedAt": "2026-12-12T12:22:07.848204+00:00",
-      "publishedVersion": 75,
-      "savedVersion": 75
     },
     {
       "id": "receita-ped-v2",
@@ -1224,7 +1163,7 @@
       "sourceIds": [],
       "ageScope": "Confira a população atendida no projeto de origem.",
       "warning": "Confira o escopo e a data de revisão na origem antes de utilizar o material.",
-      "groupId": "prescricao-pediatrica-segura",
+      "groupId": "prescricao-integral",
       "embedded": false,
       "restricted": true,
       "url": "https://receita-ped-v2.iagovalmeida.chatgpt.site",
@@ -10788,11 +10727,11 @@
       "metadataScope": "Nome ou menção documental. Faixa etária, peso, via e indicação individual não estruturados nesta indexação."
     },
     {
-      "id": "prescricao-pediatrica-segura--medicamento--paracetamol",
-      "moduleId": "prescricao-pediatrica-segura",
+      "id": "prescricao-integral--medicamento--paracetamol",
+      "moduleId": "prescricao-integral",
       "title": "Paracetamol",
       "kind": "medicamento",
-      "url": "https://prescricao-pediatrica-segura.iagovalmeida.chatgpt.site",
+      "url": "https://prescricao-integral.iagovalmeida.chatgpt.site",
       "description": "Nome observado no catálogo público. Consulte indicação, apresentação, regime e validação na origem.",
       "keywords": [
         "acetaminofeno"
@@ -10804,11 +10743,11 @@
       "metadataScope": "Nome ou menção documental. Faixa etária, peso, via e indicação individual não estruturados nesta indexação."
     },
     {
-      "id": "prescricao-pediatrica-segura--medicamento--naloxona",
-      "moduleId": "prescricao-pediatrica-segura",
+      "id": "prescricao-integral--medicamento--naloxona",
+      "moduleId": "prescricao-integral",
       "title": "Naloxona",
       "kind": "medicamento",
-      "url": "https://prescricao-pediatrica-segura.iagovalmeida.chatgpt.site",
+      "url": "https://prescricao-integral.iagovalmeida.chatgpt.site",
       "description": "Nome observado no catálogo público. Consulte indicação, apresentação, regime e validação na origem.",
       "keywords": [],
       "ageGroups": null,
@@ -10818,11 +10757,11 @@
       "metadataScope": "Nome ou menção documental. Faixa etária, peso, via e indicação individual não estruturados nesta indexação."
     },
     {
-      "id": "prescricao-pediatrica-segura--medicamento--flumazenil",
-      "moduleId": "prescricao-pediatrica-segura",
+      "id": "prescricao-integral--medicamento--flumazenil",
+      "moduleId": "prescricao-integral",
       "title": "Flumazenil",
       "kind": "medicamento",
-      "url": "https://prescricao-pediatrica-segura.iagovalmeida.chatgpt.site",
+      "url": "https://prescricao-integral.iagovalmeida.chatgpt.site",
       "description": "Nome observado no catálogo público. Consulte indicação, apresentação, regime e validação na origem.",
       "keywords": [],
       "ageGroups": null,
@@ -10832,11 +10771,11 @@
       "metadataScope": "Nome ou menção documental. Faixa etária, peso, via e indicação individual não estruturados nesta indexação."
     },
     {
-      "id": "prescricao-pediatrica-segura--medicamento--acetilcisteina",
-      "moduleId": "prescricao-pediatrica-segura",
+      "id": "prescricao-integral--medicamento--acetilcisteina",
+      "moduleId": "prescricao-integral",
       "title": "Acetilcisteína",
       "kind": "medicamento",
-      "url": "https://prescricao-pediatrica-segura.iagovalmeida.chatgpt.site",
+      "url": "https://prescricao-integral.iagovalmeida.chatgpt.site",
       "description": "Nome observado no catálogo público. Consulte indicação, apresentação, regime e validação na origem.",
       "keywords": [
         "N-acetilcisteína"
@@ -12376,11 +12315,11 @@
       "metadataScope": "Nome ou menção documental. Faixa etária, peso, via e indicação individual não estruturados nesta indexação."
     },
     {
-      "id": "prescricao-pediatrica-segura--diagnostico--otite-media-aguda",
-      "moduleId": "prescricao-pediatrica-segura",
+      "id": "prescricao-integral--diagnostico--otite-media-aguda",
+      "moduleId": "prescricao-integral",
       "title": "Otite média aguda",
       "kind": "diagnostico",
-      "url": "https://prescricao-pediatrica-segura.iagovalmeida.chatgpt.site",
+      "url": "https://prescricao-integral.iagovalmeida.chatgpt.site",
       "description": "Termo observado no material público. Abra o projeto de origem para consultar o contexto e as referências.",
       "keywords": [],
       "ageGroups": null,
@@ -12390,11 +12329,11 @@
       "metadataScope": "Nome ou menção documental. Faixa etária, peso, via e indicação individual não estruturados nesta indexação."
     },
     {
-      "id": "prescricao-pediatrica-segura--diagnostico--pneumonia",
-      "moduleId": "prescricao-pediatrica-segura",
+      "id": "prescricao-integral--diagnostico--pneumonia",
+      "moduleId": "prescricao-integral",
       "title": "Pneumonia",
       "kind": "diagnostico",
-      "url": "https://prescricao-pediatrica-segura.iagovalmeida.chatgpt.site",
+      "url": "https://prescricao-integral.iagovalmeida.chatgpt.site",
       "description": "Termo observado no material público. Abra o projeto de origem para consultar o contexto e as referências.",
       "keywords": [],
       "ageGroups": null,
@@ -12404,11 +12343,11 @@
       "metadataScope": "Nome ou menção documental. Faixa etária, peso, via e indicação individual não estruturados nesta indexação."
     },
     {
-      "id": "prescricao-pediatrica-segura--diagnostico--asma",
-      "moduleId": "prescricao-pediatrica-segura",
+      "id": "prescricao-integral--diagnostico--asma",
+      "moduleId": "prescricao-integral",
       "title": "Asma",
       "kind": "diagnostico",
-      "url": "https://prescricao-pediatrica-segura.iagovalmeida.chatgpt.site",
+      "url": "https://prescricao-integral.iagovalmeida.chatgpt.site",
       "description": "Termo observado no material público. Abra o projeto de origem para consultar o contexto e as referências.",
       "keywords": [],
       "ageGroups": null,
@@ -12418,11 +12357,11 @@
       "metadataScope": "Nome ou menção documental. Faixa etária, peso, via e indicação individual não estruturados nesta indexação."
     },
     {
-      "id": "prescricao-pediatrica-segura--diagnostico--bronquiolite",
-      "moduleId": "prescricao-pediatrica-segura",
+      "id": "prescricao-integral--diagnostico--bronquiolite",
+      "moduleId": "prescricao-integral",
       "title": "Bronquiolite",
       "kind": "diagnostico",
-      "url": "https://prescricao-pediatrica-segura.iagovalmeida.chatgpt.site",
+      "url": "https://prescricao-integral.iagovalmeida.chatgpt.site",
       "description": "Termo observado no material público. Abra o projeto de origem para consultar o contexto e as referências.",
       "keywords": [],
       "ageGroups": null,
@@ -12432,11 +12371,11 @@
       "metadataScope": "Nome ou menção documental. Faixa etária, peso, via e indicação individual não estruturados nesta indexação."
     },
     {
-      "id": "prescricao-pediatrica-segura--diagnostico--gastroenterite",
-      "moduleId": "prescricao-pediatrica-segura",
+      "id": "prescricao-integral--diagnostico--gastroenterite",
+      "moduleId": "prescricao-integral",
       "title": "Gastroenterite",
       "kind": "diagnostico",
-      "url": "https://prescricao-pediatrica-segura.iagovalmeida.chatgpt.site",
+      "url": "https://prescricao-integral.iagovalmeida.chatgpt.site",
       "description": "Termo observado no material público. Abra o projeto de origem para consultar o contexto e as referências.",
       "keywords": [],
       "ageGroups": null,
@@ -12446,11 +12385,11 @@
       "metadataScope": "Nome ou menção documental. Faixa etária, peso, via e indicação individual não estruturados nesta indexação."
     },
     {
-      "id": "prescricao-pediatrica-segura--diagnostico--sinusite",
-      "moduleId": "prescricao-pediatrica-segura",
+      "id": "prescricao-integral--diagnostico--sinusite",
+      "moduleId": "prescricao-integral",
       "title": "Sinusite",
       "kind": "diagnostico",
-      "url": "https://prescricao-pediatrica-segura.iagovalmeida.chatgpt.site",
+      "url": "https://prescricao-integral.iagovalmeida.chatgpt.site",
       "description": "Termo observado no material público. Abra o projeto de origem para consultar o contexto e as referências.",
       "keywords": [],
       "ageGroups": null,
@@ -12460,11 +12399,11 @@
       "metadataScope": "Nome ou menção documental. Faixa etária, peso, via e indicação individual não estruturados nesta indexação."
     },
     {
-      "id": "prescricao-pediatrica-segura--diagnostico--infeccao-urinaria",
-      "moduleId": "prescricao-pediatrica-segura",
+      "id": "prescricao-integral--diagnostico--infeccao-urinaria",
+      "moduleId": "prescricao-integral",
       "title": "Infecção urinária",
       "kind": "diagnostico",
-      "url": "https://prescricao-pediatrica-segura.iagovalmeida.chatgpt.site",
+      "url": "https://prescricao-integral.iagovalmeida.chatgpt.site",
       "description": "Termo observado no material público. Abra o projeto de origem para consultar o contexto e as referências.",
       "keywords": [],
       "ageGroups": null,
@@ -12474,11 +12413,11 @@
       "metadataScope": "Nome ou menção documental. Faixa etária, peso, via e indicação individual não estruturados nesta indexação."
     },
     {
-      "id": "prescricao-pediatrica-segura--diagnostico--amigdalite",
-      "moduleId": "prescricao-pediatrica-segura",
+      "id": "prescricao-integral--diagnostico--amigdalite",
+      "moduleId": "prescricao-integral",
       "title": "Amigdalite",
       "kind": "diagnostico",
-      "url": "https://prescricao-pediatrica-segura.iagovalmeida.chatgpt.site",
+      "url": "https://prescricao-integral.iagovalmeida.chatgpt.site",
       "description": "Termo observado no material público. Abra o projeto de origem para consultar o contexto e as referências.",
       "keywords": [],
       "ageGroups": null,
@@ -12488,11 +12427,11 @@
       "metadataScope": "Nome ou menção documental. Faixa etária, peso, via e indicação individual não estruturados nesta indexação."
     },
     {
-      "id": "prescricao-pediatrica-segura--diagnostico--celulite",
-      "moduleId": "prescricao-pediatrica-segura",
+      "id": "prescricao-integral--diagnostico--celulite",
+      "moduleId": "prescricao-integral",
       "title": "Celulite",
       "kind": "diagnostico",
-      "url": "https://prescricao-pediatrica-segura.iagovalmeida.chatgpt.site",
+      "url": "https://prescricao-integral.iagovalmeida.chatgpt.site",
       "description": "Termo observado no material público. Abra o projeto de origem para consultar o contexto e as referências.",
       "keywords": [],
       "ageGroups": null,
@@ -12502,11 +12441,11 @@
       "metadataScope": "Nome ou menção documental. Faixa etária, peso, via e indicação individual não estruturados nesta indexação."
     },
     {
-      "id": "prescricao-pediatrica-segura--diagnostico--escarlatina",
-      "moduleId": "prescricao-pediatrica-segura",
+      "id": "prescricao-integral--diagnostico--escarlatina",
+      "moduleId": "prescricao-integral",
       "title": "Escarlatina",
       "kind": "diagnostico",
-      "url": "https://prescricao-pediatrica-segura.iagovalmeida.chatgpt.site",
+      "url": "https://prescricao-integral.iagovalmeida.chatgpt.site",
       "description": "Termo observado no material público. Abra o projeto de origem para consultar o contexto e as referências.",
       "keywords": [],
       "ageGroups": null,
@@ -12516,11 +12455,11 @@
       "metadataScope": "Nome ou menção documental. Faixa etária, peso, via e indicação individual não estruturados nesta indexação."
     },
     {
-      "id": "prescricao-pediatrica-segura--diagnostico--giardiase",
-      "moduleId": "prescricao-pediatrica-segura",
+      "id": "prescricao-integral--diagnostico--giardiase",
+      "moduleId": "prescricao-integral",
       "title": "Giardíase",
       "kind": "diagnostico",
-      "url": "https://prescricao-pediatrica-segura.iagovalmeida.chatgpt.site",
+      "url": "https://prescricao-integral.iagovalmeida.chatgpt.site",
       "description": "Termo observado no material público. Abra o projeto de origem para consultar o contexto e as referências.",
       "keywords": [],
       "ageGroups": null,
@@ -12530,11 +12469,11 @@
       "metadataScope": "Nome ou menção documental. Faixa etária, peso, via e indicação individual não estruturados nesta indexação."
     },
     {
-      "id": "prescricao-pediatrica-segura--diagnostico--constipacao",
-      "moduleId": "prescricao-pediatrica-segura",
+      "id": "prescricao-integral--diagnostico--constipacao",
+      "moduleId": "prescricao-integral",
       "title": "Constipação",
       "kind": "diagnostico",
-      "url": "https://prescricao-pediatrica-segura.iagovalmeida.chatgpt.site",
+      "url": "https://prescricao-integral.iagovalmeida.chatgpt.site",
       "description": "Termo observado no material público. Abra o projeto de origem para consultar o contexto e as referências.",
       "keywords": [],
       "ageGroups": null,
@@ -13203,6 +13142,16 @@
   ],
   "changelog": [
     {
+      "version": "2.1.0",
+      "date": "2026-12-26T12:00:00+00:00",
+      "title": "Destinos vigentes",
+      "changes": [
+        "O Pediatric Flow saiu do catálogo. O Guia Crítico de Emergências, que ficava dentro dele, entrou em Urgência e terapia intensiva.",
+        "A Prescrição Pediátrica Segura saiu do catálogo. Os 16 termos dela agora abrem a Prescrição Integral.",
+        "Favoritos e links antigos desses dois sites levam aos substitutos."
+      ]
+    },
+    {
       "version": "2.0.0",
       "date": "2026-12-12T12:24:00+00:00",
       "title": "Projetos reunidos por finalidade",
@@ -13241,6 +13190,7 @@
       "color": "#9f354a",
       "members": [
         "emergencia-uti",
+        "guia-critico-emergencias",
         "emergencias-e-terapeutica"
       ]
     },
@@ -13315,14 +13265,13 @@
       ]
     },
     {
-      "id": "pediatric-flow-cdss",
+      "id": "diagnosticos-diferenciais",
       "title": "Raciocínio diagnóstico",
       "section": "consulta",
       "description": "Organização de hipóteses e avaliação de diagnósticos diferenciais.",
       "icon": "search",
       "color": "#26704f",
       "members": [
-        "pediatric-flow-cdss",
         "diagnosticos-diferenciais"
       ]
     },
@@ -13373,16 +13322,15 @@
       ]
     },
     {
-      "id": "prescricao-pediatrica-segura",
+      "id": "prescricao-integral",
       "title": "Prescrição e receituários",
       "section": "prescricao",
       "description": "Pesquisa por diagnóstico e medicamento, cálculos e elaboração de receitas.",
       "icon": "rx",
       "color": "#315b9b",
       "members": [
-        "prescricao-pediatrica-segura",
-        "receituariopediatrico",
         "prescricao-integral",
+        "receituariopediatrico",
         "receita-ped-v2"
       ]
     },
@@ -13478,5 +13426,9 @@
       "id": "gestao",
       "title": "Gestão"
     }
-  ]
+  ],
+  "replacements": {
+    "pediatric-flow-cdss": "guia-critico-emergencias",
+    "prescricao-pediatrica-segura": "prescricao-integral"
+  }
 }
