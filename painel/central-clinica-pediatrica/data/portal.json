@@ -3,10 +3,10 @@
   "checkedAt": "2026-12-12T12:24:00+00:00",
   "stats": {
     "pharmacologyNames": 548,
-    "projects": 36,
+    "projects": 35,
     "entries": 795,
     "institutions": 7,
-    "confirmedPublishedVersions": 36,
+    "confirmedPublishedVersions": 35,
     "groups": 19,
     "libraries": 2,
     "restricted": 3
@@ -740,44 +740,6 @@
       "publishedAt": "2026-12-12T12:18:35.308410+00:00",
       "publishedVersion": 13,
       "savedVersion": 13
-    },
-    {
-      "id": "pediatric-flow-cdss",
-      "description": "Organização do caso e das hipóteses na emergência pediátrica.",
-      "category": "Raciocínio diagnóstico",
-      "tags": [
-        "Pediatric Flow",
-        "CDSS",
-        "Diagnóstico diferencial"
-      ],
-      "icon": "search",
-      "color": "#26704f",
-      "ageGroups": null,
-      "weightRange": null,
-      "routes": null,
-      "routesComplete": false,
-      "units": [],
-      "indications": [
-        "avaliacao",
-        "emergencia"
-      ],
-      "shortcuts": [],
-      "sourceIds": [],
-      "ageScope": "Confira a população atendida no projeto de origem.",
-      "warning": "Confira o escopo e a data de revisão na origem antes de utilizar o material.",
-      "groupId": "pediatric-flow-cdss",
-      "embedded": false,
-      "restricted": false,
-      "url": "https://pediatric-flow-cdss.iagovalmeida.chatgpt.site",
-      "title": "Pediatric Flow — Emergência Pediátrica",
-      "aliases": [
-        "Pediatric Flow — Emergência Pediátrica",
-        "pediatric-flow-cdss"
-      ],
-      "checkedAt": "2026-12-12T12:24:00+00:00",
-      "publishedAt": "2026-12-12T12:18:06.972734+00:00",
-      "publishedVersion": 92,
-      "savedVersion": 92
     },
     {
       "id": "diagnosticos-diferenciais",
@@ -13322,7 +13284,6 @@
       "icon": "search",
       "color": "#26704f",
       "members": [
-        "pediatric-flow-cdss",
         "diagnosticos-diferenciais"
       ]
     },
