@@ -370,7 +370,7 @@
   // q.m = marca que vai no título (tela, impressão e cópia) quando a fonte não define a idade ou o peso informado.
   function marca(e, peso, idade) { return duvida(e, peso, idade).map(function (q) { return q.m; }).filter(Boolean)[0] || ''; }
   function nebula(e) { return e.via.indexOf('INAL') >= 0; }
-  function kpi(k, v, x, hero) { return '<div class="kpi' + (hero ? ' hero' : '') + '"><span class="k">' + esc(k) + '</span><span class="v">' + esc(v) + '</span><span class="n">' + esc(x) + '</span></div>'; }
+  function kpi(k, v, x, hero) { return '<div class="kpi' + (hero ? ' hero' : '') + (/[^ ]{10,}/.test(v) ? ' longo' : '') + '"><span class="k">' + esc(k) + '</span><span class="v">' + esc(v) + '</span><span class="n">' + esc(x) + '</span></div>'; }
   function porVez(T, i) { var t = T[i]; return t.rot ? t.rot : t.dia ? 'por dia' : t.v ? 'por tomada (' + t.v + (t.ate ? ' a ' + t.ate : '') + (t.v === 1 && !t.ate ? ' vez ao dia)' : ' vezes ao dia)') : 'por tomada'; }
   function celula(l, T) {
     if (!l.m) return '';
