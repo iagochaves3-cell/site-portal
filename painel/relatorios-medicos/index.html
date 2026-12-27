@@ -4,17 +4,17 @@
  <meta charset="utf-8">
  <meta name="viewport" content="width=device-width, initial-scale=1">
  <meta name="referrer" content="no-referrer">
- <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'none'; font-src 'self'; object-src 'none'; frame-src 'none'; worker-src 'none'; form-action 'none'; base-uri 'none'">
+ <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'sha256-REdrFuEL0LxYqcem9jLbwJJNsfQptECg/e1NdoP41eI='; img-src 'self' data:; connect-src 'none'; font-src 'self'; object-src 'none'; frame-src 'none'; worker-src 'none'; form-action 'none'; base-uri 'none'">
  <meta name="description" content="Organize texto de prontuário em minutas de relatórios médicos.">
  <title>Relatórios Médicos</title>
- <link rel="stylesheet" href="./style.css?v=modelos-az-1">
- <script defer src="./engine.js?v=1.6"></script>
+ <link rel="stylesheet" href="./style.css?v=fusao-20261226b">
+ <script defer src="./engine.js?v=fusao-20261226b"></script>
  <script defer src="./font.js"></script>
  <script defer src="./exports.js"></script>
- <script defer src="./app.js?v=sem-lembretes-1"></script>
-</head>
+ <script defer src="./app.js?v=fusao-20261226b"></script>
+<script defer src="./ivac-aparencia-visual.js"></script><link rel="stylesheet" href="./relatorios-estruturas.css"><script defer src="./relatorios-estruturas.js"></script></head>
 <body>
- <header class="top"><div class="wrap topinner"><a class="brand" href="./" aria-label="Relatórios Médicos, início"><span class="brandmark" aria-hidden="true"><svg viewBox="0 0 28 28" fill="none"><path d="M8 4h8l4 4v16H8zM16 4v5h4M11 13h6M11 17h6" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/></svg></span> Relatórios Médicos</a><span class="tag">Ferramenta assistencial</span></div></header>
+ <header class="top"><div class="wrap topinner"><a class="brand" href="./" aria-label="Relatórios Médicos, início"><span class="brandmark" aria-hidden="true"><svg viewBox="0 0 28 28" fill="none"><path d="M8 4h8l4 4v16H8zM16 4v5h4M11 13h6M11 17h6" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/></svg></span> Relatórios Médicos</a><span class="tag">Ferramenta assistencial</span><span class="ivac-visual-slot" data-ivac-aparencia-slot></span></div></header>
  <main class="wrap">
   <section class="hero" aria-labelledby="title"><p class="eyebrow">DO PRONTUÁRIO AO RELATÓRIO</p><h1 id="title">Gere seu relatório médico</h1><p>Escolha o tipo de documento, cole o caso e revise a minuta antes de emitir.</p></section>
   <aside class="privacy"><span class="privacy-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M6 10h12v10H6zM8 10V7a4 4 0 0 1 8 0v3m-4 4v2" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span><div><strong>Processamento no seu navegador</strong><p>Este site não envia nem guarda o texto do prontuário. Cole só o necessário e use apenas em ambiente autorizado pelo seu serviço. Cópias e PDFs ficam sob sua responsabilidade.</p></div></aside>
@@ -44,7 +44,7 @@
     <div class="resultnotice" id="note" role="status" aria-live="polite">O documento aparecerá aqui. Você poderá editar, copiar ou imprimir.</div>
     <label for="output">Texto editável</label>
     <textarea id="output" maxlength="100000" autocomplete="off" autocapitalize="off" spellcheck="false" disabled placeholder="Escolha o modelo e gere a minuta para começar." aria-describedby="note"></textarea>
-    <label class="check review"><input type="checkbox" id="review" disabled><span>Conferi o texto, os campos pendentes e o destinatário.</span></label>
+    <label class="check review"><input type="checkbox" id="review" disabled><span>Conferi o texto e o destinatário.</span></label>
     <div class="actions out"><button id="copy" type="button" class="primary" disabled>Copiar relatório</button><button id="print" type="button" class="muted" disabled>Imprimir / salvar PDF</button></div>
     <div class="actions downloads" aria-label="Baixar a minuta conferida"><button id="pdf" type="button" class="muted" disabled>Baixar PDF</button><button id="docx" type="button" class="muted" disabled>Baixar Word</button><button id="txt" type="button" class="muted" disabled>Baixar TXT</button></div>
     <p class="help">A cópia e os arquivos usam a mesma minuta revisada. Confira identificação, finalidade, sigilo e a assinatura aplicável no seu serviço. O site não emite documentos oficiais.</p>
@@ -53,6 +53,5 @@
   <footer class="foot"><p>Organização local por regras, sem IA externa ou envio automático. · v1.5</p><p><a href="https://sistemas.cfm.org.br/normas/visualizar/resolucoes/BR/2024/2381" target="_blank" rel="noopener noreferrer">Documentos médicos · CFM</a> <span aria-hidden="true">·</span> <a href="https://sistemas.cfm.org.br/normas/visualizar/resolucoes/BR/2024/2418" target="_blank" rel="noopener noreferrer">Identificação · CFM</a> <span aria-hidden="true">·</span> <a href="https://www.portal.cfm.org.br/images/PDF/cem2019.pdf" target="_blank" rel="noopener noreferrer">Prontuário · Código de Ética Médica</a> <span aria-hidden="true">·</span> <a href="https://www.gov.br/anpd/pt-br/documentos-e-publicacoes/glossario-anpd" target="_blank" rel="noopener noreferrer">Privacidade · ANPD</a></p></footer>
  </main>
  <section id="printpage" aria-hidden="true"><pre id="printtext"></pre></section>
-<script defer src="/ivac-aparencia.js" data-ivac-aparencia="4.5"></script>
 </body>
 </html>

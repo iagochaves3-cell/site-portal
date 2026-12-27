@@ -118,7 +118,7 @@
         :root[data-ivac-design] .hero{padding-block:${[13,24,34,18,28,38][d.geometry%6]}px;gap:${[9,20,25,14,30,34][d.geometry%6]}px;border-block-end:${d.geometry%3+1}px solid color-mix(in srgb,currentColor 32%,transparent)}
         :root[data-ivac-design] .desk{gap:${[10,18,26,14,22,32][d.geometry%6]}px}
         :root[data-ivac-design] .card{padding-block:${[13,19,24,15,27,32][d.geometry%6]}px}
-        @media(min-width:1024px){:root[data-ivac-design] main.wrap{max-inline-size:${[1090,1410,1240,1490,1160,1310][d.geometry%6]}px;margin-inline:auto}
+        @media(min-width:1024px){:root[data-ivac-design] main.wrap{inline-size:100%;max-inline-size:none;margin-inline:auto}
           :root[data-ivac-design] .desk{grid-template-columns:${['minmax(0,1fr) minmax(0,1fr)','minmax(0,1.4fr) minmax(0,1fr)','minmax(0,1fr) minmax(0,1.35fr)','minmax(0,1fr)','minmax(0,1.8fr) minmax(0,1fr)','minmax(0,1.3fr) minmax(0,1.1fr)'][d.geometry%6]}}}
         @media(max-width:760px){:root[data-ivac-design] main.wrap{padding-inline:${[9,17,22,12,26,15][d.geometry%6]}px}
           :root[data-ivac-design] .desk{grid-template-columns:minmax(0,1fr)}}`:""}
