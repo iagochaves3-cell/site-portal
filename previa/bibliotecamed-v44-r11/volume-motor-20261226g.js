@@ -599,8 +599,8 @@
     if (!A.crit.length) return '';
     return '<div class="note" data-criterio-caixa>' + A.crit.map(function (k) {
       var v = crit && crit[k] || '', C = CRIT[k];
-      return '<div style="margin-bottom:8px"><label for="crit-' + k + '" style="display:block"><strong>' + esc(C.t) + '</strong> <span class="muted">(' + esc(C.a) + ')</span></label>' +
-        '<select id="crit-' + k + '" data-criterio="' + k + '" style="max-width:100%"><option value="">— escolher —</option>' + opcoesCrit(k, A.f.e).map(function (o) { return '<option value="' + o.v + '"' + (o.v === v ? ' selected' : '') + '>' + esc(o.n) + '</option>'; }).join('') + '</select>' + (v ? '<span data-criterio-escolhido> ' + esc(nomeCrit(k, A.f.e, v)) + '</span>' : '') + '</div>';
+      return '<div style="margin-bottom:14px"><label for="crit-' + k + '" style="display:block;margin:0 0 8px;line-height:1.4"><strong>' + esc(C.t) + '</strong> <span class="muted">(' + esc(C.a) + ')</span></label>' +
+        '<select id="crit-' + k + '" data-criterio="' + k + '" style="max-width:100%"><option value="">— escolher —</option>' + opcoesCrit(k, A.f.e).map(function (o) { return '<option value="' + o.v + '"' + (o.v === v ? ' selected' : '') + '>' + esc(o.n) + '</option>'; }).join('') + '</select>' + '</div>';
     }).join('') + (A.falta.length ? '<p role="status"><strong>' + esc(pedeCrit(A)) + '</strong></p><ul class="tight" data-espera-criterio>' + A.falta.map(function (e) { return '<li>' + esc(linhaFonte(e) + (quandoTexto(e) ? '; ' + quandoTexto(e) : '')) + '</li>'; }).join('') + '</ul>' : '') + '</div>';
   }
   function pedeCrit(A) {
