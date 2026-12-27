@@ -31,7 +31,8 @@
   function docBySlug(slug) { return S.docs.find(d => d.slug === slug); }
   function pageURL(slug, page) { return `#leitura/${encodeURIComponent(slug)}/${page}`; }
   const GUIA='guia-clinico-ventilacao-mecanica-pediatrica-neonatal-edicao-profissional-2';
-  const DRIVE={[GUIA]:'1TIkFauzkomnIy7tG_Gsc0zs9YDKXkMQ5','guia-tecnico-ventilacao-pediatrica-neonatal-sem-data-1':'1KOIIVRihvKGbgoPOVoL2HLNpT11ArImA'};
+  const GUIA_REVISAO='Este guia está em revisão. O PDF antigo tem erros e saiu do painel; volta quando a versão corrigida for aprovada.';
+  const DRIVE={'guia-tecnico-ventilacao-pediatrica-neonatal-sem-data-1':'1KOIIVRihvKGbgoPOVoL2HLNpT11ArImA'};
   const GVOLS=[['I','Fundamentos',3],['II','Farmacologia',955],['III','Curvas e alças',1263],['IV','Referências',1585],['V','Casos clínicos',1617],['VI','Troubleshooting',1636],['VII','Cardiopatias',1753],['VIII','Neurointensivismo',1757],['IX','Algoritmos',1761]];
   function driveURL(slug){return DRIVE[slug]?`https://drive.google.com/file/d/${DRIVE[slug]}/view`:'';}
   function volFor(page){let v=null;for(let i=0;i<GVOLS.length;i++){if(page>=GVOLS[i][2])v=i;}return v==null?null:{n:GVOLS[v][0],t:GVOLS[v][1],ini:GVOLS[v][2],fim:(GVOLS[v+1]?GVOLS[v+1][2]-1:1770)};}
@@ -152,7 +153,7 @@
       ...docs.filter(d=>hit([d.title,d.summary,...d.tags].join(' '))).map(d=>({title:d.title,summary:d.summary,url:pageURL(d.slug,1),kind:'Referência'})),
       ...S.modules.filter(m=>(!S.docFilter||(m.sources||[]).some(s=>s.slug===S.docFilter))&&hit(JSON.stringify(m)))
         .map(m=>({title:m.title,summary:m.overview||'',url:'#guia/'+encodeURIComponent(m.id),kind:'Guia clínico'})),
-      ...((!S.docFilter||DRIVE[S.docFilter])?[{title:`Buscar “${S.query}” no guia completo (1.770 páginas)`,summary:'Abre o PDF no seu Google Drive, só com o seu login. Use a busca do leitor do Drive para achar o termo em todas as páginas.',url:driveURL(S.docFilter&&DRIVE[S.docFilter]?S.docFilter:GUIA),kind:'Guia completo no Drive',ext:true}]:[])
+      ...((S.docFilter&&DRIVE[S.docFilter])?[{title:`Buscar “${S.query}” no PDF deste documento`,summary:'Abre o PDF no seu Google Drive, só com o seu login. Use a busca do leitor do Drive para achar o termo em todas as páginas.',url:driveURL(S.docFilter),kind:'PDF no Drive',ext:true}]:[])
     ];
     renderResults();
   }
@@ -172,7 +173,7 @@
   function updateBookmarkButton(){if(!S.reader)return;const yes=S.bookmarks.some(b=>b.slug===S.reader.slug&&b.page===S.reader.page);$('#reader-bookmark').textContent=yes?'Página salva ✓':'Salvar página';$('#reader-bookmark').setAttribute('aria-pressed',String(yes));}
   function renderTOC(){
     $('#toc-count').textContent='';
-    if(S.reader&&S.reader.slug===GUIA){$('#toc-count').textContent='9 volumes';$('#toc-items').innerHTML=GVOLS.map((v,i)=>{const fim=GVOLS[i+1]?GVOLS[i+1][2]-1:1770;const on=S.reader.page>=v[2]&&S.reader.page<=fim;return `<a class="toc-item${on?' active':''}" href="${pageURL(GUIA,v[2])}" style="display:block;padding:6px 4px;${on?'font-weight:700':''}"><b>Volume ${v[0]}</b> · ${esc(v[1])}<br><small>páginas ${v[2]} a ${fim}</small></a>`;}).join('')+'<p class="toc-help">O texto do guia fica no seu Google Drive.</p>';return;}
+    if(S.reader&&S.reader.slug===GUIA){$('#toc-count').textContent='9 volumes';$('#toc-items').innerHTML=GVOLS.map((v,i)=>{const fim=GVOLS[i+1]?GVOLS[i+1][2]-1:1770;const on=S.reader.page>=v[2]&&S.reader.page<=fim;return `<a class="toc-item${on?' active':''}" href="${pageURL(GUIA,v[2])}" style="display:block;padding:6px 4px;${on?'font-weight:700':''}"><b>Volume ${v[0]}</b> · ${esc(v[1])}<br><small>páginas ${v[2]} a ${fim}</small></a>`;}).join('')+`<p class="toc-help">${GUIA_REVISAO}</p>`;return;}
     $('#toc-items').innerHTML='<p class="toc-help">O índice integral fica no acervo privado autorizado.</p>';
   }
   function openReader(slug,page){
@@ -184,7 +185,7 @@
     $('#reader-page').max=doc.pageCount;$('#reader-page').value=page;$('#reader-total').textContent=`/ ${number(doc.pageCount)}`;
     $('#reader-prev').disabled=page===1;$('#reader-next').disabled=page===Number(doc.pageCount);
     const vol=slug===GUIA?volFor(page):null;
-    $('#reader-text').textContent=doc.summary+(vol?`\n\nPágina ${page}: Volume ${vol.n} · ${vol.t} (páginas ${vol.ini} a ${vol.fim}).`:'')+(DRIVE[slug]?'\n\nO texto integral fica no seu Google Drive. Use o botão acima e vá à página indicada.':'\n\nO documento integral e o índice completo ficam no acervo privado autorizado.');
+    $('#reader-text').textContent=doc.summary+(vol?`\n\nPágina ${page}: Volume ${vol.n} · ${vol.t} (páginas ${vol.ini} a ${vol.fim}).`:'')+(DRIVE[slug]?'\n\nO texto integral fica no seu Google Drive. Use o botão acima e vá à página indicada.':slug===GUIA?'\n\n'+GUIA_REVISAO:'\n\nO documento integral e o índice completo ficam no acervo privado autorizado.');
     let dl=$('#reader-drive');if(!dl){dl=document.createElement('div');dl.id='reader-drive';dl.style.margin='8px 0 12px';$('#reader-text').before(dl);}
     dl.innerHTML=DRIVE[slug]?`<a class="button button-small" href="${driveURL(slug)}" target="_blank" rel="noopener">Abrir o PDF no Drive · página ${page} ↗</a> <small style="display:block;margin-top:6px;opacity:.75">Abre só com o seu login no Google.</small>`:'';
     let notes=$('#reader-source-notes');if(!notes){notes=document.createElement('div');notes.id='reader-source-notes';$('#reader-text').before(notes);}notes.innerHTML=noteMarkup(notesFor(slug,page));
