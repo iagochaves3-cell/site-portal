@@ -111,13 +111,18 @@
   }
   var CSS = '#conduta{margin-top:18px;border:1px solid var(--line,#2a2e36);border-radius:16px;background:#0d0f12;padding:18px 20px}#conduta h3{margin:.2em 0 .4em}#conduta .cd-note{font-size:.8rem;color:var(--muted,#a2a7b0);margin:.2em 0 1em}#conduta h5{margin:18px 0 8px;color:var(--accent,#ffb454);font-size:.78rem;letter-spacing:.12em;text-transform:uppercase}.cd-card{border:1px solid var(--line,#2a2e36);border-radius:12px;padding:12px 14px;margin:10px 0;background:var(--panel,#111318)}.cd-card h4{margin:0 0 4px;font-size:1rem}.cd-dx{font-size:.75rem;color:var(--muted,#a2a7b0);margin-bottom:6px}.cd-src{border-top:1px dashed var(--line,#2a2e36);padding-top:8px;margin-top:8px}.cd-site{font-size:.7rem;letter-spacing:.08em;text-transform:uppercase;color:#f0c38d;margin-bottom:6px}.cd-dose{font-size:.95rem;margin:4px 0 8px;line-height:1.5}.cd-r{display:grid;grid-template-columns:minmax(110px,170px) 1fr;gap:4px 12px;padding:5px 0;font-size:.86rem}.cd-r>span{color:var(--muted,#a2a7b0);font-size:.74rem;text-transform:uppercase;letter-spacing:.05em}.cd-r ul,.cd-sec ul{margin:.1em 0 .1em 1.1em;padding:0}.cd-al{margin:6px 0;padding:8px 10px;border-left:3px solid #ffb454;background:#2a1e10;color:#ffe2bb;font-size:.82rem}.cd-al.info{border-left-color:#6ed6b3;background:#10231d;color:#c8f3e4}.cd-sec{margin:4px 0;font-size:.86rem}.cd-sec summary{cursor:pointer}#conduta a{color:#ffcf92}@media(max-width:640px){.cd-r{grid-template-columns:1fr}}';
 
+  /* A conta é de um paciente só: mudou qualquer campo, ou "Novo paciente", ela sai da tela, da seleção e do papel.
+     O número do pedido evita que uma conta ainda carregando apareça depois da mudança. */
+  var pedido = 0;
+  function limpaConduta() { pedido++; var b = document.getElementById('conduta'); if (b) b.parentNode.removeChild(b); }
   function render(q, w, am) {
-    var box = document.getElementById('conduta');
+    var box = document.getElementById('conduta'), meu = ++pedido;
     if (!box) { box = document.createElement('section'); box.id = 'conduta';
       var res = document.getElementById('result'); res.parentNode.insertBefore(box, res); }
     box.innerHTML = '<h3>Conduta e doses do acervo</h3><p class="cd-note">Carregando o acervo (diagnósticos, terapêuticas e doses com fonte)…</p>';
     box.scrollIntoView({ behavior: 'smooth', block: 'start' });
     load().then(function (d) {
+      if (meu !== pedido) return;
       var ts = toks(q);
       if (!ts.length) { box.innerHTML = '<h3>Conduta e doses do acervo</h3><p class="cd-note">Digite um diagnóstico ou síndrome.</p>'; return; }
       var dx = d.diagnoses.filter(function (x) { return hit([x.name].concat(x.aliases || []).join(' '), ts); }).slice(0, 4);
@@ -136,12 +141,13 @@
       }).join('');
       if (!dxh && !tx.length && !meds.length) h += '<p class="cd-note">Nada encontrado no acervo para este termo. Tente outro nome (por exemplo, sem abreviação) ou use a consulta montada abaixo.</p>';
       box.innerHTML = h;
-    }).catch(function () { box.innerHTML = '<h3>Conduta e doses do acervo</h3><p class="cd-note">Não foi possível carregar o acervo agora. A consulta montada abaixo continua disponível.</p>'; });
+    }).catch(function () { if (meu !== pedido) return; box.innerHTML = '<h3>Conduta e doses do acervo</h3><p class="cd-note">Não foi possível carregar o acervo agora. A consulta montada abaixo continua disponível.</p>'; });
   }
   function go() {
     if (!document.getElementById('cd-css')) { var st = document.createElement('style'); st.id = 'cd-css'; st.textContent = CSS; document.head.appendChild(st); }
     var f = document.getElementById('consultForm'); if (!f) return;
     var di = document.getElementById('diagnosis'); if (di) di.addEventListener('focus', function () { load().catch(function () {}); }, { once: true });
+    ['input', 'change', 'reset'].forEach(function (e) { f.addEventListener(e, limpaConduta); });
     f.addEventListener('submit', function () {
       var q = (document.getElementById('diagnosis').value || '').trim();
       var w = num(document.getElementById('weight').value);
