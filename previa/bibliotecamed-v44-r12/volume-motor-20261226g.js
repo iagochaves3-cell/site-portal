@@ -591,7 +591,7 @@
       return {n:p.n, por:xf[x.j] || p.fora || (p.nao ? 'não comercializada no Brasil' : 'não é para a via desta ficha')};
     });
   }
-  function linhaFonte(e) { if (e.tp) e = Object.assign({}, e, {tp:''}); return tituloEsquema(e) + ': ' + formula(e) + (limites(e) ? ' (máx. ' + limites(e) + ')' : '') + refsLinhas(e.ref).map(function (y) { return ' (' + y[0].charAt(0).toLowerCase() + y[0].slice(1) + ': ' + y[1] + ')'; }).join(''); }
+  function linhaFonte(e) { if (e.tp) e = Object.assign({}, e, {tp:''}); return tituloEsquema(e) + ': ' + formula(e) + (limites(e) ? ' (máx. ' + limites(e) + ')' : '') + refsLinhas(e.ref).map(function (y) { return '. ' + y[0] + ': ' + y[1]; }).join(''); }
   // Sem a idade (ou o peso) que escolhe entre faixas que se excluem, nenhuma conta aparece como se fosse a do paciente.
   // Com uma faixa só, a conta segue na tela com o pedido para confirmar a idade ou o peso.
   function separadas(a, b) {
