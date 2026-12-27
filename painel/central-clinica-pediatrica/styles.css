@@ -141,3 +141,11 @@ html[data-contrast=high] .project-hero .eyebrow{color:#c7e5f5}
   .directory-nav a,.member-nav a{padding:7px 10px;font-size:.875rem}
 }
 @media print{.directory-nav,.member-nav{display:none}.directory .modules-grid,.modules-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+@media screen{main{max-width:none}}
+
+@media screen{:root[data-ivac-design] .workspace,:root[data-ivac-design] main{max-inline-size:none!important;max-width:none!important}:root[data-ivac-design] .workspace{margin-inline:var(--sidebar-width) 0!important}}
+@media screen and (max-width:850px){:root[data-ivac-design] .workspace{margin-inline:0!important}}
+@media screen and (max-width:850px){:root[data-ivac-design] .workspace{padding-inline:0!important}}
+/* 27/12/2026: busca inteira no celular; o encaixe dos botoes desce para a linha de baixo. */
+@media screen and (max-width:620px){.topbar{height:auto;flex-wrap:wrap}.topbar .global-search-wrap{flex:1 1 0;min-width:0}.topbar-actions[data-ivac-aparencia-slot]{flex:1 1 100%;justify-content:flex-end;gap:8px}}
