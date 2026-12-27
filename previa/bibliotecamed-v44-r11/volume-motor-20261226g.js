@@ -485,7 +485,7 @@
   /* e.im = [idade mínima em meses, onde está]: a planilha-base só traz dose desta via a partir dessa idade.
    * e.im[2] (revisão 10) troca “dose por esta via” por “esta dose, nesta indicação,”.
    * Só avisa e só na tela: a dose da ficha segue na conta. */
-  function idadeTexto(m) { return m >= 24 ? n(m / 12) + ' anos' : m === 12 ? '1 ano' : m === 1 ? '1 mês' : m < 1 ? Math.round(m * 365 / 12) + ' dias de vida' : n(m) + ' meses'; }
+  function idadeTexto(m) { return m >= 24 ? n(m / 12) + ' anos' : m === 12 ? '1 ano' : m === 1 ? '1 mês' : m === 1.4 ? '6 semanas' : m < 1 ? Math.round(m * 365 / 12) + ' dias de vida' : n(m) + ' meses'; }
   function idadeDaFonte(e, idade) {
     if (!e.im) return '';
     var i = meses(idade), j = recem(idade), t = 'A planilha-base (pasta FONTES) só traz ' + (e.im[2] || 'dose por esta via') + ' a partir de ' + idadeTexto(e.im[0]) + ' (' + e.im[1] + ').';

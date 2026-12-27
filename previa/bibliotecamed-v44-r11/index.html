@@ -950,7 +950,7 @@ footer p{margin:0 0 6px}
     var cartoes = [], notas = [];
     var contexto = [];
     if (positivo(peso)) contexto.push('Peso de ' + fmt(peso, 6) + ' kg');
-    if (idade !== '') contexto.push('idade selecionada de ' + (idade === '0' ? '0 a 28 dias' : idade === '0.1' ? 'até 7 dias de vida' : idade === '0.5' ? '8 a 28 dias de vida' : idade === '1' ? '1 mês' : idade + ' meses'));
+    if (idade !== '') contexto.push('idade selecionada de ' + (idade === '0' ? '0 a 28 dias' : idade === '0.1' ? 'até 7 dias de vida' : idade === '0.5' ? '8 a 28 dias de vida' : idade === '1' ? '1 mês' : idade === '1.4' ? '6 semanas' : idade + ' meses'));
     if (!c.ok) return {cartoes:[],notas:[],contexto:contexto.join(' · '),alerta:c.motivo,reversa:''};
     var u = c.i.base;
     var aviso = 'Conferência aritmética. Não usar como prescrição. Verifique indicação, faixa etária, apresentação, limites e ajustes na fonte.';
