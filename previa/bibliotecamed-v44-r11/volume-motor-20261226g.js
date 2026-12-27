@@ -141,7 +141,7 @@
     function corta(par, lim, div, rot, txt) {
       if (!lim) return par;
       var r = [Math.min(par[0], lim[0] / div), Math.min(par[1], lim[1] / div)];
-      if (r[1] < par[1] * (1 - 1e-9)) out.avisos.push({rot:rot, txt:txt, antes:par[1], depois:r[1]});
+      if (r[1] < par[1] * (1 - 1e-9)) out.avisos.push({rot:rot, txt:txt, antes:par[1], depois:r[1], tomada:rot === 'por dia' && e.t !== 'dia' && div > 1});
       return r;
     }
     function porTomada(par, v) {
@@ -413,7 +413,7 @@
     var A = [], e = R.e, D = R.dose, visto = {};
     (D.avisos || []).forEach(function (a) {
       var k = a.rot + a.txt.join(); if (visto[k]) return; visto[k] = 1;
-      A.push('Teto ' + (a.rot === 'por kg' ? 'por tomada' : a.rot) + ' aplicado (' + faixa(a.txt[0], a.txt[1]) + ' ' + a.txt[2] + (a.rot === 'por kg' || a.txt === e.tDkg ? '/kg' : '') + '). Sem o teto, a conta daria ' + n(a.antes) + ' ' + D.u + '.');
+      A.push('Teto ' + (a.rot === 'por kg' ? 'por tomada' : a.rot) + ' aplicado (' + faixa(a.txt[0], a.txt[1]) + ' ' + a.txt[2] + (a.rot === 'por kg' || a.txt === e.tDkg ? '/kg' : '') + ')' + (a.tomada ? ', dividido pelas tomadas. Sem o teto, cada tomada daria ' : '. Sem o teto, a conta daria ') + n(a.antes) + ' ' + D.u + '.');
     });
     if (D.ok && !D.hora && !D.tomadas.length && !R.total) A.push(/cont[ií]nu/.test(quandoTexto(e)) ? 'O valor acima é o total de 24 horas, em infusão contínua. Para a hora, dividir por 24.' : 'A fonte não diz em quantas tomadas dividir a dose do dia. O valor acima é o total de 24 horas.');
     if (D.semDivisao) A.push('Teto por tomada da fonte: ' + tetoTexto(e.td, '') + '.');
