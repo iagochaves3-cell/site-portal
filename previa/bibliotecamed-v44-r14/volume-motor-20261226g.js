@@ -71,6 +71,7 @@
   function serve(e, peso, idade) {
     var i = meses(idade);
     if (e.soRN && i === null) return 0;
+    if (e.rn && pos(peso) && peso >= 10) return 0;   // revisão 14: esquema só do recém-nascido, com 10 kg ou mais: fica como texto da fonte, sem conta
     var j = recem(idade), a = j ? cabeRN(e.id, j) : cabe(e.id, i), p = cabe(e.ps, pos(peso) ? peso : null);
     if (a === 0 && duvida(e, peso, idade, 'id').length) a = 1;
     if (p === 0 && duvida(e, peso, idade, 'ps').length) p = 1;
