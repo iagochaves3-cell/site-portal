@@ -1,0 +1,63 @@
+/* Design padrão Biblioteca Medicamentosa — referência visual Canva indicada pelo titular.
+   Paleta terracota com mármore suave original, títulos editoriais e painéis funcionais. Sem imagem de terceiros,
+   sem alteração no catálogo, navegação, cálculos ou impressão. */
+@media screen and (forced-colors:none){
+  :root:not([data-ivac-design]){
+    color-scheme:light;
+    --bg:#bd8068;--panel:#faf7e9;--panel2:#fffdf5;--line:#9c8d72;
+    --txt:#24241f;--muted:#50483a;--accent:#88452f;--accent2:#7c412d;
+    --warn:#9b5c00;--danger:#982d38;--ok:#225938;--r:12px;
+  }
+  /* Apenas o design padrão recebe mármore; os controles de tema não trocam estrutura.
+     Textos e dados clínicos permanecem em superfícies opacas de contraste elevado. */
+  :root:not([data-ivac-design]) body{
+    background-color:var(--bg);background-image:url("/images/marmore-suave-original.svg");
+    background-size:max(620px,100%) auto;background-position:center top;
+    background-repeat:repeat-y;color:var(--txt);
+  }
+  :root:not([data-ivac-design]) header{
+    min-height:178px;position:relative;background:#dcd7b7;color:#29271d;
+    border:1px solid #9c8d72;border-radius:12px;padding:clamp(22px,4vw,52px);
+    box-shadow:0 8px 28px #4f3d2419;isolation:isolate;
+  }
+  :root:not([data-ivac-design]) header::before{
+    content:"";position:absolute;inset:0 0 0 auto;width:31%;
+    background-color:#a45b40;
+    background-image:url("/images/marmore-suave-original.svg"),linear-gradient(140deg,#7d3e29 0%,#a45b40 58%,#c88762 100%);
+    background-size:cover,cover;background-position:50% 40%,center;
+    mask-image:none;border-radius:0 11px 11px 0;z-index:-1;
+  }
+  :root:not([data-ivac-design]) header h1{
+    font-family:Georgia,"Times New Roman",serif;font-weight:500;letter-spacing:-.045em;
+    font-size:clamp(2rem,5.1vw,4.5rem);line-height:1.07;max-inline-size:69%;
+  }
+  :root:not([data-ivac-design]) .ivac-prop-slot{padding:0 0 14px}
+  :root:not([data-ivac-design]) :is(h2,h3){font-family:Georgia,"Times New Roman",serif;letter-spacing:.025em;color:var(--txt)}
+  :root:not([data-ivac-design]) h2{font-size:1.05rem;font-weight:600}
+  :root:not([data-ivac-design]) main>.panel{border:1px solid #a59981;background:var(--panel);box-shadow:0 4px 18px #5d442817;border-radius:12px}
+  :root:not([data-ivac-design]) main>section:first-of-type{background:#dcd7b7;color:#29271d}
+  :root:not([data-ivac-design]) main>section:first-of-type h2{color:#29271d}
+  :root:not([data-ivac-design]) :is(input,select,textarea){background:var(--panel2);color:var(--txt)}
+  :root:not([data-ivac-design]) :is(.item,summary,button.act){border-radius:9px}
+  :root:not([data-ivac-design]) .item:hover{background:#eaddc5}
+  :root:not([data-ivac-design]) .item[aria-current="true"]{background:#e8d5b9;border-inline-start-color:#88452f;color:#29271d}
+  :root:not([data-ivac-design]) .item .tag{background:#fff9e7;color:#4a3022}
+  :root:not([data-ivac-design]) .kpi .v{color:#88452f}
+  :root:not([data-ivac-design]) :is(button.act.prim,.chip[aria-pressed="true"]){background:#88452f;color:#fff7e7;border-color:#88452f}
+  :root:not([data-ivac-design]) .lista{scrollbar-color:#9a765a #f1ebd4}
+  :root:not([data-ivac-design]) :is(.note,.warnbox,.errbox,.okbox){border-radius:9px}
+  :root:not([data-ivac-design]) footer{
+    color:#50483a;background:var(--panel);border-radius:8px;
+    padding:14px 16px;border:1px solid #a59981;
+  }
+  /* O modo noturno mantém a composição e o mesmo mármore, apenas aprofunda os tons. */
+  :root[data-ivac-paleta-original="escuro"]:not([data-ivac-design]) header::before{
+    background-color:#573326;
+    background-image:url("/images/marmore-suave-original.svg"),linear-gradient(140deg,#42251d,#573326 58%,#885d49);
+  }
+  @media(max-width:620px){
+    :root:not([data-ivac-design]) header{padding:22px 17px;min-height:136px}
+    :root:not([data-ivac-design]) header::before{width:23%}
+    :root:not([data-ivac-design]) header h1{max-inline-size:77%;font-size:clamp(1.8rem,6vw,2.8rem)}
+  }
+}
