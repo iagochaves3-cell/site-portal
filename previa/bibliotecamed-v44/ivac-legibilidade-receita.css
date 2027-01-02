@@ -1,0 +1,53 @@
+/* Complemento visual local. Pares de cor explícitos para impedir contraste insuficiente
+   em resumo, acordeões, alertas e campos em qualquer modelo Galeria/Duet.
+   Somente em tela, sem alterar estrutura, cálculos, impressão ou significado dos avisos. */
+@media screen and (forced-colors:none) {
+  :root{
+    --rp-texto:var(--ivac-texto,var(--txt));
+    --rp-superficie:var(--ivac-superficie,var(--panel));
+    --rp-linha:var(--ivac-linha,var(--line));
+    --rp-nota-fg:light-dark(#153b62,#d7ebff);
+    --rp-nota-bg:light-dark(#e8f1fc,#18344d);
+    --rp-aviso-fg:light-dark(#563800,#fff0bc);
+    --rp-aviso-bg:light-dark(#fff1c6,#3b2c0d);
+    --rp-erro-fg:light-dark(#701d26,#ffe1e5);
+    --rp-erro-bg:light-dark(#fdebed,#491e27);
+    --rp-ok-fg:light-dark(#144c2d,#d1fce4);
+    --rp-ok-bg:light-dark(#e7f7ed,#1a3828);
+  }
+  /* Alta especificidade sobre a paleta do original: fundo e primeiro plano devem mudar juntos. */
+  html:root:root:root:root:root body :is(details,summary,.kpi,.item .tag,th,input,select,textarea,option) {
+    color:var(--rp-texto)!important;
+    background-color:var(--rp-superficie)!important;
+    background-image:none!important;
+    border-color:var(--rp-linha)!important;
+  }
+  html:root:root:root:root:root body :is(details,summary,.kpi,.item .tag,th) :is(strong,span,small,p,li,a,em,code):not(.note *,.warnbox *,.errbox *,.okbox *) {
+    color:var(--rp-texto)!important;
+    -webkit-text-fill-color:currentColor!important;
+  }
+  html:root:root:root:root:root body :is(input,select,textarea,option){
+    -webkit-text-fill-color:currentColor!important;
+  }
+  html:root:root:root:root:root body :is(input,textarea)::placeholder {
+    color:var(--rp-texto)!important;
+    -webkit-text-fill-color:currentColor!important;
+    opacity:1!important;
+  }
+  html:root:root:root:root:root body :is(.note,.warnbox,.errbox,.okbox){
+    color:var(--rp-semantic-fg)!important;
+    background-color:var(--rp-semantic-bg)!important;
+    background-image:none!important;
+    -webkit-text-fill-color:currentColor!important;
+  }
+  html:root:root:root:root:root body :is(.note,.warnbox,.errbox,.okbox) *{
+    color:var(--rp-semantic-fg)!important;
+    -webkit-text-fill-color:currentColor!important;
+  }
+  .note{--rp-semantic-fg:var(--rp-nota-fg);--rp-semantic-bg:var(--rp-nota-bg)}
+  .warnbox{--rp-semantic-fg:var(--rp-aviso-fg);--rp-semantic-bg:var(--rp-aviso-bg)}
+  .errbox{--rp-semantic-fg:var(--rp-erro-fg);--rp-semantic-bg:var(--rp-erro-bg)}
+  .okbox{--rp-semantic-fg:var(--rp-ok-fg);--rp-semantic-bg:var(--rp-ok-bg)}
+  html:root:root:root:root:root body :is(details,summary) a{text-decoration:underline}
+  html:root:root:root:root:root body input[aria-invalid="true"]{background-color:var(--rp-erro-bg)!important;color:var(--rp-erro-fg)!important;border-color:var(--danger)!important}
+}
