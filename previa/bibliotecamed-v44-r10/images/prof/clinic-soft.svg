@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 420" width="1200" height="420">
+<defs><linearGradient id="b" x2="1" y2="0"><stop stop-color="#e7eee7"/><stop offset=".5" stop-color="#eaf0e9"/><stop offset="1" stop-color="#b8d0d5"/></linearGradient><linearGradient id="a" x1="0" y1="1" x2="1" y2="0"><stop stop-color="#d5d9cb"/><stop offset="1" stop-color="#a1b8b5"/></linearGradient><filter id="s"><feDropShadow dx="0" dy="8" stdDeviation="10" flood-color="#587575" flood-opacity=".16"/></filter></defs>
+<rect width="1200" height="420" fill="url(#b)"/><ellipse cx="920" cy="40" rx="380" ry="280" fill="#fff" opacity=".46"/>
+<path d="M0 320Q230 170 425 275T810 240T1200 125V420H0Z" fill="#b1c7c3" opacity=".45"/><path d="M0 370Q240 230 490 310T920 280T1200 180V420H0Z" fill="#82a7b0" opacity=".33"/>
+<g transform="translate(835 24)" filter="url(#s)" opacity=".88"><circle cx="125" cy="155" r="135" fill="#f3f1e6"/><path d="M72 67c-31 12-45 50-23 71 16 14 43 11 56 32 12 21 1 44-19 65" fill="none" stroke="#7ca5b6" stroke-width="13" stroke-linecap="round"/><path d="M72 67c19-12 44-8 61 6M86 235c36 25 94 21 118-17 13-20 15-60-12-76" fill="none" stroke="#7ca5b6" stroke-width="13" stroke-linecap="round"/><circle cx="186" cy="129" r="22" fill="#98b9bc" stroke="#638e9c" stroke-width="3"/><circle cx="186" cy="129" r="10" fill="#f3f1e6"/></g>
+<g opacity=".24" stroke="#6a8b91" fill="none" stroke-width="1.6"><ellipse cx="850" cy="200" rx="390" ry="182"/><ellipse cx="850" cy="200" rx="340" ry="164"/><ellipse cx="850" cy="200" rx="270" ry="132"/></g>
+</svg>
